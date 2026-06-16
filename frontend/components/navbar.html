@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODE-NOTES Navbar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* Neon Effects */
+        .neon-hover:hover {
+            box-shadow: 0 0 20px rgba(167,139,250,0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* Logo Gradient */
+        .logo-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hamburger Animation */
+        .hamburger-line {
+            transition: 0.3s;
+        }
+        .hamburger-open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        .hamburger-open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateY(-100%);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .mobile-menu-open {
+            transform: translateY(0);
+        }
+        
+        /* Responsive fixes */
+        @media (max-width: 640px) {
+            .mobile-only { display: flex !important; }
+            .desktop-only { display: none !important; }
+        }
+        @media (min-width: 641px) {
+            .mobile-only { display: none !important; }
+            .desktop-only { display: flex !important; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+    
+    <!-- Perfect Responsive Navbar -->
+    <nav class="glass-nav sticky top-0 z-50 px-4 py-3 lg:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Logo - Always visible -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <span class="text-lg lg:text-2xl font-black logo-gradient font-heading tracking-tight">
+                    CODE-NOTES
+                </span>
+            </div>
+
+            <!-- Desktop Navigation + Search (md+) -->
+            <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <!-- Search -->
+                <div class="relative">
+                    <input type="text" placeholder="Search notes & tests..." 
+                        class="w-64 lg:w-80 px-4 py-2.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all neon-hover text-sm">
+                    <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-white/70"></i>
+                </div>
+                <!-- Links -->
+                <a href="#" class="text-white/90 hover:text-white font-medium neon-hover transition-all px-3 py-2 rounded-lg">Home</a>
+                <a href="#" class="text-white/90 hover:text-white font-medium neon-hover transition-all px-3 py-2 rounded-lg">Notes</a>
+                <a href="#" class="text-white/90 hover:text-white font-medium neon-hover transition-all px-3 py-2 rounded-lg">Study Material</a>
+                <a href="#" class="text-white/90 hover:text-white font-medium neon-hover transition-all px-3 py-2 rounded-lg">About</a>
+            </div>
+
+            <!-- Right Side - Responsive Auth -->
+            <div class="flex items-center space-x-2 lg:space-x-4">
+                
+                <!-- Logged In State -->
+                <div id="logged-in-state" class="hidden items-center space-x-3 lg:space-x-4">
+                    <span class="hidden lg:inline text-sm font-medium text-white/90">
+                        Welcome, <span id="username-display">User</span>
+                    </span>
+                    <div class="w-9 h-9 lg:w-10 lg:h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg neon-hover cursor-pointer">
+                        <i class="fas fa-user text-white text-sm lg:text-base"></i>
+                    </div>
+                    <button id="logout-desktop" class="hidden lg:inline-block px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold rounded-full neon-hover transition-all shadow-lg">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Logged Out State -->
+                <div id="logged-out-state" class="flex items-center space-x-2">
+                    <button id="login-btn" class="px-3 py-2 lg:px-5 lg:py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold rounded-full neon-hover transition-all shadow-lg text-sm lg:text-base">
+                        <i class="fas fa-sign-in-alt lg:mr-2"></i>
+                        <span class="hidden lg:inline">Login</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="hamburger" class="md:hidden p-1.5 rounded-lg neon-hover focus:outline-none">
+                    <div class="w-6 h-6 flex flex-col justify-center items-center space-y-1">
+                        <span id="line1" class="hamburger-line w-6 h-0.5 bg-white rounded transition-all"></span>
+                        <span id="line2" class="hamburger-line w-6 h-0.5 bg-white rounded transition-all"></span>
+                        <span id="line3" class="hamburger-line w-6 h-0.5 bg-white rounded transition-all"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm hidden md:hidden transition-opacity duration-300"></div>
+    
+    <!-- Mobile Menu Slide Down -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full z-50 bg-gradient-to-b from-slate-900 via-purple-900 to-slate-900 glass-nav transform -translate-y-full md:hidden transition-transform duration-500 ease-out overflow-y-auto">
+        <div class="p-6 pt-24 pb-24">
+            
+            <!-- Mobile Search -->
+            <div class="mb-8">
+                <div class="relative">
+                    <input type="text" placeholder="🔍 Search notes & tests..." 
+                        class="w-full px-5 py-4 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent text-lg font-medium text-white placeholder-white/70 transition-all">
+                    <i class="fas fa-search absolute right-5 top-1/2 -translate-y-1/2 text-white/70"></i>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Links -->
+            <div class="space-y-4 mb-12">
+                <a href="#" class="block p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:translate-x-2 neon-hover text-xl font-bold text-white transition-all shadow-xl">
+                    🏠 Home
+                </a>
+                <a href="#" class="block p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:translate-x-2 neon-hover text-xl font-bold text-white transition-all shadow-xl">
+                    📚 Notes
+                </a>
+                <a href="#" class="block p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:translate-x-2 neon-hover text-xl font-bold text-white transition-all shadow-xl">
+                    📖 Study Material
+                </a>
+                <a href="#" class="block p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:translate-x-2 neon-hover text-xl font-bold text-white transition-all shadow-xl">
+                    👤 About
+                </a>
+            </div>
+
+            <!-- Mobile Auth Panel -->
+            <div id="mobile-auth-panel" class="space-y-4">
+                <!-- Logged Out -->
+                <div id="mobile-logged-out">
+                    <button id="mobile-login-btn" class="w-full p-5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-lg rounded-2xl neon-hover transition-all shadow-2xl flex items-center justify-center space-x-3 py-4">
+                        <i class="fas fa-sign-in-alt text-xl"></i>
+                        <span>Login / Register</span>
+                    </button>
+                </div>
+                
+                <!-- Logged In -->
+                <div id="mobile-logged-in" class="hidden space-y-4">
+                    <div class="p-5 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 text-center">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-3 shadow-xl">
+                            <i class="fas fa-user text-white text-2xl"></i>
+                        </div>
+                        <div id="mobile-welcome-text" class="text-xl font-bold text-white">Welcome, User!</div>
+                    </div>
+                    <button id="mobile-logout-btn" class="w-full p-5 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-bold text-lg rounded-2xl neon-hover transition-all shadow-2xl">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navbar State
+        let isLoggedIn = false;
+        let currentUser = 'John Doe';
+        let menuOpen = false;
+
+        // Elements
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-desktop');
+        const mobileLoginBtn = document.getElementById('mobile-login-btn');
+        const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+        const loggedInState = document.getElementById('logged-in-state');
+        const loggedOutState = document.getElementById('logged-out-state');
+        const mobileLoggedIn = document.getElementById('mobile-logged-in');
+        const mobileLoggedOut = document.getElementById('mobile-logged-out');
+        const usernameDisplay = document.getElementById('username-display');
+        const mobileWelcomeText = document.getElementById('mobile-welcome-text');
+
+        // Initialize
+        function init() {
+            updateAuthUI();
+            bindEvents();
+        }
+
+        // Update Auth UI
+        function updateAuthUI() {
+            if (isLoggedIn) {
+                // Desktop
+                loggedOutState.style.display = 'none';
+                loggedInState.style.display = 'flex';
+                usernameDisplay.textContent = currentUser;
+                
+                // Mobile
+                mobileLoggedOut.style.display = 'none';
+                mobileLoggedIn.style.display = 'block';
+                mobileWelcomeText.textContent = currentUser;
+            } else {
+                // Desktop
+                loggedInState.style.display = 'none';
+                loggedOutState.style.display = 'flex';
+                
+                // Mobile
+                mobileLoggedIn.style.display = 'none';
+                mobileLoggedOut.style.display = 'block';
+            }
+        }
+
+        // Toggle Login
+        function toggleLogin() {
+            isLoggedIn = !isLoggedIn;
+            if (isLoggedIn) {
+                currentUser = 'John Doe'; // Simulate
+            }
+            updateAuthUI();
+            if (menuOpen) closeMenu();
+            showToast(isLoggedIn ? '✅ Logged in!' : '👋 Logged out!');
+        }
+
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('-translate-y-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMenu();
+            }
+        }
+
+        function closeMenu() {
+            menuOpen = false;
+            mobileMenu.classList.add('-translate-y-full');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Event Bindings
+        function bindEvents() {
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+            
+            loginBtn.addEventListener('click', toggleLogin);
+            logoutBtn.addEventListener('click', toggleLogin);
+            mobileLoginBtn.addEventListener('click', toggleLogin);
+            mobileLogoutBtn.addEventListener('click', toggleLogin);
+            
+            // Keyboard
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && menuOpen) closeMenu();
+            });
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl px-6 py-3 shadow-2xl z-50 text-sm font-semibold animate-slide-in';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Start
+        init();
+    </script>
+
+</body>
+</html>

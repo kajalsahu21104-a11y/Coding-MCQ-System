@@ -1,0 +1,816 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ================= PREMIUM BACKGROUND ================= */
+/* ================= GALAXY UPGRADE BACKGROUND ================= */
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+
+  /* Deep Galaxy Purple */
+  background: white;
+}
+
+/* Main Glow Layer */
+body::before{
+  background:
+  radial-gradient(circle at 20% 40%, rgba(255,107,53,.25), transparent 50%),
+  radial-gradient(circle at 80% 60%, rgba(255,61,61,.20), transparent 50%),
+  radial-gradient(circle at 50% 20%, rgba(255,154,90,.20), transparent 50%)!important;
+}
+
+body::after{
+  background:
+  radial-gradient(circle at 10% 90%, rgba(255,107,53,.12), transparent 40%),
+  radial-gradient(circle at 90% 10%, rgba(255,61,61,.12), transparent 40%)!important;
+}
+
+@keyframes galaxyMove {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(-50px, 50px); }
+}
+
+/* Extra Glow Depth */
+
+@keyframes floatGlow {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(60px,-40px); }
+  100% { transform: translate(0,0); }
+}
+/* ================= GLASS MORPHISM ================= */
+
+/* ================= GLASSMORPHISM NAVBAR ================= */
+/* ======================================
+   PREMIUM MIX THEME NAVBAR
+====================================== */
+
+#navbar,
+.glass-navbar{
+
+  background: rgba(255,255,255,0.85) !important;
+
+  backdrop-filter: blur(25px) saturate(180%) !important;
+
+  border: 1px solid rgba(255,107,53,.15) !important;
+
+  border-bottom: 1px solid rgba(255,61,61,.20) !important;
+
+  box-shadow:
+    0 8px 32px rgba(255,107,53,.15),
+    0 0 20px rgba(236,72,153,.12),
+    0 0 25px rgba(124,58,237,.10),
+    inset 0 1px 0 rgba(255,255,255,.5) !important;
+
+  position: relative !important;
+}
+
+#navbar::before,
+.glass-navbar::before{
+
+  content:'';
+
+  position:absolute;
+  inset:0;
+
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.05)
+  );
+
+  border-radius:inherit;
+
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* NAV LINKS */
+
+.nav-link{
+
+  position:relative;
+  display:inline-block;
+
+  color:#1f2937 !important;
+
+  font-weight:600;
+
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* PREMIUM GRADIENT UNDERLINE */
+
+.nav-link::after{
+
+  content:'';
+
+  position:absolute;
+
+  bottom:-5px;
+  left:50%;
+
+  width:0%;
+  height:3px;
+
+  background:linear-gradient(
+    90deg,
+    #ff6b35,
+    #ff3d3d,
+    #ec4899,
+    #7c3aed
+  );
+
+  border-radius:50px;
+
+  transform:translateX(-50%) scaleX(0);
+
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+
+  box-shadow:
+    0 0 10px rgba(255,107,53,.4),
+    0 0 15px rgba(236,72,153,.3),
+    0 0 20px rgba(124,58,237,.2);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after{
+
+  width:100%;
+  transform:translateX(-50%) scaleX(1);
+}
+
+/* TEXT HOVER */
+
+.nav-link:hover{
+
+  background:linear-gradient(
+    135deg,
+    #ff6b35,
+    #ff3d3d,
+    #ec4899,
+    #7c3aed
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  transform:translateY(-2px);
+}
+
+/* ACTIVE LINK */
+
+.nav-link.active{
+
+  background:linear-gradient(
+    135deg,
+    #ff6b35,
+    #ff3d3d,
+    #ec4899,
+    #7c3aed
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}/* ======================================
+   PREMIUM BUTTON GLOW
+====================================== */
+
+.neon-btn,
+button:hover,
+.btn-gradient:hover,
+.quiz-card:hover{
+
+  box-shadow:
+    0 0 20px rgba(255,107,53,.35),
+    0 0 35px rgba(255,61,61,.25),
+    0 0 45px rgba(236,72,153,.20),
+    0 0 55px rgba(124,58,237,.15),
+    0 10px 25px rgba(0,0,0,.15)!important;
+
+  transform:translateY(-3px) scale(1.03)!important;
+}
+
+/* ======================================
+   GLASS MORPHISM CARD
+====================================== */
+
+.glass-morphism{
+
+  position:relative;
+
+  background:rgba(255,255,255,.85);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,107,53,.15);
+
+  border-radius:24px;
+
+  box-shadow:
+    0 10px 30px rgba(255,107,53,.10),
+    0 10px 30px rgba(236,72,153,.08),
+    0 10px 30px rgba(124,58,237,.05);
+}
+
+.glass-morphism::before{
+
+  content:'';
+
+  position:absolute;
+  inset:0;
+
+  background:linear-gradient(
+      135deg,
+      rgba(255,255,255,.35),
+      rgba(255,255,255,.05)
+  );
+
+  border-radius:inherit;
+  pointer-events:none;
+}
+
+/* ======================================
+   COURSE CARD
+====================================== */
+
+.courses-quiz-card{
+
+  position:relative;
+  overflow:hidden;
+
+  background:#fff;
+
+  border-radius:22px;
+
+  transition:.4s;
+}
+
+.courses-quiz-card:hover{
+  transform:translateY(-8px);
+}
+
+.courses-quiz-card::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+  );
+
+  transition:left .7s;
+}
+
+.courses-quiz-card:hover::before{
+  left:100%;
+}
+
+/* ======================================
+   ADDITIONAL QUIZ CARD
+====================================== */
+
+.additional-quiz-card{
+
+  position:relative;
+
+  background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.95),
+    rgba(255,245,240,.95)
+  );
+
+  border:1px solid rgba(255,107,53,.15);
+
+  border-radius:22px;
+
+  backdrop-filter:blur(20px);
+
+  transition:.4s;
+}
+
+.additional-quiz-card:hover{
+
+  transform:translateY(-10px);
+
+  box-shadow:
+    0 20px 40px rgba(255,107,53,.15),
+    0 10px 30px rgba(236,72,153,.10);
+}
+
+.additional-quiz-card::after{
+
+  content:'🔥';
+
+  position:absolute;
+
+  top:-8px;
+  right:12px;
+
+  font-size:20px;
+
+  animation:bounce 1.8s infinite;
+}
+
+/* ======================================
+   PREMIUM BUTTON
+====================================== */
+
+.additional-quiz-btn{
+
+  position:relative;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff3d3d,
+      #ec4899
+  );
+
+  color:#fff;
+
+  overflow:hidden;
+
+  transition:.4s;
+}
+
+.additional-quiz-btn:hover{
+
+  transform:translateY(-6px) scale(1.04);
+
+  box-shadow:
+    0 15px 30px rgba(255,61,61,.25),
+    0 0 25px rgba(236,72,153,.20);
+}
+
+.additional-quiz-btn::before{
+
+  content:'';
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.5),
+    transparent
+  );
+
+  transition:.7s;
+}
+
+.additional-quiz-btn:hover::before{
+  left:100%;
+}
+
+/* ======================================
+   QUIZ CARD
+====================================== */
+
+.quiz-card{
+
+  background:#fff;
+
+  border-radius:20px;
+
+  border:1px solid rgba(255,107,53,.12);
+
+  transition:.4s;
+}
+
+.quiz-card:hover{
+
+  cursor:pointer;
+
+  transform:translateY(-8px) scale(1.03);
+
+  box-shadow:
+    0 20px 35px rgba(255,107,53,.15),
+    0 15px 25px rgba(236,72,153,.10);
+}
+
+/* ======================================
+   OPTION BUTTON
+====================================== */
+
+.option-btn{
+
+  border:2px solid #ffd7c2;
+
+  background:#fff;
+
+  transition:.3s;
+}
+
+.option-btn:hover{
+
+  background:#fff5f0;
+
+  border-color:#ff6b35;
+
+  transform:scale(1.02);
+}
+
+/* ======================================
+   INPUTS
+====================================== */
+
+.input-error{
+
+  border-color:#ff3d3d;
+
+  box-shadow:
+  0 0 0 4px rgba(255,61,61,.12);
+}
+
+.input-success{
+
+  border-color:#22c55e;
+
+  box-shadow:
+  0 0 0 4px rgba(34,197,94,.12);
+}
+
+/* ======================================
+   PASSWORD ICON
+====================================== */
+
+.password-toggle{
+
+  color:#ff6b35;
+
+  transition:.3s;
+}
+
+.password-toggle:hover{
+  color:#ff3d3d;
+}
+
+/* ======================================
+   BUTTON GRADIENT
+====================================== */
+
+.btn-gradient{
+
+  background:linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff3d3d,
+      #ec4899
+  );
+
+  color:#fff;
+
+  border:none;
+
+  transition:.4s;
+}
+
+.btn-gradient:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:
+    0 15px 30px rgba(255,61,61,.25);
+}
+
+/* ======================================
+   MOBILE MENU
+====================================== */
+
+.mobile-menu{
+
+  background:rgba(255,255,255,.96);
+
+  backdrop-filter:blur(25px);
+}
+
+.mobile-nav-link{
+
+  color:#1f2937;
+
+  font-weight:600;
+}
+
+.mobile-nav-link:hover{
+
+  background:linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff3d3d,
+      #ec4899
+  );
+
+  color:#fff;
+
+  transform:translateX(8px);
+}
+
+/* ======================================
+   HAMBURGER
+====================================== */
+
+.hamburger-line{
+  background:#ff6b35;
+}
+
+/* ======================================
+   FOOTER
+====================================== */
+
+.footer{
+
+  background:linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff3d3d,
+      #7c3aed
+  );
+
+  color:white;
+
+  text-align:center;
+
+  padding:20px;
+}
+
+.footer a{
+  color:white;
+}
+
+.footer a:hover{
+  color:#fff5f0;
+}
+
+/* ======================================
+   STARS LAYER
+====================================== */
+
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+#quizBox:hover{
+    transform:translateY(-10px);
+    box-shadow:
+    0 20px 40px rgba(255,107,53,.18),
+    0 10px 30px rgba(255,61,61,.12),
+    0 0 30px rgba(236,72,153,.08);
+}
+
+#options button{
+    width:100%;
+    padding:15px 20px;
+    margin:10px 0;
+    border-radius:15px;
+    border:2px solid #ffd7c7;
+    background:white;
+    color:#1f2937;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#options button:hover{
+    background:linear-gradient(
+        135deg,
+        #fff5f0,
+        #ffe9df
+    );
+    border-color:#ff6b35;
+    transform:translateX(8px);
+    box-shadow:
+    0 10px 20px rgba(255,107,53,.12);
+}
+
+#options button.selected{
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d
+    );
+    color:white;
+    border:none;
+}
+
+#question{
+    animation:textGlow 3s infinite;
+}
+
+@keyframes textGlow{
+    0%,100%{
+        filter:drop-shadow(
+            0 0 5px rgba(255,107,53,.2)
+        );
+    }
+
+    50%{
+        filter:drop-shadow(
+            0 0 15px rgba(255,61,61,.4)
+        );
+    }
+}
+
+#profile-btn:hover,
+#login-btn:hover,
+#logout-btn:hover{
+
+    transform:
+    translateY(-3px)
+    scale(1.05);
+
+    box-shadow:
+    0 15px 30px rgba(255,107,53,.35),
+    0 0 25px rgba(255,61,61,.25);
+}
+
+#profile-btn i{
+    transition:.4s;
+}
+
+#profile-btn:hover i{
+    transform:rotate(15deg) scale(1.2);
+}
+
+#welcome-msg{
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    font-weight:700;
+}
+/* ================= LOGO ================= */
+
+.logo-text{
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ================= SEARCH INPUT ================= */
+
+.premium-search{
+
+    width:280px;
+
+    padding:12px 45px 12px 18px;
+
+    border-radius:16px;
+
+    border:2px solid rgba(255,107,53,.15);
+
+    background:rgba(255,255,255,.95);
+
+    color:#1f2937;
+
+    font-weight:500;
+
+    transition:.4s;
+
+    box-shadow:
+    0 5px 15px rgba(255,107,53,.08);
+}
+
+.premium-search:focus{
+
+    outline:none;
+
+    border-color:#ff6b35;
+
+    box-shadow:
+    0 0 0 4px rgba(255,107,53,.12),
+    0 10px 25px rgba(255,107,53,.15);
+}
+
+/* ================= SEARCH ICON ================= */
+
+.search-btn{
+
+    position:absolute;
+
+    right:15px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#ff6b35;
+
+    transition:.3s;
+}
+
+.search-btn:hover{
+
+    color:#ff3d3d;
+
+    transform:
+    translateY(-50%)
+    scale(1.2);
+}
+
+/* ================= RESULTS ================= */
+
+#searchResults{
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 35px rgba(255,107,53,.15);
+
+    border:1px solid rgba(255,107,53,.12);
+}
+
+#noResults{
+    color:#6b7280;
+}
+
+/* ================= HAMBURGER ================= */
+
+.hamburger-line{
+
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d
+    );
+
+    height:3px;
+
+    border-radius:10px;
+}
+
+/* ================= LOGO ANIMATION ================= */
+
+@keyframes logoGlow{
+
+    0%,100%{
+        filter:drop-shadow(
+        0 0 5px rgba(255,107,53,.2));
+    }
+
+    50%{
+        filter:drop-shadow(
+        0 0 15px rgba(255,61,61,.4));
+    }
+}
+
+.logo-text{
+    animation:logoGlow 3s infinite;
+}
+
+
+.float-animation{
+    animation: floatRocket 3s ease-in-out infinite;
+}
+
+@keyframes floatRocket{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+#start-screen button:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:
+    0 15px 35px rgba(255,107,53,.45),
+    0 8px 20px rgba(255,61,61,.30);
+}

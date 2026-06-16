@@ -1,0 +1,109 @@
+{
+  "React Quiz": {
+    "color": "indigo-400",
+    "icon": "fab fa-react",
+    "questions": [
+      {
+        "q": "React kya hai?",
+        "a": ["Framework", "Library", "Language", "OS"],
+        "c": 1
+      },
+      {
+        "q": "JSX ka full form?",
+        "a": ["JavaScript XML", "JSON", "JS Extend", "None"],
+        "c": 0
+      },
+      {
+        "q": "React kis company ne banaya?",
+        "a": ["Google", "Facebook", "Microsoft", "Amazon"],
+        "c": 1
+      },
+      {
+        "q": "Component ka use?",
+        "a": ["Reuse", "Speed", "Design", "All"],
+        "c": 3
+      },
+      {
+        "q": "useState kya hai?",
+        "a": ["Hook", "Function", "Library", "API"],
+        "c": 0
+      },
+      {
+        "q": "Props ka use?",
+        "a": ["Data pass", "CSS", "Loop", "None"],
+        "c": 0
+      },
+      {
+        "q": "Virtual DOM kis ka part?",
+        "a": ["Angular", "Vue", "React", "Node"],
+        "c": 2
+      },
+      {
+        "q": "React file extension?",
+        "a": [".js", ".jsx", ".html", ".react"],
+        "c": 1
+      },
+      {
+        "q": "useEffect ka use?",
+        "a": ["API Call", "CSS", "Loop", "None"],
+        "c": 0
+      },
+      {
+        "q": "React me event kaise likhte?",
+        "a": ["onclick", "onClick", "click", "event"],
+        "c": 1
+      },
+      {
+        "q": "React fast kyu hai?",
+        "a": ["Virtual DOM", "HTML", "CSS", "JS"],
+        "c": 0
+      },
+      {
+        "q": "React me routing ke liye?",
+        "a": ["axios", "redux", "react-router", "vite"],
+        "c": 2
+      },
+      {
+        "q": "Key prop use hota hai?",
+        "a": ["Form", "List", "Button", "Input"],
+        "c": 1
+      },
+      {
+        "q": "Fragment ka use?",
+        "a": ["Extra div", "Multiple elements", "CSS", "None"],
+        "c": 1
+      },
+      {
+        "q": "Controlled component?",
+        "a": ["State control", "DOM", "JS", "None"],
+        "c": 0
+      },
+      {
+        "q": "React me hooks use kab?",
+        "a": ["Class", "Function", "Both", "None"],
+        "c": 1
+      },
+      {
+        "q": "Default export ka syntax?",
+        "a": ["export", "default", "export default", "module"],
+        "c": 2
+      },
+      {
+        "q": "React app start command?",
+        "a": ["npm run", "npm start", "node app", "react start"],
+        "c": 1
+      },
+      {
+        "q": "State update ka method?",
+        "a": ["setState", "update", "change", "None"],
+        "c": 0
+      },
+      {
+        "q": "React me single root element?",
+        "a": ["Yes", "No", "Optional", "None"],
+        "c": 0
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Notes & MCQ Platform - Expanded</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile-menu.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="perfect-buttons.css">
+<link rel="stylesheet" href="mobile-menu.css">
+
+
+</head>
+<body class="min-h-screen text-gray-800">
+<canvas id="stars"></canvas>
+    <div id="app">
+        <!-- Navigation Bar -->
+<nav id="navbar" class="glass-navbar fixed top-0 left-0 w-full z-50 shadow-lg">
+  <!-- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> -->
+    
+<!-- Main Navbar -->
+<div class="flex items-center justify-between h-16">
+
+    <!-- Logo + Hamburger -->
+    <div class="flex items-center space-x-4">
+
+        <span
+            style="
+            font-size:24px;
+            font-weight:800;
+            background:linear-gradient(
+                135deg,
+                #ff6b35,
+                #ff3d3d,
+                #ec4899
+            );
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            letter-spacing:1px;
+            ">
+            CODE-NOTES
+        </span>
+
+        <!-- Hamburger -->
+        <button class="hamburger-btn md:hidden"
+                onclick="toggleMobileMenu()">
+
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+
+        </button>
+
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center space-x-6">
+
+        <!-- Search -->
+        <div class="relative">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search tests..."
+                class="premium-search"/>
+
+            <button id="searchBtn"
+                class="search-btn">
+
+                <i class="fas fa-search"></i>
+
+            </button>
+
+            <!-- Results -->
+            <div id="searchResults"
+                class="absolute top-full left-0 w-full sm:w-72 mt-2 hidden z-50">
+
+                <div id="noResults"
+                    class="p-4 text-center text-sm">
+                    Test not found 🔍
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Links -->
+        <a href="#" onclick="showPage('home')" class="nav-link">🏠 Home</a>
+        <a href="all-bscs-complete.html" class="nav-link">📚 All BSCS Tests</a>
+        <a href="about.html" class="nav-link">👤 About Me</a>
+        <a href="sm.html" class="nav-link">📖 Study Material</a>
+        <a href="project.html" class="nav-link">💡 Project Ideas </a>
+      </div>
+
+      <!-- Right Side -->
+<!-- Right Side -->
+<div class="flex items-center space-x-3">
+
+    <span id="welcome-msg"
+        class="text-sm hidden"
+        style="
+        color:#ff6b35;
+        font-weight:600;
+        ">
+    </span>
+
+    <!-- Profile -->
+    <button id="profile-btn"
+        onclick="goToProfile()"
+        class="hidden"
+        style="
+        width:45px;
+        height:45px;
+        border-radius:50%;
+        border:none;
+        cursor:pointer;
+
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899
+        );
+
+        color:white;
+
+        box-shadow:
+        0 8px 20px rgba(255,107,53,.25);
+
+        transition:.4s;
+        ">
+
+        <i class="fas fa-user"></i>
+
+    </button>
+
+    <!-- Logout -->
+    <button onclick="handleLogout()"
+        id="logout-btn"
+        class="hidden"
+        style="
+        background:linear-gradient(
+        135deg,
+        #ff3d3d,
+        #dc2626
+        );
+
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        border:none;
+        font-weight:600;
+        cursor:pointer;
+
+        transition:.4s;
+        ">
+        Logout
+    </button>
+
+    <!-- Login -->
+    <button onclick="showPage('auth')"
+        id="login-btn"
+        style="
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d
+        );
+
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        border:none;
+        font-weight:600;
+        cursor:pointer;
+
+        box-shadow:
+        0 8px 20px rgba(255,107,53,.25);
+
+        transition:.4s;
+        ">
+        Login
+    </button>
+
+</div>
+
+    <!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu md:hidden">
+      <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="mobile-nav-link">🏠 Home</a>
+      <a href="all-bscs-complete.html" onclick="toggleMobileMenu()" class="mobile-nav-link">📚 All BSCS Tests</a>
+      <a href="about.html" onclick="toggleMobileMenu()" class="mobile-nav-link">👤 About Me</a>
+      <a href="sm.html" onclick="toggleMobileMenu()" class="mobile-nav-link">📖 Study Material</a>
+      <a href="project.html" onclick="toggleMobileMenu()" class="mobile-nav-link">💡 Project Ideas </a>
+    </div>
+
+  </div>
+</nav>
+
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <div id="mouseLight"></div>
+            <!-- Auth Section -->
+<!-- AUTH SECTION -->
+<style>
+
+
+/* ======================================
+   PREMIUM GLASS MORPHISM
+====================================== */
+
+.glass-morphism{
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(25px);
+
+  border:1px solid rgba(255,107,53,.20);
+
+  border-radius:24px;
+
+  box-shadow:
+    0 10px 30px rgba(255,107,53,.10),
+    0 10px 25px rgba(255,61,61,.08);
+
+  transition:.4s;
+}
+
+/* ======================================
+   HOVER LIFT
+====================================== */
+
+.glass-morphism:hover{
+
+  transform:translateY(-12px) scale(1.02);
+
+  box-shadow:
+    0 15px 40px rgba(255,107,53,.18),
+    0 10px 30px rgba(236,72,153,.15),
+    0 0 25px rgba(255,61,61,.12);
+}
+
+/* ======================================
+   PREMIUM GLOW
+====================================== */
+
+@keyframes glow{
+
+  0%,100%{
+    box-shadow:
+    0 0 20px rgba(255,107,53,.25);
+  }
+
+  50%{
+    box-shadow:
+    0 0 45px rgba(255,61,61,.35),
+    0 0 60px rgba(236,72,153,.20);
+  }
+}
+
+.glow-animation{
+  animation:glow 2.5s infinite;
+}
+
+/* ======================================
+   INPUT STYLE
+====================================== */
+
+#auth-page input{
+
+  background:#fff;
+
+  color:#1f2937;
+
+  border:2px solid #ffd2be;
+
+  border-radius:14px;
+
+  transition:.3s;
+}
+
+#auth-page input::placeholder{
+  color:#9ca3af;
+}
+
+#auth-page input:focus{
+
+  border-color:#ff6b35;
+
+  box-shadow:
+    0 0 0 4px rgba(255,107,53,.12);
+
+  outline:none;
+}
+
+/* ======================================
+   PASSWORD ICON
+====================================== */
+
+.password-container{
+  position:relative;
+}
+
+.password-toggle{
+
+  position:absolute;
+  right:12px;
+  top:50%;
+
+  transform:translateY(-50%);
+
+  cursor:pointer;
+
+  color:#ff6b35;
+
+  transition:.3s;
+}
+
+.password-toggle:hover{
+  color:#ff3d3d;
+}
+
+/* ======================================
+   PREMIUM BUTTON
+====================================== */
+
+#auth-page button{
+
+  background:linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff3d3d,
+      #ff3d3d
+  ) !important;
+
+  color:white;
+
+  border:none;
+
+  border-radius:14px;
+
+  box-shadow:
+    0 8px 20px rgba(255,107,53,.20);
+
+  transition:.35s;
+}
+
+#auth-page button:hover{
+
+  transform:translateY(-3px) scale(1.04);
+
+  box-shadow:
+    0 15px 35px rgba(255,61,61,.25),
+    0 0 20px rgba(236,72,153,.15);
+}
+
+/* ======================================
+   TITLE GRADIENT
+====================================== */
+
+#auth-title{
+
+  background:linear-gradient(
+      135deg,
+      #ff6b35,
+      #ff3d3d,
+      #ff3d3d,
+      #7c3aed
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  font-weight:800;
+}
+
+/* ======================================
+   LINKS
+====================================== */
+
+#auth-page a{
+
+  color:#ff6b35;
+
+  font-weight:600;
+
+  transition:.3s;
+}
+
+#auth-page a:hover{
+
+  color:#ff3d3d;
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media(max-width:768px){
+
+  .glass-morphism{
+    padding:20px !important;
+    margin:10px;
+  }
+
+  #auth-page button{
+    width:100%;
+  }
+}
+
+@media(max-width:480px){
+
+  .glass-morphism{
+    padding:15px !important;
+  }
+
+  #auth-title{
+    font-size:1.8rem;
+  }
+}
+
+</style>
+
+
+<div id="auth-page" class="flex justify-center items-center min-h-[80vh]">
+    <div class="glass-morphism p-8 rounded-2xl shadow-2xl w-full max-w-md border-t-4 border-indigo-600 glow-animation">
+
+        <h2 id="auth-title" class="text-3xl font-bold text-center mb-6 slide-in-left">
+            Student Register
+        </h2>
+        
+        <!-- REGISTER -->
+        <div id="register-form">
+            <div class="space-y-4">
+                <input type="text" id="reg-name" placeholder="Pura Naam" class="w-full px-4 py-2 rounded-lg outline-none">
+                <input type="email" id="reg-email" placeholder="Email ID" class="w-full px-4 py-2 rounded-lg outline-none">
+                <input type="tel" id="reg-phone" placeholder="Mobile Number" class="w-full px-4 py-2 rounded-lg outline-none">
+
+                <div class="password-container">
+                    <input id="reg-pass" type="password" class="w-full px-4 py-2 rounded-lg outline-none" placeholder="Password (4 characters)">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('reg-pass')"></i>
+                </div>
+
+                <button onclick="handleRegister()" class="w-full text-white py-3 rounded-lg font-bold">
+                    Register Karein
+                </button>
+            </div>
+
+            <p class="text-center mt-4 text-sm text-gray-300">
+                Pehle se account hai? 
+                <a href="#" onclick="toggleAuth(false)" class="font-semibold underline">
+                    Login Karein
+                </a>
+            </p>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="login-form" class="hidden">
+            <div class="space-y-4">
+                <input type="text" id="login-id" placeholder="Email ya Phone" class="w-full px-4 py-2 rounded-lg outline-none">
+
+                <div class="password-container">
+                    <input id="login-pass" type="password" class="w-full px-4 py-2 rounded-lg outline-none" placeholder="Password (4 characters)">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('login-pass')"></i>
+                </div>
+
+                <button onclick="handleLogin()" class="w-full text-white py-3 rounded-lg font-bold">
+                    Login Karein
+                </button>
+            </div>
+
+            <p class="text-center mt-4 text-sm text-gray-400">
+                Admin ke liye use karein: <b>admin</b>
+            </p>
+
+            <p class="text-center mt-4 text-sm text-gray-300">
+                Naya account? 
+                <a href="#" onclick="toggleAuth(true)" class="font-semibold underline">
+                    Register Karein
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+            <!-- About Me Page -->
+
+
+            <!-- Home Page -->
+
+<section id="Welcome" class="text-center mb-16">
+    <div class="glass-morphism rounded-3xl p-12 max-w-4xl mx-auto shadow-2xl"
+        style="background: rgba(255,255,255,0.05); backdrop-filter: blur(30px);
+        border:1px solid rgba(168,85,247,0.3);
+        box-shadow:0 0 40px rgba(168,85,247,0.2), 0 0 80px rgba(236,72,153,0.1);">
+
+        <div class="text-6xl mb-6 float-animation">🚀</div>
+
+       <h1 class="text-5xl font-extrabold mb-4 slide-in-left"
+    style="
+    background: linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+">
+    Welcome to Coding MCQ Platform
+</h1>
+
+        <p class="text-xl mb-8 slide-in-right"
+            style="color:#6b7280;">
+            Test your programming knowledge with our comprehensive MCQ tests. Choose from various programming languages and challenge yourself!
+        </p>
+
+        <div class="flex justify-center space-x-4">
+            <button onclick="scrollToCourses()"
+                style="background:linear-gradient(45deg,#ff6b35,#ff3d3d);
+                color:white; padding:16px 32px; border-radius:50px;
+                font-weight:bold; font-size:18px;
+                box-shadow:0 0 25px rgba(168,85,247,0.5);
+                transition:0.3s;"
+                onmouseover="this.style.transform='scale(1.05)'"
+                onmouseout="this.style.transform='scale(1)'">
+                ▶ Start Testing
+            </button>
+
+            <button onclick="window.location.href='about.html'"
+                style="background:rgba(255,255,255,0.1);
+                color:#ff6b35; padding:16px 32px; border-radius:50px;
+                font-weight:bold; font-size:18px;
+                border:1px solid rgba(168,85,247,0.5);
+                transition:0.3s;"
+                onmouseover="this.style.background='rgba(168,85,247,0.2)'"
+                onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+                ℹ Learn More
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="hidden">
+    <div style="max-width:900px; margin:auto; padding:20px;">
+        
+        <div class="text-center mb-12">
+            <h1 style="font-size:40px; font-weight:bold;
+                background:linear-gradient(90deg,#ff6b35,#ff3d3d);
+                -webkit-background-clip:text; color:transparent;">
+                Course Home
+            </h1>
+             <header style="font-size:40px; font-weight:bold;
+                background:linear-gradient(90deg,#ff6b35,#ff3d3d);
+                -webkit-background-clip:text; color:transparent;">
+                
+                <h2>🔥 Top Coding Quiz</h2>
+            </header>
+            <p style="color:#6b7280;">Language chunein aur test shuru karein.</p>
+        </div>
+
+        <div id="courses-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 mb-8"></div>
+
+
+        <div style="margin-top:40px; text-align:center;">
+           
+
+            <h2 style="
+               font-size:24px;
+               font-weight:bold;
+               margin:20px 0;
+               color:#ff6b35;
+               ">
+               Additional Quizzes
+            </h2>
+            <div id="additional-quizzes" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        </div>
+
+      <div id="quizBox"
+    class="glass-morphism reveal"
+    style="
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,107,53,.15);
+    margin-top:20px;
+    padding:30px;
+    border-radius:24px;
+    display:none;
+    color:#1f2937;
+
+    box-shadow:
+    0 10px 30px rgba(255,107,53,.12),
+    0 5px 20px rgba(255,61,61,.08);
+
+    transition:all .4s ease;
+">
+
+    <h3 id="question"
+        style="
+        font-size:24px;
+        font-weight:700;
+        margin-bottom:20px;
+
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899
+        );
+
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        background-clip:text;
+        ">
+    </h3>
+
+    <div id="options"></div>
+
+    <p id="progress"
+       style="
+       margin-top:20px;
+       font-size:16px;
+       font-weight:600;
+       color:#ff6b35;
+       ">
+    </p>
+
+</div>
+
+</div>
+</div>  <div id="quiz-page" class="hidden max-w-2xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl shadow-xl min-h-[450px] flex flex-col justify-between">
+                    <!-- Start Screen -->
+                  <div id="start-screen" class="text-center py-20">
+
+    <div class="text-7xl mb-6 float-animation">🚀</div>
+
+    <h2 id="start-title"
+        style="
+        background:linear-gradient(135deg,#ff6b35,#ff3d3d);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        font-size:2.2rem;
+        font-weight:800;">
+        Test Shuru Karein
+    </h2>
+
+    <p style="
+        color:#6b7280;
+        font-size:18px;
+        margin:25px 0;">
+        Apne knowledge ko test karein aur score dekhein!
+    </p>
+
+    <button onclick="beginQuiz()"
+        style="
+        background:linear-gradient(135deg,#ff6b35,#ff3d3d);
+        color:white;
+        padding:16px 40px;
+        border:none;
+        border-radius:50px;
+        font-size:18px;
+        font-weight:700;
+        box-shadow:0 10px 30px rgba(255,107,53,.35);
+        transition:.4s;">
+        🚀 Start Test
+    </button>
+
+</div>
+
+                    <div id="quiz-container" class="hidden">
+<div class="flex justify-between items-center mb-6">
+                            <h2 id="quiz-title" class="text-2xl font-bold Orange Gradient">Topic</h2>
+                            <div class="flex items-center space-x-3">
+                                <button id="back-btn" onclick="goBack()" class="bg-gray-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-gray-600 transition hidden">Back</button>
+                                <button onclick="cancelQuiz()" class="bg-red-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-red-600 transition">Cancel Test</button>
+                                <span id="question-count" class="bg-indigo-100 Orange Gradient px-3 py-1 rounded-full text-sm font-bold"></span>
+                                <span id="timer" class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-bold">⏳ 02:00</span>
+                            </div>
+                        </div>
+                        <p id="question-text" class="text-xl font-semibold mb-8 text-gray-800"></p>
+                        <div id="options-container" class="space-y-4"></div>
+                    </div>
+
+                    <div id="result-container" class="hidden text-center py-10">
+                        <div class="text-7xl mb-4">🏆</div>
+                        <h3 class="text-3xl font-bold mb-2">Quiz Khatam!</h3>
+                        <p class="text-xl text-gray-600 mb-8">Score: <span id="final-score" class="#ff6b35 font-extrabold text-3xl"></span></p>
+                        <div id="review-container" style="margin-top:20px;"></div>
+                       <button onclick="showPage('home')" class="back-home-btn">
+    <i class="fas fa-arrow-left"></i> Back to Home
+</button>
+
+<style>
+.back-home-btn{
+    background:linear-gradient(135deg,#ff6b35,#ff3d3d);
+    color:white;
+
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+
+    font-weight:700;
+    font-size:16px;
+
+    cursor:pointer;
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    box-shadow:0 8px 20px rgba(255,107,53,0.3);
+
+    transition:0.3s ease;
+}
+
+.back-home-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(255,107,53,0.5);
+}
+
+.back-home-btn:active{
+    transform:scale(0.95);
+}
+</style>
+</div>
+                </div>
+            </div> 
+<!-- WHY CHOOSE -->
+    <section id="Why-Choose" class="mb-16 reveal">
+
+    <div class="text-center mb-12">
+        <h2 class="hero-title slide-in-left"
+            style="
+            font-size:40px;
+            font-weight:bold;
+            background:linear-gradient(
+                135deg,
+                #ff6b35,
+                #ff3d3d,
+                #ec4899
+            );
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;">
+            Why Choose Our Platform?
+        </h2>
+
+        <p class="slide-in-right" style="color:#6b7280;">
+            Experience the best in coding education
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Card 1 -->
+        <div class="glass-morphism reveal glow-animation p-8 rounded-2xl text-center shadow-xl"
+             style="animation-delay:0.1s;">
+
+            <div class="text-5xl mb-4 float-animation"
+                 style="color:#ff6b35;">
+                <i class="fas fa-brain"></i>
+            </div>
+
+            <h3 style="color:#1f2937;"
+                class="font-bold text-xl mb-4">
+                Smart Learning
+            </h3>
+
+            <p style="color:#6b7280;">
+                Adaptive questions that match your skill level and help you learn effectively.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-morphism reveal glow-animation p-8 rounded-2xl text-center shadow-xl"
+             style="animation-delay:0.2s;">
+
+            <div class="text-5xl mb-4 float-animation"
+                 style="color:#ff3d3d;">
+                <i class="fas fa-trophy"></i>
+            </div>
+
+            <h3 style="color:#1f2937;"
+                class="font-bold text-xl mb-4">
+                Track Progress
+            </h3>
+
+            <p style="color:#6b7280;">
+                Monitor your improvement with detailed score tracking and performance analytics.
+            </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-morphism reveal glow-animation p-8 rounded-2xl text-center shadow-xl"
+             style="animation-delay:0.3s;">
+
+            <div class="text-5xl mb-4 float-animation"
+                 style="color:#ec4899;">
+                <i class="fas fa-users"></i>
+            </div>
+
+            <h3 style="color:#1f2937;"
+                class="font-bold text-xl mb-4">
+                Community Driven
+            </h3>
+
+            <p style="color:#6b7280;">
+                Join thousands of developers learning and growing together on our platform.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+        </main>
+    </div>
+
+    <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="coding-bg">
+
+    <i class="fab fa-html5 icon html"></i>
+    <i class="fab fa-css3-alt icon css"></i>
+    <i class="fab fa-js icon js"></i>
+    <i class="fab fa-python icon python"></i>
+
+    <i class="fas fa-database icon db"></i>
+    <i class="fas fa-code icon code"></i>
+    <i class="fas fa-laptop-code icon laptop"></i>
+    <i class="fas fa-terminal icon terminal"></i>
+
+    <i class="fab fa-react icon react"></i>
+    <i class="fab fa-node-js icon node"></i>
+
+</div>
+
+<style>
+
+/* =========================
+   PREMIUM CODING BACKGROUND
+========================= */
+
+.coding-bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ICON STYLE */
+.icon{
+    position:absolute;
+    font-size:40px;
+
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #7c3aed,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    opacity:0.6;
+    filter:blur(0.2px);
+
+    animation:float 14s ease-in-out infinite;
+}
+
+/* POSITIONS (Balanced Layout) */
+
+.html{top:10%;left:8%;}
+.css{top:15%;right:10%;}
+.js{top:55%;left:6%;}
+.python{top:80%;right:10%;}
+.db{top:35%;left:45%;}
+.code{top:12%;left:70%;}
+.laptop{top:70%;left:55%;}
+.terminal{top:45%;right:35%;}
+.react{top:82%;left:25%;}
+.node{top:28%;left:30%;}
+
+/* SMOOTH FLOAT */
+@keyframes float{
+    0%   {transform:translateY(0px) rotate(0deg) scale(1);}
+    50%  {transform:translateY(-25px) rotate(8deg) scale(1.05);}
+    100% {transform:translateY(0px) rotate(0deg) scale(1);}
+}
+
+/* HOVER EFFECT (optional glow feel) */
+.icon:hover{
+    opacity:0.25;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.4));
+}
+
+/* MOBILE OPTIMIZED */
+@media (max-width:768px){
+    .icon{
+        font-size:38px;
+        opacity:0.07;
+    }
+}
+
+</style>
+
+    <!-- Security Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center z-[200]">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm">
+            <h3 class="text-xl font-bold mb-2">Admin Password</h3>
+            <input type="password" id="admin-pass" placeholder="Password (admin123)" class="w-full p-3 border rounded-xl mb-4">
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeAdminModal()" class="text-gray-400">Cancel</button>
+                <button onclick="verifyAdmin()" class="Orange-Red Gradient text-white px-6 py-2 rounded-xl font-bold">Verify</button>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl opacity-0 transition-opacity z-[100]"></div>
+    <!-- Footer -->
+
+   <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Footer -->
+
+<footer style="background:linear-gradient(135deg,#0f172a,#1e293b);color:white;margin-top:60px;padding-top:50px;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;max-width:1200px;margin:auto;padding:0 25px;">
+
+    <!-- Logo Section -->
+    <div>
+        <h2 style="
+            font-size:28px;
+            font-weight:800;
+            background:linear-gradient(135deg,#ff6b35,#ff3d3d,#ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:15px;">
+            🚀 CODE-NOTES
+        </h2>
+
+        <p style="color:#cbd5e1;line-height:1.8;">
+            Learn Coding, Practice MCQs, Explore Study Materials,
+            Build Projects and Improve Your Skills Every Day.
+        </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+        <h3 style="margin-bottom:15px;color:#fff;">
+            <i class="fas fa-link"></i> Quick Links
+        </h3>
+
+        <ul style="list-style:none;padding:0;">
+
+            <li style="margin:12px 0;">
+                <a href="#"
+                   onclick="showPage('home')"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="all-bscs-complete.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-book-open"></i> All BSCS Tests
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="about.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-user"></i> About Me
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="sm.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-graduation-cap"></i> Study Material
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="project.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-lightbulb"></i> Project Ideas
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Platform Stats -->
+    <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-chart-line"></i> Platform Stats
+        </h3>
+
+        <p style="color:#cbd5e1;">
+            🔥 50+ Quiz Categories
+        </p>
+
+        <p style="color:#cbd5e1;">
+            📚 5000+ MCQ Questions
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🎯 Daily Coding Practice
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🏆 Skill Development
+        </p>
+    </div>
+
+    <!-- Social Media -->
+    <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-share-alt"></i> Follow Me
+        </h3>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+            <a href="https://www.instagram.com/your_username"
+               target="_blank"
+               title="Instagram"
+               style="
+               width:50px;
+               height:50px;
+               background:#E1306C;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@your_channel"
+               target="_blank"
+               title="YouTube"
+               style="
+               width:50px;
+               height:50px;
+               background:#FF0000;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/your_profile"
+               target="_blank"
+               title="LinkedIn"
+               style="
+               width:50px;
+               height:50px;
+               background:#0077B5;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://github.com/your_username"
+               target="_blank"
+               title="GitHub"
+               style="
+               width:50px;
+               height:50px;
+               background:#24292e;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-github"></i>
+            </a>
+
+        </div>
+
+        <p style="margin-top:15px;color:#cbd5e1;">
+            Connect with me on social platforms 🚀
+        </p>
+    </div>
+
+</div>
+
+<!-- Bottom -->
+<div style="
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#cbd5e1;">
+
+    🚀 Keep Learning • Keep Growing • Keep Coding 💻
+
+    <br><br>
+
+    © 2026 CODE-NOTES | All Rights Reserved ❤️
+</div>
+
+
+</footer>
+    <script>
+        let currentUser = null;
+        let isAdmin = false;
+
+
+        let coursesDB = JSON.parse(localStorage.getItem('coding_courses')) || {};
+
+        // Load additional quiz courses from localStorage
+
+let coursesGridQuizzes = {
+    'HTML Quiz': { color: 'orange-400', icon: 'fab fa-html5', questions: [
+    { q: "HTML ka full form kya hai?", a: ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlinks and Text Markup Language", "None"], c: 0 },
+    { q: "HTML ka use kis liye hota hai?", a: ["Styling", "Structure", "Database", "Programming"], c: 1 },
+    { q: "Heading tag konsa hai?", a: ["<h1>", "<head>", "<title>", "<p>"], c: 0 },
+    { q: "Image insert karne ka tag?", a: ["<img>", "<image>", "<pic>", "<src>"], c: 0 },
+    { q: "Link banane ka tag?", a: ["<a>", "<link>", "<href>", "<url>"], c: 0 },
+    { q: "HTML file extension?", a: [".html", ".ht", ".web", ".page"], c: 0 },
+    { q: "Line break tag?", a: ["<br>", "<break>", "<lb>", "<line>"], c: 0 },
+    { q: "Table tag?", a: ["<table>", "<tab>", "<tr>", "<td>"], c: 0 },
+    { q: "Form tag?", a: ["<form>", "<input>", "<label>", "<submit>"], c: 0 },
+    { q: "HTML kaisa language hai?", a: ["Programming", "Markup", "Scripting", "Database"], c: 1 }
+]},
+
+'CSS Quiz': { color: 'blue-300', icon: 'fab fa-css3-alt', questions: [
+    { q: "CSS ka full form?", a: ["Creative Style Sheet", "Cascading Style Sheets", "Computer Style Sheet", "Color Style Sheet"], c: 1 },
+    { q: "CSS ka use kis liye hota hai?", a: ["Structure", "Design", "Database", "Server"], c: 1 },
+    { q: "CSS file extension?", a: [".css", ".style", ".design", ".html"], c: 0 },
+    { q: "Text color change karne ka property?", a: ["font-color", "color", "text-color", "style"], c: 1 },
+    { q: "Background color property?", a: ["bgcolor", "background", "background-color", "color-bg"], c: 2 },
+    { q: "Font size property?", a: ["text-size", "font-size", "size", "font"], c: 1 },
+    { q: "CSS kaha likh sakte hain?", a: ["Inline", "Internal", "External", "All"], c: 3 },
+    { q: "Class selector ka symbol?", a: ["#", ".", "@", "*"], c: 1 },
+    { q: "ID selector ka symbol?", a: ["#", ".", "$", "&"], c: 0 },
+    { q: "CSS ka latest version?", a: ["CSS2", "CSS3", "CSS5", "CSS6"], c: 1 }
+]},
+
+'C Language Quiz': { color: 'gray-500', icon: 'fas fa-code', questions: [
+    { q: "C language kisne banayi?", a: ["Dennis Ritchie", "James Gosling", "Guido van Rossum", "Bjarne Stroustrup"], c: 0 },
+    { q: "C kaisa language hai?", a: ["OOP", "Procedural", "Scripting", "Functional"], c: 1 },
+    { q: "Main function syntax?", a: ["main()", "int main()", "void main()", "Both"], c: 3 },
+    { q: "Header file include ka symbol?", a: ["#include", "@include", "$include", "&include"], c: 0 },
+    { q: "Print function?", a: ["print()", "echo()", "printf()", "cout"], c: 2 },
+    { q: "Loop example?", a: ["for", "while", "do-while", "All"], c: 3 },
+    { q: "Array syntax?", a: ["int a[]", "int[] a", "array a", "a<int>"], c: 0 },
+    { q: "C language compile hoti hai ya interpreted?", a: ["Compiled", "Interpreted", "Both", "None"], c: 0 },
+    { q: "Comment syntax?", a: ["//", "/* */", "Both", "#"], c: 2 },
+    { q: "C file extension?", a: [".c", ".cpp", ".cs", ".java"], c: 0 }
+]},
+
+'Bootstrap Quiz': { color: 'purple-500', icon: 'fab fa-bootstrap', questions: [
+    { q: "Bootstrap kya hai?", a: ["Framework", "Programming Language", "Database", "OS"], c: 0 },
+    { q: "Bootstrap kis language par based hai?", a: ["HTML + CSS + JS", "Python", "Java", "C++"], c: 0 },
+    { q: "Bootstrap kis company ne banaya?", a: ["Google", "Twitter", "Facebook", "Microsoft"], c: 1 },
+    { q: "Bootstrap ka latest version konsa hai?", a: ["3", "4", "5", "6"], c: 2 },
+    { q: "Container class ka use kis liye hota hai?", a: ["Layout", "Buttons", "Forms", "Images"], c: 0 },
+    { q: "Bootstrap me grid system kitne columns ka hota hai?", a: ["6", "10", "12", "16"], c: 2 },
+    { q: "Button class example?", a: ["btn-primary", "button-main", "primary-btn", "btn-main"], c: 0 },
+    { q: "Bootstrap CSS add karne ke liye kya use karte hain?", a: ["CDN", "Script", "Compiler", "Database"], c: 0 },
+    { q: "Responsive design ka matlab?", a: ["Mobile friendly", "Fast website", "Offline website", "Database website"], c: 0 },
+    { q: "Bootstrap ka icon library ka naam?", a: ["Font Awesome", "Bootstrap Icons", "Material Icons", "All"], c: 1 }
+]},
+
+ 'JavaScript': { color: 'yellow-400', icon: 'fab fa-js', questions: [
+                { q: "JS ek ___ language hai.", a: ["Static", "Compiled", "Interpreted", "Low-level"], c: 2 },
+                { q: "typeof null kya hai?", a: ["null", "undefined", "object", "string"], c: 2 },
+                { q: "ES6 kab aaya?", a: ["2014", "2015", "2016", "2013"], c: 1 },
+                { q: "Variable scope 'let' kaisa hota hai?", a: ["Global", "Block", "Function", "Module"], c: 1 },
+                { q: "NaN ka full form?", a: ["New and Nice", "Not a Number", "Not a Null", "Neutral"], c: 1 },
+                { q: "Strict comparison operator?", a: ["=", "==", "===", "!=="], c: 2 },
+                { q: "Array ki length check karne ke liye?", a: ["count()", "size", "length", "index"], c: 2 },
+                { q: "Promise ke kitne states hote hain?", a: ["1", "2", "3", "4"], c: 2 },
+                { q: "Arrow function syntax?", a: ["function()", "=>", "->", "call()"], c: 1 },
+                { q: "Closure kisme banta hai?", a: ["Loops", "Functions", "Objects", "Classes"], c: 1 }
+            ]},
+
+'Python Quiz': { color: 'orange-500', icon: 'fab fa-python', questions: [
+        { q: "Python kis tarah ka language hai?", a: ["Compiled", "Interpreted", "Both", "None"], c: 1 },
+        { q: "Python ka creator kaun hai?", a: ["James Gosling", "Guido van Rossum", "Dennis Ritchie", "Linus Torvalds"], c: 1 },
+        { q: "Python mein list ka syntax?", a: ["{}", "()", "[]", "<>"], c: 2 },
+        { q: "Python mein loop break ke liye?", a: ["exit", "break", "stop", "end"], c: 1 },
+        { q: "Dictionary mein key:value?", a: ["True", "False", "List", "Tuple"], c: 0 },
+        { q: "Lambda function ka use?", a: ["Anonymous", "Named", "Class", "Module"], c: 0 },
+        { q: "Python mein file open?", a: ["fopen", "open()", "readfile", "file()"], c: 1 },
+        { q: "List comprehension syntax?", a: ["[x for x in list]", "{x for x in list}", "(x for x in list)", "All"], c: 0 },
+        { q: "Exception handling?", a: ["if-else", "try-except", "catch", "error"], c: 1 },
+        { q: "Python version 3 ka major feature?", a: ["Print statement", "Print function", "Dict order", "All"], c: 3 }
+    ]},
+
+};
+
+// Merge coursesGridQuizzes into coursesDB for startQuiz to find them
+Object.keys(coursesGridQuizzes).forEach(key => {
+    coursesDB[key] = coursesGridQuizzes[key];
+});
+
+
+let additionalCourses = JSON.parse(localStorage.getItem('additional_quizzes')) || {
+
+            'React JS Quiz': { color: 'cyan-500', icon: 'fab fa-react', questions: [
+    {q:"React JS kya hai?", a:["Framework","Library","Language","Database"], c:1},
+    {q:"React ko kisne develop kiya?", a:["Google","Microsoft","Facebook","Amazon"], c:2},
+    {q:"React kis language par based hai?", a:["Java","Python","JavaScript","C++"], c:2},
+    {q:"React me component kya hota hai?", a:["Function/Class","Database","API","Variable"], c:0},
+    {q:"JSX ka full form?", a:["JavaScript XML","Java Syntax","JSON XML","None"], c:0},
+    {q:"React me state kisliye use hoti hai?", a:["Store Data","Style","Database","Routing"], c:0},
+    {q:"Props kya hote hain?", a:["Functions","Arguments to Components","CSS","Database"], c:1},
+    {q:"Virtual DOM kya hai?", a:["Real DOM","Copy of DOM","Database","Server"], c:1},
+    {q:"React me event handling kis tarah hoti hai?", a:["CamelCase","Lowercase","Uppercase","None"], c:0},
+    {q:"useState hook kisliye use hota hai?", a:["Routing","State Management","API","CSS"], c:1},
+    {q:"React Hook kya hai?", a:["Function","Class","Library","Server"], c:0},
+    {q:"React me list render karte waqt kya use karte hain?", a:["id","key","index","class"], c:1},
+    {q:"React Router kisliye use hota hai?", a:["Database","Routing","CSS","Animation"], c:1},
+    {q:"Default React port?", a:["5000","8000","3000","8080"], c:2},
+    {q:"React me conditional rendering ka use?", a:["Show/Hide UI","Database","API","None"], c:0},
+    {q:"useEffect hook kisliye use hota hai?", a:["Side Effects","Styling","Routing","Database"], c:0},
+    {q:"React app create karne ka command?", a:["npm react-app","create-react-app","npm create-react-app","both"], c:3},
+    {q:"React me fragment ka symbol?", a:["<> </>","{}","[]","()"], c:0},
+    {q:"React fast kyu hai?", a:["Virtual DOM","CSS","HTML","Server"], c:0},
+    {q:"React me data flow kaisa hota hai?", a:["Two Way","One Way","Both","None"], c:1}
+]},
+
+            'Node JS Quiz': { color: 'green-500', icon: 'fab fa-node-js', questions: [
+                {q:"Node.js kya hai?", a:["Framework","Runtime","Library","DB"], c:1},
+                {q:"Node kis language par based?", a:["Java","Python","JS","C++"], c:2},
+                {q:"Node ka package manager?", a:["pip","npm","yarn","both"], c:3},
+                {q:"Node single threaded hai?", a:["Yes","No","Both","Depends"], c:0},
+                {q:"Server module?", a:["fs","http","path","os"], c:1},
+                {q:"Event loop ka use?", a:["Async","CSS","HTML","None"], c:0},
+                {q:"File read module?", a:["http","fs","url","net"], c:1},
+                {q:"Express kya hai?", a:["Language","Framework","DB","Tool"], c:1},
+                {q:"Non-blocking ka matlab?", a:["Fast","Async","Slow","None"], c:1},
+                {q:"Environment variable?", a:["env","process.env","node.env","sys"], c:1},
+                {q:"JSON full form?", a:["Java Obj","JavaScript Object Notation","JS Online","None"], c:1},
+                {q:"Middleware kya karta?", a:["Request handle","CSS","DB","None"], c:0},
+                {q:"Status code 200?", a:["Error","Success","Redirect","Fail"], c:1},
+                {q:"REST API full form?", a:["Remote","Representational State Transfer","Ready","None"], c:1},
+                {q:"npm init ka use?", a:["Install","Create project","Run","Delete"], c:1},
+                {q:"Callback function?", a:["Sync","Async","Loop","None"], c:1},
+                {q:"Node me import?", a:["require","include","fetch","load"], c:0},
+                {q:"Default port?", a:["80","3000","5000","8080"], c:1},
+                {q:"Node fast kyu?", a:["V8","HTML","CSS","Server"], c:0},
+                {q:"Database support?", a:["MySQL","MongoDB","Both","None"], c:2}
+            ]},
+            'Test Node': { color: 'emerald-500', icon: 'fas fa-flask', questions: [
+                {q:"Node.js kya hai?", a:["Framework","Runtime","Library","DB"], c:1},
+                {q:"Node kis language par based?", a:["Java","Python","JS","C++"], c:2},
+                {q:"Node ka package manager?", a:["pip","npm","yarn","both"], c:3},
+                {q:"Node single threaded hai?", a:["Yes","No","Both","Depends"], c:0},
+                {q:"Server module?", a:["fs","http","path","os"], c:1},
+                {q:"Event loop ka use?", a:["Async","CSS","HTML","None"], c:0},
+                {q:"File read module?", a:["http","fs","url","net"], c:1},
+                {q:"Express kya hai?", a:["Language","Framework","DB","Tool"], c:1},
+                {q:"Non-blocking ka matlab?", a:["Fast","Async","Slow","None"], c:1},
+                {q:"Environment variable?", a:["env","process.env","node.env","sys"], c:1},
+                {q:"JSON full form?", a:["Java Obj","JavaScript Object Notation","JS Online","None"], c:1},
+                {q:"Middleware kya karta?", a:["Request handle","CSS","DB","None"], c:0},
+                {q:"Status code 200?", a:["Error","Success","Redirect","Fail"], c:1},
+                {q:"REST API full form?", a:["Remote","Representational State Transfer","Ready","None"], c:1},
+                {q:"npm init ka use?", a:["Install","Create project","Run","Delete"], c:1},
+                {q:"Callback function?", a:["Sync","Async","Loop","None"], c:1},
+                {q:"Node me import?", a:["require","include","fetch","load"], c:0},
+                {q:"Default port?", a:["80","3000","5000","8080"], c:1},
+                {q:"Node fast kyu?", a:["V8","HTML","CSS","Server"], c:0},
+                {q:"Database support?", a:["MySQL","MongoDB","Both","None"], c:2}
+            ]}, 
+ 'Angular Quiz': { color: 'red-600', icon: 'fab fa-angular', questions: [
+    { q: "Angular kya hai?", a: ["Library", "Framework", "OS", "Database"], c: 1 },
+    { q: "Angular kis language par based hai?", a: ["JavaScript", "TypeScript", "Python", "Java"], c: 1 },
+    { q: "Angular kis company ne banaya?", a: ["Microsoft", "Google", "Facebook", "Twitter"], c: 1 },
+    { q: "Angular me component banane ke liye konsa decorator use hota hai?", a: ["@Component", "@NgModule", "@Inject", "@Input"], c: 0 },
+    { q: "Angular CLI command project create karne ke liye?", a: ["ng new", "npm start", "angular new", "ng create"], c: 0 },
+    { q: "Angular me two-way data binding directive?", a: ["ngIf", "ngFor", "ngModel", "ngBind"], c: 2 },
+    { q: "Parent se child component me data pass karne ke liye?", a: ["@Output", "@Input", "@View", "@Prop"], c: 1 },
+    { q: "Angular me loop lagane ke liye directive?", a: ["ngIf", "ngLoop", "ngFor", "ngRepeat"], c: 2 },
+    { q: "Angular me condition ke liye directive?", a: ["ngIf", "ngFor", "ngShow", "ngBind"], c: 0 },
+    { q: "Angular me routing ke liye module?", a: ["RouterModule", "RouteModule", "NavigationModule", "PathModule"], c: 0 },
+
+    { q: "Angular component file extension?", a: [".component.ts", ".js", ".html", ".angular"], c: 0 },
+    { q: "Angular me service create karne ke liye command?", a: ["ng new service", "ng generate service", "ng service", "create service"], c: 1 },
+    { q: "Angular me pipe symbol kya hota hai?", a: ["||", "|", ":", "&"], c: 1 },
+    { q: "Angular me form ke 2 types?", a: ["Simple & Advanced", "Reactive & Template", "Normal & Dynamic", "Basic & Pro"], c: 1 },
+    { q: "Angular me lifecycle hook example?", a: ["onStart()", "onLoad()", "ngOnInit()", "initComponent()"], c: 2 },
+    { q: "Angular me module define karne ka decorator?", a: ["@Module", "@NgModule", "@Component", "@Service"], c: 1 },
+    { q: "Angular me CSS kaha likhte hain?", a: ["HTML file", "Component CSS file", "JS file", "Database"], c: 1 },
+    { q: "Angular ka latest version kis type ka hai?", a: ["TypeScript based", "Java based", "Python based", "C++ based"], c: 0 },
+    { q: "Angular me event binding ka example?", a: ["[click]", "(click)", "{click}", "#click"], c: 1 },
+    { q: "Angular me interpolation ka syntax?", a: ["{}", "[]", "{{}}", "()"], c: 2 }
+]},
+  
+
+'PHP Quiz': { color: 'indigo-400', icon: 'fab fa-php', questions: [
+    { q: "PHP script kaise shuru hoti hai?", a: ["<php", "<?php", "<script", "<?p"], c: 1 },
+    { q: "Variable declare karne ka sign?", a: ["@", "#", "$", "&"], c: 2 },
+    { q: "PHP kaisa scripting hai?", a: ["Client-side", "Server-side", "Browser-side", "Both"], c: 1 },
+    { q: "Output print karne ke liye?", a: ["printf", "echo", "console.log", "print_r"], c: 1 },
+    { q: "Array define syntax?", a: ["[]", "array()", "Both", "List"], c: 2 },
+    { q: "Superglobals variable example?", a: ["$_GET", "$get", "get()", "fetch()"], c: 0 },
+    { q: "MySQL se connect karne ki library?", a: ["mysqli", "pdo", "Both", "sqlconnect"], c: 2 },
+    { q: "Session start function?", a: ["session_init()", "session_start()", "start_session()", "session()"], c: 1 },
+    { q: "Concatenation operator?", a: ["+", ",", ".", "&"], c: 2 },
+    { q: "Composer kya hai?", a: ["Editor", "Package Manager", "Compiler", "Database"], c: 1 },
+
+    { q: "PHP file extension?", a: [".php", ".html", ".js", ".py"], c: 0 },
+    { q: "PHP me comment ka syntax?", a: ["//", "/* */", "#", "All"], c: 3 },
+    { q: "Form data receive karne ke liye?", a: ["$_POST", "$POST", "post()", "receive()"], c: 0 },
+    { q: "String length function?", a: ["len()", "strlen()", "size()", "count()"], c: 1 },
+    { q: "PHP kis server par run hoti hai?", a: ["Apache", "Nginx", "IIS", "All"], c: 3 },
+    { q: "Database connect karne ka function?", a: ["connect()", "mysqli_connect()", "db_connect()", "sql_connect()"], c: 1 },
+    { q: "PHP me array count function?", a: ["size()", "count()", "length()", "len()"], c: 1 },
+    { q: "Include file karne ka keyword?", a: ["include", "require", "Both", "import"], c: 2 },
+    { q: "Session variable example?", a: ["$_SESSION", "$session", "session()", "var_session"], c: 0 },
+    { q: "PHP me echo kya karta hai?", a: ["Print output", "Create variable", "Delete data", "Open file"], c: 0 }
+]},
+
+
+    // ===== BOTTOM 4 QUIZ (10 QUESTIONS) =====
+
+
+            
+        }
+            // 'Node JS Practice': { color: \'teal-500\', icon: \'fas fa-code\', questions: [\n                {q:"Node.js kya hai?", a:["Framework","Runtime","Library","DB"], c:1},\n                {q:"Node kis language par based?", a:["Java","Python","JS","C++"], c:2},\n                {q:"Node ka package manager?", a:["pip","npm","yarn","both"], c:3},\n                {q:"Node single threaded hai?", a:["Yes","No","Both","Depends"], c:0},\n                {q:"Server module?", a:["fs","http","path","os"], c:1},\n                {q:"Event loop ka use?", a:["Async","CSS","HTML","None"], c:0},\n                {q:"File read module?", a:["http","fs","url","net"], c:1},\n                {q:"Express kya hai?", a:["Language","Framework","DB","Tool"], c:1},\n                {q:"Non-blocking ka matlab?", a:["Fast","Async","Slow","None"], c:1},\n                {q:"Environment variable?", a:["env","process.env","node.env","sys"], c:1}\n            ]},\n            \'JavaScript Quiz\': { color: \'yellow-400\', icon: \'fab fa-js\', questions: [\n                {q: "JS ek _____ language hai.", a: ["Static", "Compiled", "Interpreted", "Low-level"], c: 2 },\n                {q: "typeof null kya hai?", a: ["null", "undefined", "object", "string"], c: 2 },\n                {q: "ES6 kab aaya?", a: ["2014", "2015", "2016", "2013"], c: 1 },\n                {q: "Variable scope \'let\' kaisa hota hai?", a: ["Global", "Block", "Function", "Module"], c: 1 },\n                {q: "NaN ka full form?", a: ["New and Nice", "Not a Number", "Not a Null", "Neutral"], c: 1 },\n                {q: "Strict comparison operator?", a: ["=", "==", "===", "!=="], c: 2 },\n                {q: "Array ki length check karne ke liye?", a: ["count()", "size", "length", "index"], c: 2 },\n                {q: "Promise ke kitne states hote hain?", a: ["1", "2", "3", "4"], c: 2 },\n                {q: "Arrow function syntax?", a: ["function()", "=>", "->", "call()"], c: 1 },\n                {q: "Closure kisme banta hai?", a: ["Loops", "Functions", "Objects", "Classes"], c: 1 }\n            ]},\n            \'PHP Quiz\': { color: \'indigo-400\', icon: \'fab fa-php\', questions: [\n                {q: "PHP script kaise shuru hoti hai?", a: ["<php", "<?php", "<script", "<?p"], c: 1 },\n                {q: "Variable declare karne ka sign?", a: ["@", "#", "$", "&"], c: 2 },\n                {q: "PHP kaisa scripting hai?", a: ["Client-side", "Server-side", "Browser-side", "Both"], c: 1 },\n                {q: "Output print karne ke liye?", a: ["printf", "echo", "console.log", "print_r"], c: 1 },\n                {q: "Array define syntax?", a: ["[]", "array()", "Both", "List"], c: 2 },\n                {q: "Superglobals variable example?", a: ["$_GET", "$get", "get()", "fetch()"], c: 0 },\n                {q: "MySQL se connect karne ki library?", a: ["mysqli", "pdo", "Both", "sqlconnect"], c: 2 },\n                {q: "Session start function?", a: ["session_init()", "session_start()", "start_session()", "session()"], c: 1 },\n                {q: "Concatenation operator?", a: ["+", ",", ".", "&"], c: 2 },\n                {q: "Composer kya hai?", a: ["Editor", "Package Manager", "Compiler", "Database"], c: 1 }\n            ]},\n            \'Java Quiz\': { color: \'orange-600\', icon: \'fab fa-java\', questions: [\n                {q: "Java kaisa language hai?", a: ["Functional", "OOP", "Procedural", "Scripting"], c: 1 },\n                {q: "JDK ka full form?", a: ["Java Data Kit", "Java Development Kit", "Joint Dev Kit", "Java Design Kit"], c: 1 },\n                {q: "Java main function syntax?", a: ["public static void main", "main()", "start main", "void main"], c: 0 },\n                {q: "Final keyword kya karta hai?", a: ["Value change", "Prevents modification", "Deletes data", "Memory clean"], c: 1 },\n                {q: "Inheritance ke liye konsa keyword?", a: ["extends", "implements", "this", "super"], c: 0 },\n                {q: "Java kisne banaya?", a: ["James Gosling", "Guido van Rossum", "Dennis Ritchie", "Elon Musk"], c: 0 },\n                {q: "JVM stands for?", a: ["Java Virtual Machine", "Java Very Mobile", "Java Visible Math", "Joint View Mach"], c: 0 },\n                {q: "String constant pool kaha hota hai?", a: ["Stack", "Heap", "Registers", "Cache"], c: 1 },\n                {q: "Interface mein methods default me kaise hote hain?", a: ["private", "protected", "public abstract", "static"], c: 2 },\n                {q: "Exception handling block?", a: ["if-else", "try-catch", "for-loop", "switch"], c: 1 }\n            ]},\n            \'Angular Quiz\': { color: \'red-600\', icon: \'fab fa-angular\', questions: [\n                {q: "Angular kya hai?", a: ["Library", "Framework", "OS", "DB"], c: 1 },\n                {q: "Angular kis language par based hai?", a: ["JS", "TS", "Java", "Python"], c: 1 },\n                {q: "Directive for two-way binding?", a: ["ngIf", "ngModel", "ngFor", "ngBind"], c: 1 },\n                {q: "Decorator for a class to be a component?", a: ["@Inject", "@Component", "@NgModule", "@Output"], c: 1 },\n                {q: "CLI command to create project?", a: ["ng new", "npm init", "angular create", "ng build"], c: 0 },\n                {q: "Default data binding in Angular?", a: ["One-way", "Two-way", "Both", "None"], c: 0 },\n                {q: "Parent to child data pass?", a: ["@Input", "@Output", "@View", "@Prop"], c: 0 },\n                {q: "Angular developer company?", a: ["Microsoft", "Google", "Twitter", "Amazon"], c: 1 },\n                {q: "Pipe symbol in template?", a: ["||", "/", "|", ":"], c: 2 },\n                {q: "Reactive forms kisme aate hain?", a: ["FormsModule", "ReactiveFormsModule", "FormBuilder", "Pata nahi"], c: 1 }\n            ]},\n            \'Vue JS Quiz\': { color: \'emerald-500\', icon: \'fab fa-vuejs\', questions: [\n                {q: "Vue.js founder?", a: ["Evan You", "Jordan Walke", "Dan Abramov", "Mark Z."], c: 0 },\n                {q: "v-if aur v-show mein difference?", a: ["Same hain", "v-if renders/unrenders", "v-show slow hai", "None"], c: 1 },\n                {q: "Vue reactive object?", a: ["reactive()", "ref()", "Both", "obj()"], c: 2 },\n                {q: "Life cycle hook for mounted?", a: ["onLoad", "onMounted", "created", "init"], c: 1 },\n                {q: "Vue CLI command?", a: ["vue create", "npm vue", "init vue", "build vue"], c: 0 },\n                {q: "Template mein data dikhane ka syntax?", a: ["{}", "{{}}", "<>", "()"], c: 1 },\n                {q: "Vue Router kya karta hai?", a: ["Database", "Navigation", "State", "Build"], c: 1 },\n                {q: "Computed vs Methods?", a: ["No diff", "Computed caches", "Methods faster", "None"], c: 1 },\n                {q: "Event listener directive?", a: ["v-on", "v-bind", "v-model", "v-if"], c: 0 },\n                {q: "Prop validation kisme hoti hai?", a: ["Array", "Object", "Both", "String"], c: 2 }\n            ]},\n            \'TypeScript Quiz\': { color: \'blue-600\', icon: \'fas fa-code\', questions: [\n                {q: "TS kya hai?", a: ["Subset of JS", "Superset of JS", "Compiler", "New JS"], c: 1 },\n                {q: "File extension?", a: [".js", ".ts", ".tsx", "Both .ts and .tsx"], c: 3 },\n                {q: "Any type kya hai?", a: ["Opt-out of type checking", "Strong type", "Specific type", "Number"], c: 0 },\n                {q: "Interface define keyword?", a: ["class", "interface", "struct", "type"], c: 1 },\n                {q: "Tuple example?", a: ["[1, \'hi\']", "{1: \'hi\'}", "(1, 2)", "Array"], c: 0 },\n                {q: "Compile command?", a: ["tsc", "ts-node", "node", "npm compile"], c: 0 },\n                {q: "Static typing fayda?", a: ["No speed", "Early error detection", "Less code", "Good design"], c: 1 },\n                {q: "Union type symbol?", a: ["&", "|", "&&", "||"], c: 1 },\n                {q: "Readonly keyword?", a: ["Mutable", "Immutable", "Static", "Global"], c: 1 },\n                {q: "Abstract class object ban sakta hai?", a: ["Haan", "Nahi", "Sirf main me", "Pata nahi"], c: 1 }\n            ]}       };
+
+        // Merge additional courses into coursesDB
+        Object.keys(additionalCourses).forEach(key => {
+            coursesDB[key] = additionalCourses[key];
+        });
+        let currentQuiz = { questions: [], idx: 0, score: 0, userAnswers: [] };
+
+        function toggleAuth(isReg) {
+            document.getElementById('auth-title').innerText = isReg ? "Student Register" : "Student Login";
+            document.getElementById('register-form').classList.toggle('hidden', !isReg);
+            document.getElementById('login-form').classList.toggle('hidden', isReg);
+        }
+
+        async function handleRegister() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-pass').value;
+            if(!name || !email || !phone || !password) return showToast("Sari jaankari bhariye!");
+            if(password.length !== 4) return showToast("Password exactly 4 characters ka hona chahiye!");
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('phone', phone);
+            formData.append('password', password);
+
+            try {
+                const response = await fetch('../backend/register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.text();
+                if(result === 'success'){
+                    showToast("Registration Ho Gaya!");
+                    toggleAuth(false);
+                }else{
+                    showToast("Registration mein error!");
+                }
+            } catch (error) {
+                showToast("Server error!");
+            }
+        }
+
+
+        async function handleLogin() {
+            const val = document.getElementById('login-id').value;
+            const password = document.getElementById('login-pass').value;
+            if(!val || !password) return showToast("Sari jaankari bhariye!");
+            if(password.length !== 4) return showToast("Password exactly 4 characters ka hona chahiye!");
+            if(val === 'admin') {
+                const formData = new FormData();
+                formData.append('password', password);
+                try {
+                const response = await fetch('../backend/admin-login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                    const result = await response.text();
+                    if(result === 'success'){
+                        currentUser = { name: 'Super Admin' };
+                        isAdmin = true;
+                        updateNav();
+                        if(pendingQuiz) {
+                            startQuiz(pendingQuiz.courseId, pendingQuiz.courseName);
+                            pendingQuiz = null;
+                            showPage('quiz');
+                        } else {
+                            showPage('home');
+                        }
+                    }else{
+                        showToast("Galat Password!");
+                    }
+                } catch (error) {
+                    showToast("Server error!");
+                }
+            } else {
+                const formData = new FormData();
+                formData.append('identifier', val);
+                formData.append('password', password);
+                try {
+                const response = await fetch('../backend/login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                    const result = await response.json();
+                    if(result.status === 'success'){
+                        currentUser = result.user;
+                        updateNav();
+                        if(pendingQuiz) {
+                            startQuiz(pendingQuiz.courseId, pendingQuiz.courseName);
+                            pendingQuiz = null;
+                            showPage('quiz');
+                        } else {
+                            showPage('home');
+                        }
+                    }else{
+                        showToast(result.message || "Login failed!");
+                    }
+                } catch (error) {
+                    showToast("Server error!");
+                }
+            }
+        }
+
+function showPage(id) {
+            ['auth-page', 'home-page', 'about-page', 'resume-page', 'quiz-page', 'admin-page'].forEach(p => {
+                const el = document.getElementById(p);
+                if(el) el.classList.add('hidden');
+            });
+            const targetEl = document.getElementById(id + '-page');
+            if(targetEl) targetEl.classList.remove('hidden');
+            if(id === 'home') {
+                setTimeout(renderCourses, 50); // Small delay to ensure DOM update
+            }
+
+            // Hide Welcome and Why-Choose sections when auth or quiz page is shown
+            if(id === 'auth' || id === 'quiz') {
+                document.getElementById('Welcome').classList.add('hidden');
+                document.getElementById('Why-Choose').classList.add('hidden');
+            } else {
+                document.getElementById('Welcome').classList.remove('hidden');
+                document.getElementById('Why-Choose').classList.remove('hidden');
+            }
+        }
+
+async function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            if (!grid) {
+                console.warn('courses-grid element not found');
+                return;
+            }
+            grid.innerHTML = "";
+            Object.keys(coursesGridQuizzes).forEach(name => {
+                const c = coursesGridQuizzes[name];
+                grid.innerHTML += `
+                    <button onclick="startQuiz('${name}')" class="quiz-card p-6 bg-white rounded-xl shadow-md border-l-8 border-${c.color} flex items-center space-x-4 hover:shadow-xl transition-all duration-300">
+                        <i class="${c.icon} text-4xl text-${c.color}"></i>
+                        <div class="text-left">
+                            <span class="block text-xl font-bold">${name}</span>
+                            <span class="text-xs text-gray-400 font-medium">10 Questions</span>
+                        </div>
+                    </button>
+                `;
+            });
+            console.log('Rendering courses grid with original styling...');
+            renderAdditionalQuizzes();         
+            console.log('Courses grid and additional quizzes rendered');
+        }
+
+
+
+function renderAdditionalQuizzes() {
+            const container = document.getElementById('additional-quizzes');
+            container.innerHTML = '';
+const additionalQuizNames = ['React JS Quiz', 'Node JS Quiz',  'PHP Quiz',  'Angular Quiz', ];      
+     console.log('Additional quizzes loaded:', additionalQuizNames.length);
+            additionalQuizNames.forEach(name => {
+                if (coursesDB[name]) {
+                    const c = coursesDB[name];
+const button = document.createElement('button');
+                    button.className = `additional-quiz-btn additional-quiz-card`;
+                    button.style.background = c.color === 'blue-400' ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' :
+                                            c.color === 'yellow-400' ? 'linear-gradient(135deg, #eab308, #ca8a04)' :
+                                            c.color === 'green-500' ? 'linear-gradient(135deg, #059669, #047857)' :
+                                            c.color === 'indigo-400' ? 'linear-gradient(135deg, #7c3aed, #6d28d9)' :
+                                            c.color === 'orange-600' ? 'linear-gradient(135deg, #ea580c, #c2410c)' :
+                                            c.color === 'red-600' ? 'linear-gradient(135deg, #dc2626, #b91c1c)' :
+                                            c.color === 'emerald-500' ? 'linear-gradient(135deg, #059669, #047857)' :
+                                            c.color === 'blue-600' ? 'linear-gradient(135deg, #2563eb, #1d4ed8)' :
+                                            c.color === 'orange-500' ? 'linear-gradient(135deg, #f97316, #ea580c)' :
+                                            c.color === 'gray-600' ? 'linear-gradient(135deg, #6b7280, #4b5563)' : '#6b7280';
+                    button.style.setProperty('--bg-from', c.color === 'blue-400' ? '#3b82f6' : 
+                                             c.color === 'yellow-400' ? '#eab308' :
+                                             c.color === 'green-500' ? '#059669' :
+                                             c.color === 'indigo-400' ? '#7c3aed' :
+                                             c.color === 'orange-600' ? '#ea580c' :
+                                             c.color === 'red-600' ? '#dc2626' :
+                                             c.color === 'emerald-500' ? '#059669' :
+                                             c.color === 'blue-600' ? '#2563eb' :
+                                             c.color === 'orange-500' ? '#f97316' :
+                                             c.color === 'gray-600' ? '#6b7280' : '#6b7280');
+                    button.style.setProperty('--bg-to', c.color === 'blue-400' ? '#1d4ed8' :
+                                             c.color === 'yellow-400' ? '#ca8a04' :
+                                             c.color === 'green-500' ? '#047857' :
+                                             c.color === 'indigo-400' ? '#6d28d9' :
+                                             c.color === 'orange-600' ? '#c2410c' :
+                                             c.color === 'red-600' ? '#b91c1c' :
+                                             c.color === 'emerald-500' ? '#047857' :
+                                             c.color === 'blue-600' ? '#1d4ed8' :
+                                             c.color === 'orange-500' ? '#ea580c' :
+                                             c.color === 'gray-600' ? '#4b5563' : '#4b5563');
+                    button.onclick = () => startQuiz(name);
+                    button.innerHTML = `
+                        <i class="course-icon ${c.icon || 'fas fa-star'}"></i>
+                        <span class="course-name">${name}</span>
+                        <span class="question-count">20 Questions</span>
+                    `;
+                    container.appendChild(button);
+                }
+            });
+        }
+
+
+
+        function checkAdminAccess() {
+            if(isAdmin) { showPage('admin'); refreshAdminDropdown(); renderCourseList(); }
+            else document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
+
+        function verifyAdmin() {
+            if(document.getElementById('admin-pass').value === 'admin123') {
+                isAdmin = true; closeAdminModal(); showPage('admin'); refreshAdminDropdown(); renderCourseList();
+            } else showToast("Galat Password!");
+        }
+    
+        async function addCourse() {
+            const name = document.getElementById('adm-course-name').value;
+            if(!name) return showToast("Course name bhariye!");
+
+            const formData = new FormData();
+            formData.append('course_name', name);
+
+            try {
+                const response = await fetch('http://localhost/coding-mcq-system/backend/add-course.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.text();
+                if(result === 'success'){
+                    showToast("Course add ho gaya!");
+                    document.getElementById('adm-course-name').value = '';
+                    renderCourses(); // refresh courses
+                }else{
+                    showToast("Course add mein error!");
+                }
+            } catch (error) {
+                showToast("Server error!");
+            }
+        }
+
+        async function refreshAdminDropdown() {
+            const select = document.getElementById('adm-select-course');
+            select.innerHTML = '';
+            try {
+                const response = await fetch('../backend/get-courses.php');
+                const courses = await response.json();
+                courses.forEach(course => {
+                    select.innerHTML += `<option value="${course.course_name}">${course.course_name}</option>`;
+                });
+            } catch (error) {
+                showToast("Courses load mein error!");
+            }
+        }
+
+        async function addQuestion() {
+            const lang = document.getElementById('adm-select-course').value;
+            const q = document.getElementById('adm-q-text').value;
+            const opts = [
+                document.getElementById('adm-opt-0').value, document.getElementById('adm-opt-1').value,
+                document.getElementById('adm-opt-2').value, document.getElementById('adm-opt-3').value
+            ];
+            const correct = parseInt(document.getElementById('adm-correct').value);
+            if(!q || opts.some(o => !o)) return showToast("Sawal aur options bhariye!");
+
+            const formData = new FormData();
+            formData.append('course_name', lang);
+            formData.append('question', q);
+            formData.append('o1', opts[0]);
+            formData.append('o2', opts[1]);
+            formData.append('o3', opts[2]);
+            formData.append('o4', opts[3]);
+            formData.append('correct', correct);
+
+            try {
+                const response = await fetch('../backend/add-question.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.text();
+                if(result === 'success'){
+                    showToast("Sawal add ho gaya!");
+                    document.getElementById('adm-q-text').value = '';
+                    // Clear options
+                    for(let i = 0; i < 4; i++) {
+                        document.getElementById(`adm-opt-${i}`).value = '';
+                    }
+                }else{
+                    showToast("Sawal add mein error!");
+                }
+            } catch (error) {
+                showToast("Server error!");
+            }
+        }
+
+        function saveAndRefresh() {
+            localStorage.setItem('coding_courses', JSON.stringify(coursesDB));
+            refreshAdminDropdown();
+            renderCourseList();
+            if(!document.getElementById('question-management').classList.contains('hidden')) {
+                const courseName = document.getElementById('manage-course-name').innerText;
+                renderQuestionList(courseName);
+            }
+        }
+
+        function renderCourseList() {
+            const list = document.getElementById('course-list');
+            list.innerHTML = '';
+            Object.keys(coursesDB).forEach(name => {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';
+                item.innerHTML = `
+                    <span class="font-semibold">${name}</span>
+                    <div class="space-x-2">
+                        <button onclick="editCourse('${name}')" class="bg-blue-500 text-white px-3 py-1 rounded text-sm">Edit</button>
+                        <button onclick="deleteCourse('${name}')" class="bg-red-500 text-white px-3 py-1 rounded text-sm">Delete</button>
+                        <button onclick="showQuestionManagement('${name}')" class="bg-purple-500 text-white px-3 py-1 rounded text-sm">Manage Questions</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function editCourse(name) {
+            const newName = prompt('Naya naam daalein:', name);
+            if(newName && newName !== name && !coursesDB[newName]) {
+                coursesDB[newName] = coursesDB[name];
+                delete coursesDB[name];
+                saveAndRefresh();
+                showToast("Course naam change ho gaya!");
+            } else if(newName === name) {
+                showToast("Naam same hai!");
+            } else if(coursesDB[newName]) {
+                showToast("Yeh naam pahle se hai!");
+            }
+        }
+
+        function deleteCourse(name) {
+            if(confirm(`Kya aap '${name}' course delete karna chahte hain?`)) {
+                delete coursesDB[name];
+                saveAndRefresh();
+                showToast("Course delete ho gaya!");
+            }
+        }
+
+        function showQuestionManagement(courseName) {
+            document.getElementById('manage-course-name').innerText = courseName;
+            document.getElementById('question-management').classList.remove('hidden');
+            document.getElementById('course-list').parentElement.classList.add('hidden');
+            renderQuestionList(courseName);
+        }
+
+        function hideQuestionManagement() {
+            document.getElementById('question-management').classList.add('hidden');
+            document.getElementById('course-list').parentElement.classList.remove('hidden');
+        }
+
+        function renderQuestionList(courseName) {
+            const list = document.getElementById('question-list');
+            list.innerHTML = '';
+            const questions = coursesDB[courseName].questions;
+            questions.forEach((q, idx) => {
+                const item = document.createElement('div');
+                item.className = 'p-3 bg-gray-50 rounded-lg';
+                item.innerHTML = `
+                    <p class="font-semibold mb-2">${q.q}</p>
+                    <div class="text-sm text-gray-600 mb-2">
+                        Options: ${q.a.join(', ')} | Correct: ${q.a[q.c]}
+                    </div>
+                    <div class="space-x-2">
+                        <button onclick="editQuestion('${courseName}', ${idx})" class="bg-blue-500 text-white px-3 py-1 rounded text-sm">Edit</button>
+                        <button onclick="deleteQuestion('${courseName}', ${idx})" class="bg-red-500 text-white px-3 py-1 rounded text-sm">Delete</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function editQuestion(courseName, idx) {
+            const q = coursesDB[courseName].questions[idx];
+            const newQ = prompt('Naya sawal:', q.q);
+            if(newQ) {
+                coursesDB[courseName].questions[idx].q = newQ;
+                saveAndRefresh();
+                renderQuestionList(courseName);
+                showToast("Sawal update ho gaya!");
+            }
+        }
+
+        function deleteQuestion(courseName, idx) {
+            if(confirm('Kya aap yeh sawal delete karna chahte hain?')) {
+                coursesDB[courseName].questions.splice(idx, 1);
+                saveAndRefresh();
+                renderQuestionList(courseName);
+                showToast("Sawal delete ho gaya!");
+            }
+        }
+
+        function addNewQuestion() {
+            const courseName = document.getElementById('manage-course-name').innerText;
+            const q = prompt('Naya sawal daalein:');
+            if(q) {
+                const opts = [];
+                for(let i = 0; i < 4; i++) {
+                    const opt = prompt(`Option ${i+1}:`);
+                    if(!opt) return;
+                    opts.push(opt);
+                }
+                const correct = parseInt(prompt('Correct option index (0-3):'));
+                if(isNaN(correct) || correct < 0 || correct > 3) return;
+                coursesDB[courseName].questions.push({ q, a: opts, c: correct });
+                saveAndRefresh();
+                renderQuestionList(courseName);
+                showToast("Naya sawal add ho gaya!");
+            }
+        }
+
+        async function startQuiz(courseId, courseName) {
+            if (!currentUser && !isAdmin) {
+                pendingQuiz = { courseId, courseName };
+                showPage('auth');
+                return;
+            }
+            if (typeof courseId === 'string') {
+                // it's a course name from additional quizzes (localStorage)
+                const course = coursesDB[courseId];
+                if (!course) return showToast("Course not found!");
+                currentQuiz = { questions: [...course.questions].sort(() => Math.random() - 0.5), idx: 0, score: 0, userAnswers: [] };
+                document.getElementById('start-title').innerText = courseId;
+                document.getElementById('start-screen').classList.remove('hidden');
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('result-container').classList.add('hidden');
+                showPage('quiz');
+                return;
+            }
+            // else, it's database course
+            try {
+                const response = await fetch(`http://localhost/coding-mcq-system/backend/get-questions.php?course_id=${courseId}`);
+                const questions = await response.json();
+                console.log('Loaded questions:', questions); // Debug log
+                if(questions.length === 0) return showToast("Sawalo ki kami hai!");
+                currentQuiz = { questions: [...questions].sort(() => Math.random() - 0.5), idx: 0, score: 0, userAnswers: [] };
+                document.getElementById('start-title').innerText = courseName;
+                document.getElementById('start-screen').classList.remove('hidden');
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('result-container').classList.add('hidden');
+                showPage('quiz');
+            } catch (error) {
+                console.error('Error loading questions:', error); // Debug log
+                showToast("Questions load mein error!");
+            }
+        }
+
+function beginQuiz() {
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('quiz-container').classList.remove('hidden');
+
+    startTimer(); // ✅ ADD THIS
+
+    loadQuestion();
+}
+
+        function goBack() {
+            if (currentQuiz.idx > 0) {
+                currentQuiz.idx--;
+                loadQuestion();
+            }
+        }
+
+        function cancelQuiz() {
+            if (confirm('Kya aap test cancel karna chahte hain?')) {
+                showPage('home');
+            }
+        }
+
+        function loadQuestion() {
+            const q = currentQuiz.questions[currentQuiz.idx];
+            document.getElementById('question-count').innerText = `${currentQuiz.idx + 1}/${currentQuiz.questions.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            const cont = document.getElementById('options-container');
+            cont.innerHTML = '';
+
+            // Show/hide back button
+            const backBtn = document.getElementById('back-btn');
+            if (currentQuiz.idx > 0) {
+                backBtn.classList.remove('hidden');
+            } else {
+                backBtn.classList.add('hidden');
+            }
+
+            q.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl font-medium bg-white shadow-sm";
+                btn.innerText = opt;
+
+                // Highlight previously selected answer
+                if (currentQuiz.userAnswers[currentQuiz.idx] === i) {
+                    btn.classList.add('bg-indigo-100', 'border-indigo-500');
+                }
+
+                btn.onclick = () => {
+                    // Handle score change
+                    const prevAnswer = currentQuiz.userAnswers[currentQuiz.idx];
+                    if (prevAnswer === undefined) {
+                        // First time answering
+                        if (i === q.c) {
+                            currentQuiz.score++;
+                        }
+                    } else {
+                        // Changing answer
+                        if (prevAnswer === q.c && i !== q.c) {
+                            currentQuiz.score--;
+                        } else if (prevAnswer !== q.c && i === q.c) {
+                            currentQuiz.score++;
+                        }
+                    }
+
+                    // Store the answer
+                    currentQuiz.userAnswers[currentQuiz.idx] = i;
+
+                    currentQuiz.idx++;
+                    if(currentQuiz.idx < currentQuiz.questions.length) loadQuestion();
+                    else finishQuiz();
+                };
+                cont.appendChild(btn);
+            });
+        }
+        
+function renderReviewNice() {
+    const container = document.getElementById('review-container');
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    currentQuiz.questions.forEach((q, index) => {
+        const userAns = currentQuiz.userAnswers[index];
+        const correctAns = q.c;
+
+        const userText = userAns !== undefined ? q.a[userAns] : "Not Answered";
+        const correctText = q.a[correctAns];
+
+        const isCorrect = userAns === correctAns;
+
+        const div = document.createElement("div");
+        div.style.background = "white";
+        div.style.padding = "15px";
+        div.style.marginBottom = "15px";
+        div.style.borderRadius = "10px";
+        div.style.boxShadow = "0 4px 10px rgba(0,0,0,0.1)";
+
+        div.innerHTML = `
+            <p style="font-weight:bold; margin-bottom:10px;">
+                Q${index + 1}: ${q.q}
+            </p>
+
+            <p style="margin:5px 0;">
+                <b>Your Answer:</b> 
+                <span style="color:${isCorrect ? 'green' : 'red'}">
+                    ${userText}
+                </span>
+            </p>
+
+            <p style="margin:5px 0;">
+                <b>Correct Answer:</b> 
+                <span style="color:green">
+                    ${correctText}
+                </span>
+            </p>
+
+            <p style="margin-top:8px; font-weight:bold; color:${isCorrect ? 'green' : 'red'};">
+                ${isCorrect ? "✔ Sahi Answer" : "❌ Galat Answer"}
+            </p>
+        `;
+
+        container.appendChild(div);
+    });
+}
+function finishQuiz() {
+    clearInterval(timerInterval);
+
+    document.getElementById('quiz-container').classList.add('hidden');
+    document.getElementById('result-container').classList.remove('hidden');
+
+    document.getElementById('final-score').innerText =
+        currentQuiz.score + " / " + currentQuiz.questions.length;
+
+    renderReviewNice(); // 🔥 new UI
+}
+
+async function handleLogout() {
+    if(!confirm("Kya aap logout karna chahte hain?")) return;
+    try {
+        await fetch('../backend/logout.php');
+    } catch (error) {
+        // ignore
+    }
+    currentUser = null;
+    isAdmin = false;
+    updateNav();
+    showPage('home');
+}
+
+        function showToast(m) {
+            const t = document.getElementById('toast');
+            t.innerText = m; t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 3000);
+        }
+
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const icon = input.nextElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function validatePassword(input) {
+            const value = input.value;
+            const container = input.parentElement;
+            input.classList.remove('input-error', 'input-success');
+            if (value.length === 4) {
+                input.classList.add('input-success');
+            } else if (value.length > 0) {
+                input.classList.add('input-error');
+            }
+        }
+
+        // Add event listeners for real-time validation
+        document.getElementById('reg-pass').addEventListener('input', function() { validatePassword(this); });
+        document.getElementById('login-pass').addEventListener('input', function() { validatePassword(this); });
+
+        let pendingQuiz = null;
+        let timeLeft = 120;
+        let timerInterval;
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 120;
+
+            timerInterval = setInterval(() => {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+
+                document.getElementById("timer").innerText =
+                    `⏳ ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                if (timeLeft <= 30) {
+                    document.getElementById("timer").classList.add("bg-red-500", "text-white");
+                }
+
+                timeLeft--;
+
+                if (timeLeft < 0) {
+                    clearInterval(timerInterval);
+                    showToast("⏰ Time Up!");
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function scrollToCourses() {
+            document.getElementById('courses-grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateNav() {
+            const welcomeMsg = document.getElementById('welcome-msg');
+            const logoutBtn = document.getElementById('logout-btn');
+            const loginBtn = document.getElementById('login-btn');
+            const profileBtn = document.getElementById('profile-btn');
+            if (currentUser || isAdmin) {
+                welcomeMsg.innerText = `Hello, ${currentUser ? currentUser.name : 'Admin'}`;
+                welcomeMsg.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                loginBtn.classList.add('hidden');
+                if (profileBtn) profileBtn.classList.remove('hidden');
+            } else {
+                welcomeMsg.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                loginBtn.classList.remove('hidden');
+                if (profileBtn) profileBtn.classList.add('hidden');
+            }
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile-dashboard.html';
+        }
+
+// Handle test_redirect URL param cleanly
+(function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('test_redirect') === 'true') {
+        const courseId = parseInt(urlParams.get('course_id'));
+        const courseName = urlParams.get('course_name');
+        if (courseId && courseName) {
+            pendingQuiz = { courseId, courseName };
+            showPage('auth');
+            return;
+        }
+    }
+    showPage('home');
+})();
+
+// Search functionality
+let searchTimeout;
+
+function performSearch() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const dropdown = document.getElementById('searchResults');
+    const noResults = document.getElementById('noResults');
+    
+    if (!dropdown || !noResults) return;
+    
+    dropdown.innerHTML = '';
+    
+if (query.length === 0) {
+        dropdown.classList.add('hidden');
+        return;
+    }
+    
+    const allCourses = {...coursesGridQuizzes, ...coursesDB};
+    const matches = Object.keys(allCourses)
+        .filter(name => name.toLowerCase().includes(query))
+        .slice(0, 10);
+    
+    if (matches.length === 0) {
+        noResults.classList.remove('hidden');
+    } else {
+        noResults.classList.add('hidden');
+        matches.forEach(name => {
+            const course = allCourses[name];
+            const icon = course.icon || 'fas fa-graduation-cap';
+            const color = course.color || 'gray-500';
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'p-3 hover:bg-indigo-50 cursor-pointer border-b border-gray-100 flex items-center space-x-3 transition-colors last:border-b-0';
+            resultDiv.innerHTML = `
+                <i class="${icon} text-${color} text-lg"></i>
+                <div>
+                    <div class="font-medium text-sm">${name}</div>
+                    <div class="text-xs text-gray-500">${course.questions.length} Questions</div>
+                </div>
+            `;
+            resultDiv.onclick = () => {
+                startQuiz(name);
+                document.getElementById('searchInput').value = '';
+                dropdown.classList.add('hidden');
+            };
+            dropdown.appendChild(resultDiv);
+        });
+    }
+    
+    dropdown.classList.remove('hidden');
+}
+
+document.getElementById('searchInput').addEventListener('input', () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(performSearch, 200);
+});
+
+document.getElementById('searchBtn').addEventListener('click', performSearch);
+
+document.addEventListener('click', (e) => {
+    const searchContainer = document.querySelector('#search-container');
+    const searchResults = document.getElementById('searchResults');
+    if (searchContainer && !searchContainer.contains(e.target) && searchResults) {
+        searchResults.classList.add('hidden');
+    }
+});
+
+// Hide dropdown when clicking outside
+window.onclick = function(event) {
+
+    if (!event.target.matches('#searchInput, #searchBtn, .search-result *')) {
+        dropdown.classList.add('hidden');
+    }
+};
+
+// Toggle Mobile Menu
+function toggleMobileMenu() {
+    console.log('toggleMobileMenu called ✅ SINGLE CALL');
+    
+    const navbar = document.getElementById('navbar');
+    const menu = document.getElementById('mobile-menu');
+    
+    if (!navbar || !menu) {
+        console.error('Elements missing');
+        return;
+    }
+
+    const isOpen = menu.classList.contains('mobile-menu-open');
+    
+    navbar.classList.toggle('hamburger-open', !isOpen);
+    menu.classList.toggle('mobile-menu-open', !isOpen);
+    document.body.classList.toggle('no-scroll', !isOpen);
+    
+    console.log('Menu toggled →', !isOpen ? 'OPEN ✅' : 'CLOSED ✅');
+}
+
+// Close mobile menu on outside click
+document.addEventListener('click', (e) => {
+    const hamburger = document.querySelector('.hamburger-btn');
+    const menu = document.getElementById('mobile-menu');
+    const navbar = document.getElementById('navbar');
+    
+    if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        navbar.classList.remove('hamburger-open');
+        menu.classList.remove('mobile-menu-open');
+        document.body.classList.remove('no-scroll');
+    }
+});
+
+
+window.onclick = function(event) {
+    if (!event.target || !event.target.matches) return; // safe check
+    if (!event.target.matches('.dropdown-btn')) {
+        // Close dropdown logic
+    }
+}
+const dropdown = document.querySelector('.dropdown-content'); // ya jo class/id aapne use ki hai
+if (dropdown) {
+    dropdown.classList.remove('show');
+}
+// Removed duplicate hamburger event listener
+
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2.2,
+    speed: Math.random() * 0.6,
+    opacity: Math.random()
+  });
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,107,53,${star.opacity})`;
+    ctx.fill();
+
+    /* movement */
+    star.y -= star.speed;
+
+    /* twinkle */
+    star.opacity += (Math.random() - 0.5) * 0.05;
+
+    if (star.opacity < 0.35) star.opacity = 0.35;
+    if (star.opacity > 1) star.opacity = 1;
+
+    /* reset */
+    if (star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+window.onload = () => {
+    // Wait for DOM to be fully ready before rendering
+    if (document.readyState === 'complete') {
+        setTimeout(() => {
+            const grid = document.getElementById('courses-grid');
+            if (grid) renderCourses();
+        }, 100);
+    }
+};
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+    </script>
+
+
+ 
+
+</body>
+
+</html>

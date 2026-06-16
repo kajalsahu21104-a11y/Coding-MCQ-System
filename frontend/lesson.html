@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Lesson - DevNotes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+    
+    <!-- Back Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <a href="sm.html" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold text-lg transition-all">
+                <i class="fas fa-arrow-left"></i> Wapas Roadmap
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-8 text-center">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 id="lesson-day" class="text-3xl font-black">Day 1</h1>
+                        <p id="lesson-topic" class="text-blue-100 font-semibold">HTML Intro & Structure</p>
+                    </div>
+                </div>
+                <p id="lesson-task" class="text-lg opacity-90">Practice: Simple Webpage</p>
+            </div>
+
+            <div class="p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Video Section -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-video text-blue-600"></i>
+                        Video Tutorial
+                    </h2>
+                    <div id="video-section" class="bg-slate-50 rounded-2xl p-8 text-center border-2 border-dashed border-slate-200 min-h-64 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-video text-6xl text-slate-400 mb-4"></i>
+                            <p class="text-lg font-semibold text-slate-600 mb-2">Video Upload Area</p>
+                            <p class="text-sm text-slate-400">Video yaha upload karein (MP4, YouTube link supported)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theory Content -->
+                <div>
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-book text-green-600"></i>
+                        Theory & Notes
+                    </h2>
+                    <div id="theory-content" class="prose prose-sm max-w-none bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <div class="text-center py-12">
+                            <i class="fas fa-edit text-4xl text-slate-400 mb-4"></i>
+                            <p class="text-lg font-semibold text-slate-600 mb-2">Theory Content</p>
+                            <p class="text-sm text-slate-400">Is day ke liye theory notes yaha add karein</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Practice Section -->
+            <div class="bg-gradient-to-r from-emerald-50 to-green-50 border-t border-slate-200 p-8">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3 text-emerald-800">
+                    <i class="fas fa-laptop-code"></i>
+                    Practice Challenge
+                </h2>
+                <div id="practice-section" class="bg-white rounded-2xl p-8 border-2 border-emerald-200">
+                    <p class="text-lg font-semibold mb-4" id="practice-task">Practice: Simple Webpage</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <a href="#" class="bg-emerald-600 text-white p-6 rounded-2xl text-center font-bold hover:bg-emerald-700 transition-all shadow-lg">
+                            <i class="fas fa-play-circle text-2xl mb-3 block"></i>
+                            Live Editor
+                        </a>
+                        <a href="#" class="bg-slate-600 text-white p-6 rounded-2xl text-center font-bold hover:bg-slate-700 transition-all shadow-lg">
+                            <i class="fas fa-download text-2xl mb-3 block"></i>
+                            Download Starter Code
+                        </a>
+                    </div>
+                    <div class="text-sm text-slate-600 p-4 bg-slate-50 rounded-xl">
+                        <strong>Expected Output:</strong> Ek simple webpage banayein jo heading, paragraph, image aur link contain kare.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Get lesson data from URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const dayData = JSON.parse(decodeURIComponent(urlParams.get('data') || '{}'));
+
+        if (dayData) {
+            document.getElementById('lesson-day').textContent = dayData.day;
+            document.getElementById('lesson-topic').textContent = dayData.topic;
+            document.getElementById('lesson-task').textContent = dayData.task;
+            document.getElementById('practice-task').textContent = dayData.task;
+            
+            // TODO: Load theory content from localStorage/DB
+            // document.getElementById('theory-content').innerHTML = dayData.theory || 'Default content';
+        }
+    </script>
+
+</body>
+</html>
+

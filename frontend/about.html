@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Notes & MCQ Platform - About Me</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile-menu.css">
+<canvas id="stars"></canvas>
+    
+</head>
+
+
+<style>
+
+/* =========================
+   ORANGE RED PINK THEME
+========================= */
+
+.glow-text{
+  background:linear-gradient(90deg,#ff6b35,#ff3b30,#ff1744);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 20px rgba(255,59,48,.6);
+}
+
+/* Cards */
+.fadeInUp{
+  position:relative;
+  overflow:hidden;
+  transition:all .4s ease;
+  cursor:pointer;
+  border:2px solid transparent;
+  border-radius:20px;
+  z-index:1;
+}
+
+/* Animated Glow Border */
+.fadeInUp::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+  padding:2px;
+
+  background:linear-gradient(
+  45deg,
+  #ff6b35,
+  #ff3b30,
+  #ff1744,
+  #ff6b35
+  );
+
+  background-size:300% 300%;
+  animation:borderGlow 4s linear infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+
+  opacity:0;
+  transition:.4s;
+}
+
+/* Hover Glow */
+.fadeInUp:hover{
+  transform:translateY(-10px) scale(1.05);
+
+  box-shadow:
+  0 0 20px rgba(255,107,53,.7),
+  0 0 40px rgba(255,59,48,.6),
+  0 0 60px rgba(255,23,68,.5),
+  0 0 90px rgba(255,107,53,.4);
+}
+
+/* Show Border Glow */
+.fadeInUp:hover::before{
+  opacity:1;
+}
+
+/* Click Effect */
+.fadeInUp:active{
+  transform:scale(.98);
+
+  box-shadow:
+  0 0 25px #ff6b35,
+  0 0 50px #ff3b30,
+  0 0 80px #ff1744;
+}
+
+/* Extra Glow Layer */
+.fadeInUp::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+
+  background:linear-gradient(
+  45deg,
+  #ff6b35,
+  #ff3b30,
+  #ff1744
+  );
+
+  z-index:-1;
+  filter:blur(25px);
+  opacity:0;
+  transition:.4s;
+}
+
+.fadeInUp:hover::after{
+  opacity:.9;
+}
+
+/* Border Animation */
+@keyframes borderGlow{
+
+  0%{
+    background-position:0% 50%;
+  }
+
+  50%{
+    background-position:100% 50%;
+  }
+
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+/* Slide Animation */
+.slide-in-left{
+  animation:slideLeft 1s ease forwards;
+}
+
+.slide-in-right{
+  animation:slideRight 1s ease forwards;
+}
+
+@keyframes slideLeft{
+  from{
+    opacity:0;
+    transform:translateX(-40px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+@keyframes slideRight{
+  from{
+    opacity:0;
+    transform:translateX(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+/* Profile Glow */
+.profile-glow{
+  position:relative;
+  display:inline-block;
+}
+
+.profile-glow::before{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border-radius:50%;
+
+  background:linear-gradient(
+  45deg,
+  #ff6b35,
+  #ff3b30,
+  #ff1744
+  );
+
+  filter:blur(30px);
+  opacity:.8;
+  z-index:0;
+
+  animation:glowRotate 6s linear infinite;
+}
+
+.profile-glow img{
+  position:relative;
+  z-index:1;
+}
+
+@keyframes glowRotate{
+  from{
+    transform:rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/* Floating */
+.float-animation{
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+/* Skills */
+.skills span{
+  transition:.4s;
+  cursor:pointer;
+}
+
+.skills span:hover{
+
+  background:linear-gradient(
+  90deg,
+  #ff6b35,
+  #ff3b30,
+  #ff1744
+  );
+
+  color:white;
+  transform:scale(1.1);
+
+  box-shadow:
+  0 0 15px rgba(255,107,53,.7),
+  0 0 30px rgba(255,59,48,.6);
+}
+
+/* Headings */
+h2,h3{
+  letter-spacing:1px;
+}
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 40px rgba(255, 106, 0, 0.15),
+              0 0 60px rgba(255, 45, 85, 0.15),
+              0 0 80px rgba(122, 92, 255, 0.15);
+}
+
+.glow-text {
+  background: linear-gradient(90deg,
+    #ff6a00,
+    #ff2d55,
+    #ff4fd8,
+    #7a5cff
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  text-shadow: 0 0 25px rgba(255, 45, 85, 0.3);
+}
+</style>
+<body class="min-h-screen text-gray-800">
+<canvas id="stars"></canvas>
+        <!-- Navigation Bar -->
+<nav id="navbar" class="glass-navbar">
+  <!-- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     -->
+    <!-- Main Navbar -->
+<div class="flex items-center justify-between h-16">
+
+    <!-- Logo + Hamburger -->
+    <div class="flex items-center space-x-4">
+
+        <span
+            style="
+            font-size:24px;
+            font-weight:800;
+            background:linear-gradient(
+                135deg,
+                #ff6b35,
+                #ff3d3d,
+                #ec4899
+            );
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            letter-spacing:1px;
+            ">
+            CODE-NOTES
+        </span>
+
+        <!-- Hamburger -->
+        <button class="hamburger-btn md:hidden"
+                onclick="toggleMobileMenu()">
+
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+
+        </button>
+
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center space-x-6">
+
+        <!-- Search -->
+        <div class="relative">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search tests..."
+                class="premium-search"/>
+
+            <button id="searchBtn"
+                class="search-btn">
+
+                <i class="fas fa-search"></i>
+
+            </button>
+
+            <!-- Results -->
+            <div id="searchResults"
+                class="absolute top-full left-0 w-full sm:w-72 mt-2 hidden z-50">
+
+                <div id="noResults"
+                    class="p-4 text-center text-sm">
+                    Test not found 🔍
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Links -->
+        <a href="index.html" onclick="showPage('home')" class="nav-link">🏠 Home</a>
+        <a href="all-bscs-complete.html" class="nav-link">📚 All BSCS Tests</a>
+        <a href="about.html" class="nav-link">👤 About Me</a>
+        <a href="sm.html" class="nav-link">📖 Study Material</a>
+        <a href="project.html" class="nav-link">💡 Project Ideas </a>
+      </div>
+
+      <!-- Right Side -->
+<!-- Right Side -->
+<div class="flex items-center space-x-3">
+
+    <span id="welcome-msg"
+        class="text-sm hidden"
+        style="
+        color:#ff6b35;
+        font-weight:600;
+        ">
+    </span>
+
+    <!-- Profile -->
+    <button id="profile-btn"
+        onclick="goToProfile()"
+        class="hidden"
+        style="
+        width:45px;
+        height:45px;
+        border-radius:50%;
+        border:none;
+        cursor:pointer;
+
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899
+        );
+
+        color:white;
+
+        box-shadow:
+        0 8px 20px rgba(255,107,53,.25);
+
+        transition:.4s;
+        ">
+
+        <i class="fas fa-user"></i>
+
+    </button>
+
+    <!-- Logout -->
+    <button onclick="handleLogout()"
+        id="logout-btn"
+        class="hidden"
+        style="
+        background:linear-gradient(
+        135deg,
+        #ff3d3d,
+        #dc2626
+        );
+
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        border:none;
+        font-weight:600;
+        cursor:pointer;
+
+        transition:.4s;
+        ">
+        Logout
+    </button>
+
+<!-- Login -->
+    <button onclick="showInlineAuth(false);"
+        id="login-btn"
+
+        style="
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d
+        );
+
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        border:none;
+        font-weight:600;
+        cursor:pointer;
+
+        box-shadow:
+        0 8px 20px rgba(255,107,53,.25);
+
+        transition:.4s;
+        ">
+        Login
+    </button>
+
+</div>
+
+    <!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu md:hidden">
+      <a href="index.html" onclick="showPage('home'); toggleMobileMenu()" class="mobile-nav-link">🏠 Home</a>
+      <a href="all-bscs-complete.html" onclick="toggleMobileMenu()" class="mobile-nav-link">📚 All BSCS Tests</a>
+      <a href="about.html" onclick="toggleMobileMenu()" class="mobile-nav-link">👤 About Me</a>
+      <a href="sm.html" onclick="toggleMobileMenu()" class="mobile-nav-link">📖 Study Material</a>
+      <a href="project.html" onclick="toggleMobileMenu()" class="mobile-nav-link">💡 Project Ideas </a>
+    </div>
+
+  </div>
+  </div>
+</nav>
+
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+<!-- About Me Section -->
+ <style>
+
+/* ✨ GLASS */
+.glass-morphism{
+background: rgba(255,255,255,0.95);
+backdrop-filter: blur(25px);
+border:1px solid rgba(255,107,53,0.2);
+border-radius:24px;
+transition:0.4s;
+box-shadow:
+0 10px 30px rgba(255,107,53,0.10),
+0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* 🚀 HOVER LIFT */
+.glass-morphism:hover{
+transform: translateY(-12px) scale(1.02);
+box-shadow:
+0 20px 50px rgba(255,107,53,0.20),
+0 0 30px rgba(255,61,61,0.15);
+}
+
+/* 🔥 GLOW ANIMATION */
+@keyframes glow{
+0%,100%{
+box-shadow:0 0 20px rgba(255,107,53,0.3);
+}
+50%{
+box-shadow:
+0 0 45px rgba(255,107,53,0.8),
+0 0 70px rgba(255,61,61,0.4);
+}
+}
+
+.glow-animation{
+animation:glow 2.5s infinite;
+}
+
+/* 🎯 INPUT STYLE */
+#auth-page input{
+background:#ffffff;
+color:#111827;
+border:1px solid rgba(255,107,53,0.3);
+transition:0.3s;
+}
+
+#auth-page input::placeholder{
+color:#9ca3af;
+}
+
+#auth-page input:focus{
+border-color:#ff6b35;
+box-shadow:0 0 12px rgba(255,107,53,0.4);
+outline:none;
+}
+
+/* 👁 PASSWORD ICON */
+.password-container{
+position:relative;
+}
+
+.password-toggle{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:#ff6b35;
+}
+
+/* 🔘 BUTTON */
+#auth-page button{
+background:linear-gradient(
+45deg,
+#ff6b35,
+#ff3d3d
+) !important;
+
+box-shadow:
+0 0 20px rgba(255,107,53,0.4);
+
+transition:0.3s;
+color:white;
+}
+
+#auth-page button:hover{
+transform:scale(1.05);
+box-shadow:
+0 0 35px rgba(255,107,53,0.8),
+0 0 60px rgba(255,61,61,0.3);
+}
+
+/* 🔥 TITLE GRADIENT */
+#auth-title{
+background:linear-gradient(
+90deg,
+#ff6b35,
+#ff3d3d
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* 🔗 LINKS */
+#auth-page a{
+color:#ff6b35;
+font-weight:600;
+}
+
+#auth-page a:hover{
+color:#ff3d3d;
+}
+
+
+/* 📱 RESPONSIVE */
+@media(max-width:640px){
+
+.glass-morphism{
+padding:20px !important;
+}
+
+#auth-title{
+font-size:28px !important;
+}
+
+}
+</style>
+
+
+
+            <!-- Intro -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+
+              <div class="flex justify-center slide-in-left">
+  <div class="profile-glow">
+    <img src="https://cdn-icons-png.flaticon.com/512/706/706830.png"
+         alt="Kajal Sahu"
+         class="w-56 h-56 rounded-full border-4 border-indigo-500 shadow-xl float-animation">
+  </div>
+</div>
+              <div class="slide-in-right">
+
+  <!-- Heading -->
+  <h2 class="text-4xl font-extrabold mb-4 glow-text">
+    About Me
+  </h2>
+
+  <!-- Name -->
+  <h3 class="text-5xl font-extrabold mb-2 glow-text">
+    Kajal Sahu
+  </h3>
+
+  <!-- Role -->
+  <p class="font-medium mb-6"
+     style="color:#b64073; opacity:0.9;">
+    Web Developer | Computer Science Student
+  </p>
+
+  <!-- Description -->
+  <p class="max-w-4xl mx-auto mb-4"
+     style="color:#714b9a;">
+    I am a <b>Computer Science student</b> and a passionate <b>Web Developer</b>
+    with hands-on experience in building real-world, responsive, and user-friendly
+    web applications.
+  </p>
+
+  <p class="max-w-4xl mx-auto mb-4"
+     style="color:#aa446e;">
+    I work on both <b>front-end and back-end development</b>, focusing on clean UI,
+    performance, and smooth user experience.
+  </p>
+
+  <p class="max-w-4xl mx-auto"
+     style="color:#d34634;">
+    I have practical experience in developing systems like <b>registration modules</b>,
+    <b>admin dashboards</b>, <b>database integration</b>, <b>multilingual websites</b>,
+    and <b>live search features</b>. I love turning ideas into functional digital solutions.
+  </p>
+
+</div>
+            </div>
+
+            <!-- What I Do -->
+            <div class="mt-14">
+              <h3 class="text-2xl font-bold text-white mb-6 text-center slide-in-left">
+                What I Do
+              </h3>
+
+              <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+                <div class="bg-white/90 p-6 rounded-2xl shadow text-center fadeInUp" style="animation-delay: 0.1s;">
+                  <h4 class="font-bold mb-2">Frontend Development</h4>
+                  <p class="text-gray-700">
+                    Designing responsive and attractive UI using HTML, CSS, Bootstrap & Tailwind.
+                  </p>
+                </div>
+
+                <div class="bg-white/90 p-6 rounded-2xl shadow text-center fadeInUp" style="animation-delay: 0.2s;">
+                  <h4 class="font-bold mb-2">Backend Development</h4>
+                  <p class="text-gray-700">
+                    Creating secure backend logic using PHP and MySQL with proper validations.
+                  </p>
+                </div>
+
+                <div class="bg-white/90 p-6 rounded-2xl shadow text-center fadeInUp" style="animation-delay: 0.3s;">
+                  <h4 class="font-bold mb-2">Database Management</h4>
+                  <p class="text-gray-700">
+                    Designing and managing databases, CRUD operations, and data security.
+                  </p>
+                </div>
+
+                <div class="bg-white/90 p-6 rounded-2xl shadow text-center fadeInUp" style="animation-delay: 0.4s;">
+                  <h4 class="font-bold mb-2">Admin Panels</h4>
+                  <p class="text-gray-700">
+                    Building admin dashboards for managing users, hospitals, doctors & content.
+                  </p>
+                </div>
+
+                <div class="bg-white/90 p-6 rounded-2xl shadow text-center fadeInUp" style="animation-delay: 0.5s;">
+                  <h4 class="font-bold mb-2">Multilingual Websites</h4>
+                  <p class="text-gray-700">
+                    Implementing language toggle features (Hindi & English).
+                  </p>
+                </div>
+
+                <div class="bg-white/90 p-6 rounded-2xl shadow text-center fadeInUp" style="animation-delay: 0.6s;">
+                  <h4 class="font-bold mb-2">UI Improvements</h4>
+                  <p class="text-gray-700">
+                    Animations, hover effects, glassmorphism & modern layouts.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="mt-16">
+              <h3 class="text-2xl font-bold text-white mb-8 text-center slide-in-left">
+                My Projects
+              </h3>
+
+              <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Project 1 -->
+                <div class="bg-white/95 p-6 rounded-2xl shadow-lg fadeInUp" style="animation-delay: 0.2s;">
+                  <h4 class="text-lg font-bold mb-2">
+                    Snake Rescue and Human Safety Website
+                  </h4>
+                  <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                    <li>User Registration & Login System</li>
+                    <li>Admin Panel (Hospital, Doctor & Rescue Team)</li>
+                    <li>Live Search & Feedback System</li>
+                    <li>Multilingual Support (Hindi & English)</li>
+                    <li>Responsive UI with Bootstrap & Tailwind</li>
+                  </ul>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white/95 p-6 rounded-2xl shadow-lg fadeInUp" style="animation-delay: 0.4s;">
+                  <h4 class="text-lg font-bold mb-2">
+                    Hospital & Doctor Directory System
+                  </h4>
+                  <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                    <li>Hospital & Doctor Registration Forms</li>
+                    <li>Image Upload & Data Management</li>
+                    <li>Edit / Delete / Update Records</li>
+                    <li>Public View Page for Users</li>
+                    <li>Database Integration (MySQL)</li>
+                  </ul>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white/95 p-6 rounded-2xl shadow-lg fadeInUp" style="animation-delay: 0.6s;">
+                  <h4 class="text-lg font-bold mb-2">
+                    Feedback & Rating System
+                  </h4>
+                  <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                    <li>Star Rating Based Feedback</li>
+                    <li>Registered User Validation</li>
+                    <li>Feedback Display Without Email</li>
+                    <li>Secure PHP Backend</li>
+                  </ul>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-white/95 p-6 rounded-2xl shadow-lg fadeInUp" style="animation-delay: 0.8s;">
+                  <h4 class="text-lg font-bold mb-2">
+                    Responsive Registration Forms
+                  </h4>
+                  <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                    <li>Gender Radio Button System</li>
+                    <li>Mobile, Tablet & Desktop Responsive</li>
+                    <li>Animated Form UI</li>
+                    <li>Database Storage with PHP & MySQL</li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="mt-16">
+              <h3 class="text-2xl font-bold text-white mb-6 text-center">
+                Technical Skills
+              </h3>
+              <div class="grid ... skills">
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center">
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">HTML</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">CSS</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">JavaScript</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">Bootstrap</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">Tailwind CSS</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">PHP</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">MySQL</span>
+                <span class="bg-white/80 py-2 rounded-xl shadow font-semibold">Git & GitHub</span>
+              </div>
+            </div>
+
+            <!-- Career Objective -->
+            <div class="mt-16 text-center">
+              <h3 class="text-2xl font-bold text-white mb-4">
+                Career Objective
+              </h3>
+              <p class="max-w-4xl mx-auto" style="color: #e4734e;">
+  To secure a challenging position as a Web Developer where I can apply my
+  technical expertise, gain industry exposure, and contribute to impactful
+  projects while continuously enhancing my skills.
+</p>
+            </div>
+
+          </div>
+        </section>
+    </main>
+
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl opacity-0 transition-opacity z-[100]"></div>
+<div id="auth-page" class="hidden flex justify-center items-center min-h-[80vh]">
+    <div class="glass-morphism p-8 rounded-2xl shadow-2xl w-full max-w-md border-t-4 border-indigo-600 glow-animation">
+
+        <h2 id="auth-title" class="text-3xl font-bold text-center mb-6 slide-in-left">
+            Student Register
+        </h2>
+        
+        <!-- REGISTER -->
+        <div id="register-form">
+            <div class="space-y-4">
+                <input type="text" id="reg-name" placeholder="Pura Naam" class="w-full px-4 py-2 rounded-lg outline-none">
+                <input type="email" id="reg-email" placeholder="Email ID" class="w-full px-4 py-2 rounded-lg outline-none">
+                <input type="tel" id="reg-phone" placeholder="Mobile Number" class="w-full px-4 py-2 rounded-lg outline-none">
+
+                <div class="password-container">
+                    <input id="reg-pass" type="password" class="w-full px-4 py-2 rounded-lg outline-none" placeholder="Password (4 characters)">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('reg-pass')"></i>
+                </div>
+
+                <button onclick="handleRegister()" class="w-full text-white py-3 rounded-lg font-bold">
+                    Register Karein
+                </button>
+            </div>
+
+            <p class="text-center mt-4 text-sm text-gray-300">
+                Pehle se account hai? 
+                <a href="#" onclick="toggleAuth(false)" class="font-semibold underline">
+                    Login Karein
+                </a>
+            </p>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="login-form" class="hidden">
+            <div class="space-y-4">
+                <input type="text" id="login-id" placeholder="Email ya Phone" class="w-full px-4 py-2 rounded-lg outline-none">
+
+                <div class="password-container">
+                    <input id="login-pass" type="password" class="w-full px-4 py-2 rounded-lg outline-none" placeholder="Password (4 characters)">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('login-pass')"></i>
+                </div>
+
+                <button onclick="handleLogin()" class="w-full text-white py-3 rounded-lg font-bold">
+                    Login Karein
+                </button>
+            </div>
+
+            <p class="text-center mt-4 text-sm text-gray-400">
+                Admin ke liye use karein: <b>admin</b>
+            </p>
+
+            <p class="text-center mt-4 text-sm text-gray-300">
+                Naya account? 
+                <a href="#" onclick="toggleAuth(true)" class="font-semibold underline">
+                    Register Karein
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>
+    <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="coding-bg">
+
+    <i class="fab fa-html5 icon html"></i>
+    <i class="fab fa-css3-alt icon css"></i>
+    <i class="fab fa-js icon js"></i>
+    <i class="fab fa-python icon python"></i>
+
+    <i class="fas fa-database icon db"></i>
+    <i class="fas fa-code icon code"></i>
+    <i class="fas fa-laptop-code icon laptop"></i>
+    <i class="fas fa-terminal icon terminal"></i>
+
+    <i class="fab fa-react icon react"></i>
+    <i class="fab fa-node-js icon node"></i>
+
+</div>
+
+<style>
+
+/* =========================
+   PREMIUM CODING BACKGROUND
+========================= */
+
+.coding-bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ICON STYLE */
+.icon{
+    position:absolute;
+    font-size:40px;
+
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #7c3aed,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    opacity:0.6;
+    filter:blur(0.2px);
+
+    animation:float 14s ease-in-out infinite;
+}
+
+/* POSITIONS (Balanced Layout) */
+
+.html{top:10%;left:8%;}
+.css{top:15%;right:10%;}
+.js{top:55%;left:6%;}
+.python{top:80%;right:10%;}
+.db{top:35%;left:45%;}
+.code{top:12%;left:70%;}
+.laptop{top:70%;left:55%;}
+.terminal{top:45%;right:35%;}
+.react{top:82%;left:25%;}
+.node{top:28%;left:30%;}
+
+/* SMOOTH FLOAT */
+@keyframes float{
+    0%   {transform:translateY(0px) rotate(0deg) scale(1);}
+    50%  {transform:translateY(-25px) rotate(8deg) scale(1.05);}
+    100% {transform:translateY(0px) rotate(0deg) scale(1);}
+}
+
+/* HOVER EFFECT (optional glow feel) */
+.icon:hover{
+    opacity:0.25;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.4));
+}
+
+/* MOBILE OPTIMIZED */
+@media (max-width:768px){
+    .icon{
+        font-size:38px;
+        opacity:0.07;
+    }
+}
+
+</style>
+
+    <script>
+      
+        function showToast(m) {
+            const t = document.getElementById('toast');
+            t.innerText = m; t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 3000);
+        }
+
+function searchMobile() {
+  const search = document.getElementById('mobile-search');
+  if (search) {
+    search.classList.remove('hidden');
+    const input = document.getElementById('mobileSearchInput');
+    if (input) input.focus();
+  }
+}
+
+function hideMobileSearch() {
+  const search = document.getElementById('mobile-search');
+  if (search) search.classList.add('hidden');
+}
+
+
+
+    // Mobile hamburger menu toggle
+function toggleMobileMenu() {
+    console.log('toggleMobileMenu called ✅');
+    
+    const navbar = document.getElementById('navbar');
+    const menu = document.getElementById('mobile-menu');
+    
+    if (!navbar || !menu) {
+        console.error('Elements missing');
+        return;
+    }
+
+    const isOpen = menu.classList.contains('mobile-menu-open');
+    
+    navbar.classList.toggle('hamburger-open', !isOpen);
+    menu.classList.toggle('mobile-menu-open', !isOpen);
+    document.body.classList.toggle('no-scroll', !isOpen);
+    document.body.classList.toggle('mobile-menu-open', !isOpen);
+    
+    console.log('Menu toggled →', !isOpen ? 'OPEN ✅' : 'CLOSED ✅');
+}
+
+// Close mobile menu on outside click
+document.addEventListener('click', (e) => {
+    const hamburger = document.querySelector('.hamburger-btn');
+    const menu = document.getElementById('mobile-menu');
+    const navbar = document.getElementById('navbar');
+    
+    if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        navbar.classList.remove('hamburger-open');
+        menu.classList.remove('mobile-menu-open');
+        document.body.classList.remove('no-scroll');
+    }
+});
+
+
+window.onclick = function(event) {
+    if (!event.target || !event.target.matches) return; // safe check
+    if (!event.target.matches('.dropdown-btn')) {
+        // Close dropdown logic
+    }
+}
+const dropdown = document.querySelector('.dropdown-content'); // ya jo class/id aapne use ki hai
+if (dropdown) {
+    dropdown.classList.remove('show');
+}
+// Removed duplicate hamburger event listener
+
+        
+
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2.2,
+    speed: Math.random() * 0.6,
+    opacity: Math.random()
+  });
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,107,53,${star.opacity})`;
+    ctx.fill();
+
+    /* movement */
+    star.y -= star.speed;
+
+    /* twinkle */
+    star.opacity += (Math.random() - 0.5) * 0.05;
+
+    if (star.opacity < 0.35) star.opacity = 0.35;
+    if (star.opacity > 1) star.opacity = 1;
+
+    /* reset */
+    if (star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+window.onload = () => {
+    // Wait for DOM to be fully ready before rendering
+    if (document.readyState === 'complete') {
+        setTimeout(() => {
+            const grid = document.getElementById('courses-grid');
+            if (grid) renderCourses();
+        }, 100);
+    }
+};
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}); 
+
+function toggleAuth(isReg) {
+            document.getElementById('auth-title').innerText = isReg ? "Student Register" : "Student Login";
+            document.getElementById('register-form').classList.toggle('hidden', !isReg);
+            document.getElementById('login-form').classList.toggle('hidden', isReg);
+        }
+
+        function showInlineAuth(isReg) {
+            // Hide entire About content and show only auth form
+            const mainEl = document.querySelector('main');
+            if (mainEl) mainEl.classList.add('hidden');
+
+            const authPage = document.getElementById('auth-page');
+            if (authPage) authPage.classList.remove('hidden');
+
+            // prevent background scroll while auth is visible
+            document.body.classList.add('no-scroll');
+
+            // If auth-page is visible, toggle between login/register
+            toggleAuth(isReg);
+        }
+
+        async function handleRegister() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-pass').value;
+            if(!name || !email || !phone || !password) return showToast("Sari jaankari bhariye!");
+            if(password.length !== 4) return showToast("Password exactly 4 characters ka hona chahiye!");
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('phone', phone);
+            formData.append('password', password);
+
+            try {
+                const response = await fetch('../backend/register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.text();
+                if(result === 'success'){
+                    showToast("Registration Ho Gaya!");
+                    toggleAuth(false);
+                }else{
+                    showToast("Registration mein error!");
+                }
+            } catch (error) {
+                showToast("Server error!");
+            }
+        }
+
+
+        async function handleLogin() {
+            const val = document.getElementById('login-id').value;
+            const password = document.getElementById('login-pass').value;
+            if(!val || !password) return showToast("Sari jaankari bhariye!");
+            if(password.length !== 4) return showToast("Password exactly 4 characters ka hona chahiye!");
+            if(val === 'admin') {
+                const formData = new FormData();
+                formData.append('password', password);
+                try {
+                const response = await fetch('../backend/admin-login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                    const result = await response.text();
+                    if(result === 'success'){
+                        currentUser = { name: 'Super Admin' };
+                        isAdmin = true;
+                        updateNav();
+                        if(pendingQuiz) {
+                            startQuiz(pendingQuiz.courseId, pendingQuiz.courseName);
+                            pendingQuiz = null;
+                            showPage('quiz');
+                        } else {
+                            showPage('home');
+                        }
+                    }else{
+                        showToast("Galat Password!");
+                    }
+                } catch (error) {
+                    showToast("Server error!");
+                }
+            } else {
+                const formData = new FormData();
+                formData.append('identifier', val);
+                formData.append('password', password);
+                try {
+                const response = await fetch('../backend/login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                    const result = await response.json();
+                    if(result.status === 'success'){
+                        currentUser = result.user;
+                        updateNav();
+                        if(pendingQuiz) {
+                            startQuiz(pendingQuiz.courseId, pendingQuiz.courseName);
+                            pendingQuiz = null;
+                            showPage('quiz');
+                        } else {
+                            showPage('home');
+                        }
+                    }else{
+                        showToast(result.message || "Login failed!");
+                    }
+                } catch (error) {
+                    showToast("Server error!");
+                }
+            }
+        }
+
+function showPage(id) {
+            ['auth-page', 'home-page', 'about-page', 'resume-page', 'quiz-page', 'admin-page'].forEach(p => {
+                const el = document.getElementById(p);
+                if (el) el.classList.add('hidden');
+            });
+            const targetEl = document.getElementById(id + '-page');
+            if (targetEl) targetEl.classList.remove('hidden');
+            if (id === 'home') {
+                setTimeout(() => {
+                    renderCourses();
+                }, 50);
+            }
+
+            // Hide Welcome and Why-Choose sections when auth or quiz page is shown
+            const welcomeEl = document.getElementById('Welcome');
+            const whyChooseEl = document.getElementById('Why-Choose');
+            if (id === 'auth' || id === 'quiz') {
+                if (welcomeEl) welcomeEl.classList.add('hidden');
+                if (whyChooseEl) whyChooseEl.classList.add('hidden');
+            } else {
+                if (welcomeEl) welcomeEl.classList.remove('hidden');
+                if (whyChooseEl) whyChooseEl.classList.remove('hidden');
+            }
+        }
+async function handleLogout() {
+    if(!confirm("Kya aap logout karna chahte hain?")) return;
+    try {
+        await fetch('../backend/logout.php');
+    } catch (error) {
+        // ignore
+    }
+    currentUser = null;
+    isAdmin = false;
+    updateNav();
+    showPage('home');
+}
+
+        function showToast(m) {
+            const t = document.getElementById('toast');
+            t.innerText = m; t.style.opacity = '1';
+            setTimeout(() => t.style.opacity = '0', 3000);
+        }
+
+function goToProfile() {
+    if (currentUser) {
+        showToast(`Profile: ${currentUser.name}`);
+        // TODO: Navigate to profile page
+        // Note: profile-dashboard.html will be created next
+    } else {
+        showPage('auth');
+    }
+}
+
+function togglePassword(id) {
+            const input = document.getElementById(id);
+            const icon = input.nextElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+
+        function validatePassword(input) {
+            const value = input.value;
+            const container = input.parentElement;
+            input.classList.remove('input-error', 'input-success');
+            if (value.length === 4) {
+                input.classList.add('input-success');
+            } else if (value.length > 0) {
+                input.classList.add('input-error');
+            }
+        }
+
+        // Add event listeners for real-time validation
+        
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 120;
+
+            timerInterval = setInterval(() => {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+
+                document.getElementById("timer").innerText =
+                    `⏳ ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+                if (timeLeft <= 30) {
+                    document.getElementById("timer").classList.add("bg-red-500", "text-white");
+                }
+
+                timeLeft--;
+
+                if (timeLeft < 0) {
+                    clearInterval(timerInterval);
+                    showToast("⏰ Time Up!");
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function scrollToCourses() {
+            document.getElementById('courses-grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+function updateNav() {
+    const welcomeMsg = document.getElementById('welcome-msg');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginBtn = document.getElementById('login-btn');
+    const profileBtn = document.getElementById('profile-btn');
+    
+    if (currentUser || isAdmin) {
+        if (welcomeMsg) {
+            welcomeMsg.innerText = `Hello, ${currentUser ? currentUser.name : 'Admin'}`;
+            welcomeMsg.classList.remove('hidden');
+        }
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (profileBtn) profileBtn.classList.remove('hidden');
+    } else {
+        if (welcomeMsg) welcomeMsg.classList.add('hidden');
+        if (logoutBtn) logoutBtn.classList.add('hidden');
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (profileBtn) profileBtn.classList.add('hidden');
+    }
+}  function goToProfile() {
+            window.location.href = 'profile-dashboard.html';
+        }
+
+
+    </script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Footer -->
+
+<footer style="background:linear-gradient(135deg,#0f172a,#1e293b);color:white;margin-top:60px;padding-top:50px;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;max-width:1200px;margin:auto;padding:0 25px;">
+
+    <!-- Logo Section -->
+    <div>
+        <h2 style="
+            font-size:28px;
+            font-weight:800;
+            background:linear-gradient(135deg,#ff6b35,#ff3d3d,#ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:15px;">
+            🚀 CODE-NOTES
+        </h2>
+
+        <p style="color:#cbd5e1;line-height:1.8;">
+            Learn Coding, Practice MCQs, Explore Study Materials,
+            Build Projects and Improve Your Skills Every Day.
+        </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+        <h3 style="margin-bottom:15px;color:#fff;">
+            <i class="fas fa-link"></i> Quick Links
+        </h3>
+
+        <ul style="list-style:none;padding:0;">
+
+            <li style="margin:12px 0;">
+                <a href="#"
+                   onclick="showPage('home')"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="all-bscs-complete.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-book-open"></i> All BSCS Tests
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="about.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-user"></i> About Me
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="sm.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-graduation-cap"></i> Study Material
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="project.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-lightbulb"></i> Project Ideas
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Platform Stats -->
+    <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-chart-line"></i> Platform Stats
+        </h3>
+
+        <p style="color:#cbd5e1;">
+            🔥 50+ Quiz Categories
+        </p>
+
+        <p style="color:#cbd5e1;">
+            📚 5000+ MCQ Questions
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🎯 Daily Coding Practice
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🏆 Skill Development
+        </p>
+    </div>
+
+    <!-- Social Media -->
+  <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-share-alt"></i> Follow Me
+        </h3>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+            <a href="https://www.instagram.com/your_username"
+               target="_blank"
+               title="Instagram"
+               style="
+               width:50px;
+               height:50px;
+               background:#E1306C;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@your_channel"
+               target="_blank"
+               title="YouTube"
+               style="
+               width:50px;
+               height:50px;
+               background:#FF0000;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/your_profile"
+               target="_blank"
+               title="LinkedIn"
+               style="
+               width:50px;
+               height:50px;
+               background:#0077B5;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://github.com/your_username"
+               target="_blank"
+               title="GitHub"
+               style="
+               width:50px;
+               height:50px;
+               background:#24292e;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-github"></i>
+            </a>
+
+        </div>
+
+        <p style="margin-top:15px;color:#cbd5e1;">
+            Connect with me on social platforms 🚀
+        </p>
+    </div>
+
+</div>
+
+<!-- Bottom -->
+<div style="
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#cbd5e1;">
+
+    🚀 Keep Learning • Keep Growing • Keep Coding 💻
+
+    <br><br>
+
+    © 2026 CODE-NOTES | All Rights Reserved ❤️
+</div>
+
+
+</footer>
+</body>
+</html>

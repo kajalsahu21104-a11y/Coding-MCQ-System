@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Quiz - Coding MCQ Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 to-blue-50">
+    <!-- Navigation -->
+    <nav class="bg-indigo-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-xl font-bold">CODE-NOTES</a>
+                <a href="all-bscs-tests.html" class="bg-indigo-600 px-6 py-2 rounded-lg font-bold hover:bg-indigo-700">← All Tests</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-2xl mx-auto px-4 py-12">
+        <!-- Start Screen -->
+        <div id="start-screen" class="bg-white p-12 rounded-3xl shadow-2xl text-center">
+            <div class="text-7xl mb-8">🚀</div>
+            <h1 id="course-title" class="text-4xl font-bold text-indigo-700 mb-4">Loading...</h1>
+            <p class="text-xl text-gray-600 mb-8">Total Questions: <span id="total-questions">-</span></p>
+            <button id="start-quiz-btn" onclick="startQuiz()" class="bg-indigo-600 text-white px-12 py-4 rounded-full font-bold text-xl hover:bg-indigo-700 shadow-xl transition">
+                <i class="fas fa-play mr-3"></i>Start Test Now
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="bg-white p-8 rounded-3xl shadow-2xl mb-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 id="quiz-title-nav" class="text-2xl font-bold text-indigo-700">Quiz</h2>
+                    <div class="flex items-center space-x-4">
+                        <span id="question-counter" class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full font-bold">1 / 10</span>
+                        <span id="timer" class="bg-red-100 text-red-800 px-4 py-2 rounded-full font-bold">02:00</span>
+                    </div>
+                </div>
+                <div id="question-display" class="mb-8">
+                    <h3 id="current-question" class="text-2xl font-semibold mb-8 text-gray-800"></h3>
+
+                    <div id="options-list" class="space-y-4"></div>
+                </div>
+                <div class="flex justify-between">
+                    <button id="prev-btn" onclick="previousQuestion()" class="bg-gray-500 text-white px-8 py-3 rounded-xl font-bold hover:bg-gray-600 disabled:opacity-50" disabled>Previous</button>
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden bg-white p-12 rounded-3xl shadow-2xl text-center">
+            <div class="text-8xl mb-8">🏆</div>
+            <h1 class="text-4xl font-bold mb-4 text-indigo-700">Quiz Complete!</h1>
+            <div class="text-6xl font-black mb-8 text-indigo-600" id="final-score-display">0/10</div>
+            <div class="grid grid-cols-2 gap-8 mb-12">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-600" id="correct-count">0</div>
+                    <p class="text-lg text-gray-600">Correct</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-red-600" id="wrong-count">0</div>
+                    <p class="text-lg text-gray-600">Wrong</p>
+                </div>
+            </div>
+            <div class="space-x-4">
+                <button onclick="reviewAnswers()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 mr-4">Review Answers</button>
+                <a href="all-bscs-tests.html" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700">Take Another Test</a>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="hidden">
+            <div class="bg-white p-8 rounded-3xl shadow-2xl mb-8">
+                <h2 class="text-2xl font-bold mb-6 text-indigo-700">📝 Review Your Answers</h2>
+                <div id="review-list" class="space-y-6 max-h-96 overflow-y-auto"></div>
+            </div>
+            <div class="flex justify-center space-x-4">
+                <button onclick="restartQuiz()" class="bg-green-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-700">Restart Quiz</button>
+                <a href="all-bscs-tests.html" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700">All Tests</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let startTime = Date.now();
+        let timerInterval;
+
+        // Get course from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = parseInt(urlParams.get('course_id'));
+        const courseName = urlParams.get('course_name') || 'Test';
+
+        // Check login status first
+        async function checkQuizAccess() {
+            try {
+                const response = await fetch('../backend/session-check.php');
+                const data = await response.json();
+                if (data.status !== 'logged_in') {
+                    const params = new URLSearchParams(window.location.search);
+                    params.set('test_redirect', 'true');
+                    window.location.href = `index.html?${params.toString()}`;
+                    return;
+                }
+            } catch (error) {
+                alert('Session check failed. Redirecting to login.');
+                window.location.href = 'index.html';
+                return;
+            }
+            // Proceed with quiz load
+            document.getElementById('course-title').textContent = courseName;
+            await loadQuestions();
+        }
+
+        // Initialize
+        window.onload = checkQuizAccess;
+
+
+        async function loadQuestions() {
+            try {
+                const response = await fetch(`../backend/get-questions.php?course_id=${courseId}`);
+                questions = await response.json();
+                document.getElementById('total-questions').textContent = questions.length;
+                
+                // Shuffle questions
+                questions = questions.sort(() => Math.random() - 0.5);
+                
+startTimer(questions.length * 120); // 2 minutes per question, total time = questions * 120s
+                showStartScreen();
+            } catch (error) {
+                alert('Error loading questions. Please try again.');
+            }
+        }
+
+        function showStartScreen() {
+            document.getElementById('start-screen').style.display = 'block';
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('review-screen').style.display = 'none';
+        }
+
+        function startQuiz() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            currentIndex = 0;
+            score = 0;
+            userAnswers = new Array(questions.length).fill(-1);
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById('quiz-title-nav').textContent = courseName;
+            document.getElementById('current-question').textContent = q.q;
+            document.getElementById('question-counter').textContent = `${currentIndex + 1} / ${questions.length}`;
+
+            const optionsContainer = document.getElementById('options-list');
+            optionsContainer.innerHTML = '';
+
+            ['option1', 'option2', 'option3', 'option4'].forEach((optKey, index) => {
+                const button = document.createElement('button');
+                button.className = `w-full p-6 text-left rounded-2xl border-2 transition-all hover:shadow-lg mb-3 ${
+                    userAnswers[currentIndex] === index ? 'bg-indigo-100 border-indigo-500 ring-2 ring-indigo-300' : 'border-gray-200 hover:border-indigo-300 bg-white'
+                }`;
+                button.textContent = q[optKey];
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            updateButtons();
+        }
+
+        function selectAnswer(index) {
+            userAnswers[currentIndex] = index;
+            if (index === q.c) score++;
+            showQuestion(); // Refresh to show selection
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                showQuestion();
+            } else {
+                endQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showQuestion();
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').textContent = currentIndex === questions.length - 1 ? 'Finish Quiz' : 'Next Question';
+        }
+
+        async function endQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score-display').textContent = `${score}/${questions.length} (${percentage}%)`;
+            document.getElementById('correct-count').textContent = score;
+            document.getElementById('wrong-count').textContent = questions.length - score;
+
+            // Save result to backend
+            try {
+                const formData = new FormData();
+                formData.append('course_id', courseId);
+                formData.append('score', score);
+                formData.append('total', questions.length);
+
+                const response = await fetch('../backend/save-result.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.text();
+                console.log('Result saved:', result);
+
+                // Trigger dashboard update if open (global function)
+                if (window.recordQuizResult) {
+                    window.recordQuizResult(courseName, score, questions.length);
+                }
+            } catch (error) {
+                console.error('Failed to save result:', error);
+            }
+        }
+
+        function reviewAnswers() {
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('review-screen').style.display = 'block';
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                // Backend returns: { q: <text>, a: [o1..o4], c: <correctIndex 0-3> }
+                const options = q.a;
+                const correctIndex = q.c;
+                const userIndex = userAnswers[index];
+
+                const div = document.createElement('div');
+                div.className = `p-6 rounded-2xl mb-4 ${userIndex === correctIndex ? 'bg-green-50 border-2 border-green-200' : 'bg-red-50 border-2 border-red-200'}`;
+
+                div.innerHTML = `
+                    <div class="font-bold mb-2">Q${index + 1}: ${q.q}</div>
+                    <div class="text-sm space-y-1 mb-4">
+                        ${options.map((opt, i) => {
+                            const letter = String.fromCharCode(65 + i);
+                            const isCorrect = i === correctIndex;
+                            const isUser = i === userIndex;
+                            const shouldLineThrough = isUser && !isCorrect;
+
+                            return `<span class="${isCorrect ? 'font-bold text-green-700' : ''}${shouldLineThrough ? 'line-through text-red-500' : ''}"> ${letter} ) ${opt}</span>`;
+                        }).join('<br>')}
+                    </div>
+                    <div class="font-semibold text-sm">
+                        Your Answer: ${userIndex >= 0 ? String.fromCharCode(65 + userIndex) : 'Not Answered'}
+                        Correct: <span class="text-green-600 font-bold">${String.fromCharCode(65 + correctIndex)}</span>
+                    </div>
+                `;
+
+                reviewList.appendChild(div);
+            });
+        }
+
+        // 🔴 Debug helper for quiz load issues
+        // Shows how many questions came from backend.
+        // (Does not change quiz flow.)
+        function debugQuizLoad(questionsArr) {
+            console.log('DEBUG: Loaded questions count:', questionsArr?.length);
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function startTimer(totalSeconds) {
+            let timeLeft = totalSeconds;
+            document.getElementById('timer').textContent = formatTime(timeLeft);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = formatTime(timeLeft);
+                if (timeLeft <= 0) {
+                    endQuiz();
+                }
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>
+

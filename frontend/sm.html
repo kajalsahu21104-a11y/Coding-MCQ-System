@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidyapath - Multi-Category Notes Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+       <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile-menu.css">
+<link rel="stylesheet" href="perfect-buttons.css">
+<link rel="stylesheet" href="mobile-menu.css">
+    <style>
+       @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-title{
+    font-size:2rem;
+    font-weight:900;
+    color:#fff;
+}
+
+.hero-title span{
+    background:linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero-subtext{
+    color:#cbd5f5;
+    line-height:1.8;
+}
+
+/* =========================
+   CARD HOVER
+========================= */
+
+.card-hover{
+    position:relative;
+    overflow:hidden;
+    border-radius:2rem;
+    transition:.4s ease;
+}
+
+.card-hover:hover{
+    transform:translateY(-10px) scale(1.03);
+
+    box-shadow:
+        0 0 25px rgba(255,106,0,.35),
+        0 0 45px rgba(255,45,85,.35),
+        0 0 70px rgba(122,92,255,.25);
+}
+
+.card-hover i{
+    transition:.3s;
+}
+
+.card-hover:hover i{
+    transform:scale(1.15);
+
+    text-shadow:
+        0 0 15px currentColor,
+        0 0 30px currentColor;
+}
+
+/* =========================
+   CATEGORY TABS
+========================= */
+
+#tabContainer{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    padding:8px 65px;
+}
+
+.tab-btn{
+    border:none;
+    outline:none;
+    cursor:pointer;
+
+    color:#ff6a00;
+    font-weight:700;
+    white-space:nowrap;
+
+    padding:12px 26px;
+    border-radius:999px;
+
+    background:white;
+       
+    
+
+    transition:.3s ease;
+}
+
+.tab-btn:hover{
+    transform:translateY(-3px);
+}
+
+.tab-btn:active{
+    transform:scale(.95);
+}
+
+.active-tab{
+    box-shadow:
+        0 0 15px rgba(255,106,0,.6),
+        0 0 30px rgba(255,45,85,.6),
+        0 0 45px rgba(255,79,216,.5),
+        0 0 60px rgba(122,92,255,.4);
+
+    transform:scale(1.05);
+}
+
+/* =========================
+   PATH BUTTONS
+========================= */
+
+.path-btn{
+    border-radius:20px;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.35s ease;
+}
+
+.path-btn:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 20px rgba(255,45,85,.35),
+        0 0 40px rgba(122,92,255,.25);
+}
+
+.active-category{
+    background:linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55,
+      
+    ) !important;
+
+    color:black !important;
+
+    box-shadow:
+        0 0 20px rgba(255,45,85,.45),
+        0 0 40px rgba(122,92,255,.35);
+}
+
+/* =========================
+   STEP CARDS
+========================= */
+
+.step-card{
+    transition:.35s ease;
+}
+
+.step-card:hover{
+    transform:translateX(10px);
+}
+
+.step-card.expanded{
+    box-shadow:
+        0 15px 30px rgba(59,130,246,.15);
+}
+
+.days-detail{
+    overflow:hidden;
+    transition:max-height .5s ease;
+}
+
+.chevron-rotate{
+    transition:transform .3s ease;
+}
+
+/* =========================
+   SLIDER ARROWS
+========================= */
+
+.slider-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+
+    width:48px;
+    height:48px;
+
+    border:none;
+    border-radius:50%;
+
+    color:white;
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#ff6a00 ;
+
+    transition:.3s ease;
+}
+
+.slider-btn:hover{
+    transform:translateY(-50%) scale(1.1);
+
+    box-shadow:
+        0 0 15px rgba(255,106,0,.5),
+        0 0 30px rgba(255,45,85,.4);
+}
+
+.left-0{
+    left:-15px;
+}
+
+.right-0{
+    right:-15px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay{
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(5px);
+}
+
+/* =========================
+   FLOAT ANIMATION
+========================= */
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+.float-animation{
+    animation:float 3s ease-in-out infinite;
+}
+
+/* =========================
+   SCROLLBAR HIDE
+========================= */
+
+.no-scrollbar::-webkit-scrollbar{
+    display:none;
+}
+
+.no-scrollbar{
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .hero-title{
+        font-size:1.7rem;
+    }
+
+    #tabContainer{
+        gap:12px;
+        padding:8px 55px;
+    }
+
+    .tab-btn{
+        padding:10px 18px;
+        font-size:14px;
+    }
+
+    .slider-btn{
+        width:42px;
+        height:42px;
+    }
+
+    .left-0{
+        left:-5px;
+    }
+
+    .right-0{
+        right:-5px;
+    }
+}
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 overflow-x-hidden">
+<canvas id="stars"></canvas>
+
+<script>
+  // Ensure global aliases exist before any inline onclick runs
+  function showInlineAuth(isReg){
+    try {
+      if (typeof toggleAuth === 'function') toggleAuth(!!isReg);
+    } catch(e) {}
+  }
+</script>
+
+
+        <!-- Navigation Bar -->
+<nav id="navbar" class="glass-navbar">
+  <!-- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     -->
+    <!-- Main Navbar -->
+<div class="flex items-center justify-between h-16">
+
+    <!-- Logo + Hamburger -->
+    <div class="flex items-center space-x-4">
+
+        <span
+            style="
+            font-size:24px;
+            font-weight:800;
+            background:linear-gradient(
+                135deg,
+                #ff6b35,
+                #ff3d3d,
+                #ec4899
+            );
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            letter-spacing:1px;
+            ">
+            CODE-NOTES
+        </span>
+
+        <!-- Hamburger -->
+        <button class="hamburger-btn md:hidden"
+                onclick="toggleMobileMenu()">
+
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+
+        </button>
+
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center space-x-6">
+
+        <!-- Search -->
+        <div class="relative">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search tests..."
+                class="premium-search"/>
+
+            <button id="searchBtn"
+                class="search-btn">
+
+                <i class="fas fa-search"></i>
+
+            </button>
+
+            <!-- Results -->
+            <div id="searchResults"
+                class="absolute top-full left-0 w-full sm:w-72 mt-2 hidden z-50">
+
+                <div id="noResults"
+                    class="p-4 text-center text-sm">
+                    Test not found 🔍
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Links -->
+        <a href="index.html" onclick="showPage('home')" class="nav-link">🏠 Home</a>
+        <a href="all-bscs-complete.html" class="nav-link">📚 All BSCS Tests</a>
+        <a href="about.html" class="nav-link">👤 About Me</a>
+        <a href="sm.html" class="nav-link">📖 Study Material</a>
+        <a href="project.html" class="nav-link">💡 Project Ideas </a>
+      </div>
+
+      <!-- Right Side -->
+<!-- Right Side -->
+<div class="flex items-center space-x-3">
+
+    <span id="welcome-msg"
+        class="text-sm hidden"
+        style="
+        color:#ff6b35;
+        font-weight:600;
+        ">
+    </span>
+
+    <!-- Profile -->
+    <button id="profile-btn"
+        onclick="goToProfile()"
+        class="hidden"
+        style="
+        width:45px;
+        height:45px;
+        border-radius:50%;
+        border:none;
+        cursor:pointer;
+
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899
+        );
+
+        color:white;
+
+        box-shadow:
+        0 8px 20px rgba(255,107,53,.25);
+
+        transition:.4s;
+        ">
+
+        <i class="fas fa-user"></i>
+
+    </button>
+
+    <!-- Logout -->
+    <button onclick="handleLogout()"
+        id="logout-btn"
+        class="hidden"
+        style="
+        background:linear-gradient(
+        135deg,
+        #ff3d3d,
+        #dc2626
+        );
+
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        border:none;
+        font-weight:600;
+        cursor:pointer;
+
+        transition:.4s;
+        ">
+        Logout
+    </button>
+
+    <!-- Login -->
+<button onclick="showInlineAuth(true)"
+        id="login-btn"
+        style="
+        background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d
+        );
+
+        color:white;
+        padding:10px 18px;
+        border-radius:12px;
+        border:none;
+        font-weight:600;
+        cursor:pointer;
+
+        box-shadow:
+        0 8px 20px rgba(255,107,53,.25);
+
+        transition:.4s;
+        ">
+        Login
+    </button>
+
+</div>
+
+    <!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu md:hidden">
+      <a href="index.html" onclick="showPage('home'); toggleMobileMenu()" class="mobile-nav-link">🏠 Home</a>
+      <a href="all-bscs-complete.html" onclick="toggleMobileMenu()" class="mobile-nav-link">📚 All BSCS Tests</a>
+      <a href="about.html" onclick="toggleMobileMenu()" class="mobile-nav-link">👤 About Me</a>
+      <a href="sm.html" onclick="toggleMobileMenu()" class="mobile-nav-link">📖 Study Material</a>
+      <a href="project.html" onclick="toggleMobileMenu()" class="mobile-nav-link">💡 Project Ideas </a>
+    </div>
+
+  </div>
+  </div>
+</nav>
+
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <div id="mouseLight"></div>
+<!-- AUTH SECTION -->
+  <style>
+
+/* ✨ GLASS */
+.glass-morphism{
+background: rgba(255,255,255,0.95);
+backdrop-filter: blur(25px);
+border:1px solid rgba(255,107,53,0.2);
+border-radius:24px;
+transition:0.4s;
+box-shadow:
+0 10px 30px rgba(255,107,53,0.10),
+0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* 🚀 HOVER LIFT */
+.glass-morphism:hover{
+transform: translateY(-12px) scale(1.02);
+box-shadow:
+0 20px 50px rgba(255,107,53,0.20),
+0 0 30px rgba(255,61,61,0.15);
+}
+
+/* 🔥 GLOW ANIMATION */
+@keyframes glow{
+0%,100%{
+box-shadow:0 0 20px rgba(255,107,53,0.3);
+}
+50%{
+box-shadow:
+0 0 45px rgba(255,107,53,0.8),
+0 0 70px rgba(255,61,61,0.4);
+}
+}
+
+.glow-animation{
+animation:glow 2.5s infinite;
+}
+
+/* 🎯 INPUT STYLE */
+#auth-page input{
+background:#ffffff;
+color:#111827;
+border:1px solid rgba(255,107,53,0.3);
+transition:0.3s;
+}
+
+#auth-page input::placeholder{
+color:#9ca3af;
+}
+
+#auth-page input:focus{
+border-color:#ff6b35;
+box-shadow:0 0 12px rgba(255,107,53,0.4);
+outline:none;
+}
+
+/* 👁 PASSWORD ICON */
+.password-container{
+position:relative;
+}
+
+.password-toggle{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:#ff6b35;
+}
+
+/* 🔘 BUTTON */
+#auth-page button{
+background:linear-gradient(
+45deg,
+#ff6b35,
+#ff3d3d
+) !important;
+
+box-shadow:
+0 0 20px rgba(255,107,53,0.4);
+
+transition:0.3s;
+color:white;
+}
+
+#auth-page button:hover{
+transform:scale(1.05);
+box-shadow:
+0 0 35px rgba(255,107,53,0.8),
+0 0 60px rgba(255,61,61,0.3);
+}
+
+/* 🔥 TITLE GRADIENT */
+#auth-title{
+background:linear-gradient(
+90deg,
+#ff6b35,
+#ff3d3d
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* 🔗 LINKS */
+#auth-page a{
+color:#ff6b35;
+font-weight:600;
+}
+
+#auth-page a:hover{
+color:#ff3d3d;
+}
+
+
+/* 📱 RESPONSIVE */
+@media(max-width:640px){
+
+.glass-morphism{
+padding:20px !important;
+}
+
+#auth-title{
+font-size:28px !important;
+}
+
+}
+
+
+</style>
+
+<div id="auth-page" class="hidden flex justify-center items-center min-h-[80vh]" style="display:none !important;">
+
+
+    <div class="glass-morphism p-8 rounded-2xl shadow-2xl w-full max-w-md border-t-4 border-indigo-600 glow-animation">
+
+        <h2 id="auth-title" class="text-3xl font-bold text-center mb-6 slide-in-left">
+            Student Register
+        </h2>
+        
+        <!-- REGISTER -->
+        <div id="register-form">
+            <div class="space-y-4">
+                <input type="text" id="reg-name" placeholder="Pura Naam" class="w-full px-4 py-2 rounded-lg outline-none">
+                <input type="email" id="reg-email" placeholder="Email ID" class="w-full px-4 py-2 rounded-lg outline-none">
+                <input type="tel" id="reg-phone" placeholder="Mobile Number" class="w-full px-4 py-2 rounded-lg outline-none">
+
+                <div class="password-container">
+                    <input id="reg-pass" type="password" class="w-full px-4 py-2 rounded-lg outline-none" placeholder="Password (4 characters)">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('reg-pass')"></i>
+                </div>
+
+                <button onclick="handleRegister()" class="w-full text-white py-3 rounded-lg font-bold">
+                    Register Karein
+                </button>
+            </div>
+
+            <p class="text-center mt-4 text-sm text-gray-300">
+                Pehle se account hai? 
+                <a href="#" onclick="toggleAuth(false)" class="font-semibold underline">
+                    Login Karein
+                </a>
+            </p>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="login-form" class="hidden">
+            <div class="space-y-4">
+                <input type="text" id="login-id" placeholder="Email ya Phone" class="w-full px-4 py-2 rounded-lg outline-none">
+
+                <div class="password-container">
+                    <input id="login-pass" type="password" class="w-full px-4 py-2 rounded-lg outline-none" placeholder="Password (4 characters)">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('login-pass')"></i>
+                </div>
+
+                <button onclick="handleLogin()" class="w-full text-white py-3 rounded-lg font-bold">
+                    Login Karein
+                </button>
+            </div>
+
+            <p class="text-center mt-4 text-sm text-gray-400">
+                Admin ke liye use karein: <b>admin</b>
+            </p>
+
+            <p class="text-center mt-4 text-sm text-gray-300">
+                Naya account? 
+                <a href="#" onclick="toggleAuth(true)" class="font-semibold underline">
+                    Register Karein
+                </a>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+    <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="coding-bg">
+
+    <i class="fab fa-html5 icon html"></i>
+    <i class="fab fa-css3-alt icon css"></i>
+    <i class="fab fa-js icon js"></i>
+    <i class="fab fa-python icon python"></i>
+
+    <i class="fas fa-database icon db"></i>
+    <i class="fas fa-code icon code"></i>
+    <i class="fas fa-laptop-code icon laptop"></i>
+    <i class="fas fa-terminal icon terminal"></i>
+
+    <i class="fab fa-react icon react"></i>
+    <i class="fab fa-node-js icon node"></i>
+
+</div>
+
+<style>
+
+/* =========================
+   PREMIUM CODING BACKGROUND
+========================= */
+
+.coding-bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ICON STYLE */
+.icon{
+    position:absolute;
+    font-size:40px;
+
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #7c3aed,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    opacity:0.6;
+    filter:blur(0.2px);
+
+    animation:float 14s ease-in-out infinite;
+}
+
+/* POSITIONS (Balanced Layout) */
+
+.html{top:10%;left:8%;}
+.css{top:15%;right:10%;}
+.js{top:55%;left:6%;}
+.python{top:80%;right:10%;}
+.db{top:35%;left:45%;}
+.code{top:12%;left:70%;}
+.laptop{top:70%;left:55%;}
+.terminal{top:45%;right:35%;}
+.react{top:82%;left:25%;}
+.node{top:28%;left:30%;}
+
+/* SMOOTH FLOAT */
+@keyframes float{
+    0%   {transform:translateY(0px) rotate(0deg) scale(1);}
+    50%  {transform:translateY(-25px) rotate(8deg) scale(1.05);}
+    100% {transform:translateY(0px) rotate(0deg) scale(1);}
+}
+
+/* HOVER EFFECT (optional glow feel) */
+.icon:hover{
+    opacity:0.25;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.4));
+}
+
+/* MOBILE OPTIMIZED */
+@media (max-width:768px){
+    .icon{
+        font-size:38px;
+        opacity:0.07;
+    }
+}
+
+</style>
+               <!-- Header Section -->
+     
+ <div id="sm-page" >
+  <header class="py-12 px-6 text-center">
+
+  <!-- Title -->
+  <h1 class="text-5xl font-extrabold mb-4 slide-in-left"
+      style="background:linear-gradient(90deg,#ff6a00,#ff2d55,#ff4fd8,#7a5cff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;">
+    Aapka <span style="color:#ffffff;">Learning Path</span>
+  </h1>
+
+  <!-- Subtitle -->
+  <p class="text-black font-medium max-w-xl mx-auto opacity-90">
+    Frontend, Backend se lekar CS subjects tak sab kuch ek hi jagah par.
+  </p>
+
+  <!-- Search Box -->
+  <div class="mt-8 relative max-w-xl mx-auto">
+
+    <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+
+    <input 
+      type="text" 
+      id="searchInput"
+      placeholder="🔍 Search any subject..."
+      class="w-full py-4 pl-12 pr-6 rounded-2xl border border-black/50
+             bg-white/10 text-white backdrop-blur-md
+             outline-none focus:border-pink-500 focus:ring-2
+             focus:ring-pink-500/30 transition-all font-semibold"
+      oninput="renderDashboard()"
+    >
+
+  </div>
+
+</header>
+
+    <!-- Dashboard Content -->
+<main class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- Category Slider -->
+    <div class="relative mb-10">
+
+        <!-- Left Arrow -->
+        <button onclick="scrollTabs(-250)"
+            class="slider-btn left-0">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <!-- Tabs -->
+        <div id="tabContainer"
+    class="flex gap-3 overflow-x-auto no-scrollbar scroll-smooth px-12">
+
+    <button class="tab-btn active-tab px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('All', this)">📚 All Notes</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Programming', this)">💻 Programming</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Frontend', this)">🎨 Frontend</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Backend', this)">⚙️ Backend</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Full Stack', this)">🌐 Full Stack</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Database', this)">🗄️ Database</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Java', this)">☕ Java</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Python', this)">🐍 Python</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('React JS', this)">⚛️ React JS</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Node JS', this)">🟢 Node JS</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('AI', this)">🤖 AI</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Machine Learning', this)">🧠 ML</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Cyber Security', this)">🔐 Security</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Networking', this)">📡 Networks</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Software Testing', this)">🧪 Testing</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('DSA', this)">📂 DSA</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Interview Prep', this)">💼 Interview</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('MCQs', this)">📝 MCQs</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Projects', this)">🚀 Projects</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Semester Notes', this)">🎓 Semester Notes</button>
+
+    <button class="tab-btn px-6 py-3 rounded-full font-bold whitespace-nowrap"
+        onclick="setCategory('Previous Papers', this)">📄 Previous Papers</button>
+
+</div>
+
+        <!-- Right Arrow -->
+        <button onclick="scrollTabs(250)"
+            class="slider-btn right-0">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <!-- Notes Grid -->
+    <div id="notesGrid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+
+</main>
+    <!-- Detail View Modal -->
+    <div id="detailModal" class="fixed inset-0 z-[100] modal-overlay hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col md:flex-row relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 z-10 w-10 h-10 bg-black/10 hover:bg-black/20 rounded-full flex items-center justify-center transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Video Section -->
+            <div class="w-full md:w-1/2 bg-black flex items-center justify-center relative min-h-[250px]">
+                <div id="videoContainer" class="w-full h-full flex items-center justify-center text-white flex-col gap-4">
+                    <i class="fas fa-play-circle text-6xl opacity-80 cursor-pointer hover:scale-110 transition-transform"></i>
+                    <p class="font-bold">Video Lecture Placeholder</p>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="w-full md:w-1/2 p-8 md:p-10 flex flex-col h-full overflow-y-auto">
+                <div id="modalTag" class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-2">Category</div>
+                <h2 id="modalTitle" class="text-3xl font-black mb-4 leading-tight text-slate-800">Subject Title</h2>
+                <p id="modalDesc" class="text-slate-500 font-medium mb-8 leading-relaxed">Detailed description about the notes will appear here. This section explains what you will learn in this particular module.</p>
+                
+                <!-- Notes List Placeholder -->
+                <div class="mb-8">
+                    <h4 class="font-extrabold text-sm uppercase mb-4 text-slate-400">Chapters in this Note</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <i class="fas fa-file-alt text-blue-500"></i>
+                            <span class="text-sm font-bold">1. Introduction to Topic</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <i class="fas fa-file-alt text-blue-500"></i>
+                            <span class="text-sm font-bold">2. Deep Dive & Concepts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-auto pt-6 flex gap-3 border-t border-slate-100">
+                    <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-200">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button id="likeBtn" onclick="toggleLike()" class="w-16 h-14 border-2 border-slate-100 rounded-2xl flex items-center justify-center text-slate-400 hover:text-red-500 hover:border-red-100 transition-all">
+                        <i class="fas fa-heart text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+       <!-- The Interactive Roadmap Section -->
+        <section id="roadmaps" class="max-w-7xl mx-auto px-6 mb-20">
+            <div class="flex flex-col lg:flex-row gap-8 lg:gap-12">
+                
+                <!-- Sidebar: Journey Selection -->
+                <div class="w-full lg:w-2/3">
+                    <div class="sticky top-24">
+                       <h2 class="hero-title mb-2">
+  Choose Your <span>Hero Path</span>
+</h2>
+
+<p class="hero-subtext font-medium mb-8 text-sm" style="color:black;">
+  Ek path select karein aur step-by-step master banein.
+</p>
+                        <div class="space-y-3">
+                            <button onclick="switchPath('frontend')" id="btn-frontend" class="path-btn active-category w-full p-5 rounded-3xl border-2 border-slate-100 flex items-center gap-4 transition-all text-left">
+                                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl shadow-sm"><i class="fas fa-code"></i></div>
+                                <div>
+                                    <p class="font-black text-sm uppercase tracking-wider opacity-60">Path 01</p>
+                                    <p class="font-bold text-lg">Frontend Wizard</p>
+                                </div>
+                            </button>
+                            <button onclick="switchPath('backend')" id="btn-backend" class="path-btn bg-white w-full p-5 rounded-3xl border-2 border-slate-100 flex items-center gap-4 transition-all text-left hover:border-blue-200">
+                                <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl shadow-sm"><i class="fas fa-server"></i></div>
+                                <div>
+                                    <p class="font-black text-sm uppercase tracking-wider opacity-60">Path 02</p>
+                                    <p class="font-bold text-lg">Backend Architect</p>
+                                </div>
+                            </button>
+                            <button onclick="switchPath('fullstack')" id="btn-fullstack" class="path-btn bg-white w-full p-5 rounded-3xl border-2 border-slate-100 flex items-center gap-4 transition-all text-left hover:border-blue-200">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl shadow-sm"><i class="fas fa-cubes"></i></div>
+                                <div>
+                                    <p class="font-black text-sm uppercase tracking-wider opacity-60">Path 03</p>
+                                    <p class="font-bold text-lg">Full Stack Pro</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path Detail View -->
+                <div class="w-full md:w-2/3">
+                    <div class="bg-white rounded-[2.5rem] p-8 md:p-12 border-2 border-slate-100 shadow-sm relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-10">
+                            <h3 id="current-path-title" class="text-3xl font-black">Frontend Wizard</h3>
+                            <span class="bg-blue-50 text-blue-600 px-4 py-2 rounded-full font-bold text-xs">8-12 WEEKS</span>
+                        </div>
+
+                        <!-- The Timeline Journey -->
+                        <div class="relative space-y-8" id="roadmap-steps">
+                            <!-- Steps dynamically injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+</div>
+    <script>
+        function scrollTabs(amount) {
+  document.getElementById("tabContainer").scrollBy({
+    left: amount,
+    behavior: "smooth"
+  });
+}
+const journeyData = {
+            frontend: {
+                title: "Frontend Wizard",
+                steps: [
+                    { 
+                        id: "w1", 
+                        title: "WEEK 1: HTML + Basic CSS", 
+                        desc: "Web structures aur design basics ki shuruat.", 
+                        icon: "fa-rocket", 
+                        diff: "Beginner", 
+                        time: "Week 1",
+                        days: [
+                            { day: "Day 1", topic: "HTML Intro & Structure", task: "Practice: Simple Webpage" },
+                            { day: "Day 2", topic: "Headings, Links, Images", task: "Practice: Blog Page" },
+                            { day: "Day 3", topic: "Lists & Tables", task: "Practice: Timetable" },
+                            { day: "Day 4", topic: "Forms (Input, Button)", task: "Practice: Registration Form" },
+                            { day: "Day 5", topic: "Semantic HTML", task: "Practice: Proper Layout Page" },
+                            { day: "Day 6", topic: "CSS Intro & Selectors", task: "Practice: Styling Page" },
+                            { day: "Day 7", topic: "Box Model (Margin/Padding)", task: "Practice: Card Design" }
+                        ]
+                    },
+                    { 
+                        id: "w2", 
+                        title: "WEEK 2: Advanced CSS", 
+                        desc: "Modern layouts aur responsive design.", 
+                        icon: "fa-magic", 
+                        diff: "Beginner", 
+                        time: "Week 2",
+                        days: [
+                            { day: "Day 8", topic: "Flexbox Basics", task: "Practice: Navbar" },
+                            { day: "Day 9", topic: "Flexbox Advanced", task: "Practice: Layout" },
+                            { day: "Day 10", topic: "Grid Basics", task: "Practice: Gallery" },
+                            { day: "Day 11", topic: "Responsive Design", task: "Practice: Mobile View" },
+                            { day: "Day 12", topic: "Tailwind CSS Intro", task: "Practice: UI Design" },
+                            { day: "Day 13", topic: "Animations & Transitions", task: "Practice: Hover Effects" },
+                            { day: "Day 14", topic: "Mini Project: Landing Page", task: "Project: Final UI 🔥" }
+                        ]
+                    },
+                    { 
+                        id: 2, 
+                        title: "Modern JavaScript", 
+                        desc: "ES6+, Async/Await, Promises aur DOM basics.", 
+                        icon: "fa-bolt", 
+                        diff: "Medium", 
+                        time: "3 Weeks",
+                        days: [
+                            { day: "Week 3-5 Day 1", topic: "Variables & Data Types", task: "Practice: Basic Operations" },
+                            { day: "Week 3-5 Day 2", topic: "Functions & Scope", task: "Practice: Calculator" },
+                            { day: "Week 3-5 Day 3", topic: "Arrays & Objects", task: "Practice: Todo List" },
+                            { day: "Week 3-5 Day 4", topic: "DOM Manipulation", task: "Practice: Dynamic UI" },
+                            { day: "Week 3-5 Day 5", topic: "ES6+ Features", task: "Practice: Arrow Functions" },
+                            { day: "Week 3-5 Day 6", topic: "Async/Await", task: "Practice: API Calls" },
+                            { day: "Week 3-5 Day 7", topic: "Project: Interactive App", task: "Mini Project" }
+                        ]
+                    },
+                    { 
+                        id: 3, 
+                        title: "Library Deep Dive (React)", 
+                        desc: "React.js core concepts: Components, Hooks, Props.", 
+                        icon: "fa-atom", 
+                        diff: "Hard", 
+                        time: "4 Weeks",
+                        days: [
+                            { day: "Week 6-9 Day 1", topic: "React Setup & JSX", task: "Practice: First Component" },
+                            { day: "Week 6-9 Day 2", topic: "Components & Props", task: "Practice: Reusable UI" },
+                            { day: "Week 6-9 Day 3", topic: "State & Hooks", task: "Practice: Counter App" },
+                            { day: "Week 6-9 Day 4", topic: "Event Handling", task: "Practice: Form App" },
+                            { day: "Week 6-9 Day 5", topic: "Lists & Keys", task: "Practice: Todo App" },
+                            { day: "Week 6-9 Day 6", topic: "Routing & API", task: "Practice: Multi-page App" },
+                            { day: "Week 6-9 Day 7", topic: "Project: Full App", task: "Final React Project" }
+                        ]
+                    }
+                ]
+            },
+         backend: {
+    title: "Backend Architect",
+    steps: [
+        {
+            id: "b1",
+            title: "WEEK 1: Node.js Basics",
+            desc: "Server-side JavaScript ki shuruat.",
+            icon: "fa-server",
+            diff: "Beginner",
+            time: "Week 1",
+            days: [
+                { day: "Day 1", topic: "Node.js Intro", task: "Setup Node" },
+                { day: "Day 2", topic: "Modules", task: "Create Modules" },
+                { day: "Day 3", topic: "File System", task: "Read/Write File" },
+                { day: "Day 4", topic: "HTTP Server", task: "Basic Server" },
+                { day: "Day 5", topic: "NPM", task: "Install Packages" },
+                { day: "Day 6", topic: "Events", task: "EventEmitter" },
+                { day: "Day 7", topic: "Mini Project", task: "Simple API" }
+            ]
+        },
+        {
+            id: "b2",
+            title: "WEEK 2: Express.js",
+            desc: "Backend framework mastery.",
+            icon: "fa-project-diagram",
+            diff: "Medium",
+            time: "Week 2",
+            days: [
+                { day: "Day 8", topic: "Express Setup", task: "Create Server" },
+                { day: "Day 9", topic: "Routing", task: "GET/POST API" },
+                { day: "Day 10", topic: "Middleware", task: "Custom Middleware" },
+                { day: "Day 11", topic: "MVC Pattern", task: "Structure Project" },
+                { day: "Day 12", topic: "Error Handling", task: "Handle Errors" },
+                { day: "Day 13", topic: "REST API", task: "CRUD API" },
+                { day: "Day 14", topic: "Project", task: "API Project 🔥" }
+            ]
+        },
+        {
+            id: "b3",
+            title: "WEEK 3: Database",
+            desc: "Data storage aur queries.",
+            icon: "fa-database",
+            diff: "Medium",
+            time: "Week 3",
+            days: [
+                { day: "Day 15", topic: "MongoDB Intro", task: "Install DB" },
+                { day: "Day 16", topic: "CRUD Operations", task: "Insert/Read" },
+                { day: "Day 17", topic: "Update/Delete", task: "Modify Data" },
+                { day: "Day 18", topic: "Mongoose", task: "Schema Design" },
+                { day: "Day 19", topic: "Relations", task: "Data Linking" },
+                { day: "Day 20", topic: "Validation", task: "Validate Input" },
+                { day: "Day 21", topic: "Project", task: "DB Project" }
+            ]
+        },
+        {
+            id: "b4",
+            title: "WEEK 4: Authentication",
+            desc: "Secure login system.",
+            icon: "fa-shield-alt",
+            diff: "Hard",
+            time: "Week 4",
+            days: [
+                { day: "Day 22", topic: "Auth Basics", task: "Login System" },
+                { day: "Day 23", topic: "JWT", task: "Token System" },
+                { day: "Day 24", topic: "Password Hashing", task: "bcrypt" },
+                { day: "Day 25", topic: "Protected Routes", task: "Auth Middleware" },
+                { day: "Day 26", topic: "Sessions", task: "Session Login" },
+                { day: "Day 27", topic: "Security", task: "Best Practices" },
+                { day: "Day 28", topic: "Final Project", task: "Auth System 🔐" }
+            ]
+        }
+    ]
+},
+            fullstack: {
+    title: "Full Stack Pro",
+    steps: [
+        {
+            id: "f1",
+            title: "WEEK 1: Integration",
+            desc: "Frontend + Backend connect.",
+            icon: "fa-cubes",
+            diff: "Medium",
+            time: "Week 1",
+            days: [
+                { day: "Day 1", topic: "API Connect", task: "Fetch Data" },
+                { day: "Day 2", topic: "POST Request", task: "Send Data" },
+                { day: "Day 3", topic: "Forms + API", task: "Submit Form" },
+                { day: "Day 4", topic: "Error Handling", task: "Handle Errors" },
+                { day: "Day 5", topic: "Loading State", task: "UI Improve" },
+                { day: "Day 6", topic: "Auth Connect", task: "Login System" },
+                { day: "Day 7", topic: "Mini Project", task: "Full Feature" }
+            ]
+        },
+        {
+            id: "f2",
+            title: "WEEK 2: CRUD Project",
+            desc: "Complete application build.",
+            icon: "fa-database",
+            diff: "Hard",
+            time: "Week 2",
+            days: [
+                { day: "Day 8", topic: "Project Setup", task: "Structure" },
+                { day: "Day 9", topic: "Create Data", task: "Add Feature" },
+                { day: "Day 10", topic: "Read Data", task: "Show Data" },
+                { day: "Day 11", topic: "Update Data", task: "Edit Feature" },
+                { day: "Day 12", topic: "Delete Data", task: "Remove Data" },
+                { day: "Day 13", topic: "UI Improve", task: "Design" },
+                { day: "Day 14", topic: "Project Complete", task: "CRUD App 🔥" }
+            ]
+        },
+        {
+            id: "f3",
+            title: "WEEK 3: Deployment",
+            desc: "Project live karna.",
+            icon: "fa-globe",
+            diff: "Medium",
+            time: "Week 3",
+            days: [
+                { day: "Day 15", topic: "Hosting Intro", task: "Platform Choose" },
+                { day: "Day 16", topic: "Frontend Deploy", task: "Vercel" },
+                { day: "Day 17", topic: "Backend Deploy", task: "Render" },
+                { day: "Day 18", topic: "Database Setup", task: "Cloud DB" },
+                { day: "Day 19", topic: "Env Variables", task: "Secure Keys" },
+                { day: "Day 20", topic: "Fix Errors", task: "Debugging" },
+                { day: "Day 21", topic: "Live Project", task: "Launch 🚀" }
+            ]
+        }
+    ]
+}
+        };
+
+        function switchPath(pathKey) {
+            // Update UI Active State
+            document.querySelectorAll('.path-btn').forEach(btn => {
+                btn.classList.remove('active-category');
+                btn.classList.add('bg-white');
+            });
+            document.getElementById(`btn-${pathKey}`).classList.add('active-category');
+            document.getElementById(`btn-${pathKey}`).classList.remove('bg-white');
+
+            const data = journeyData[pathKey];
+            document.getElementById('current-path-title').innerText = data.title;
+            
+            const stepsContainer = document.getElementById('roadmap-steps');
+            stepsContainer.innerHTML = `
+                <div class="absolute left-6 top-0 bottom-0 w-1 bg-slate-100 rounded-full"></div>
+            `;
+
+            data.steps.forEach((step, index) => {
+                const stepEl = document.createElement('div');
+                stepEl.id = `step-${step.id}`;
+                stepEl.className = "step-card cursor-pointer flex items-start gap-8 relative z-10 p-6 rounded-3xl border-2 border-transparent hover:border-blue-200 transition-all group";
+                stepEl.onclick = () => toggleExpand(step.id);
+                stepEl.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl bg-white border-4 border-blue-600 flex items-center justify-center shrink-0 shadow-lg shadow-blue-100">
+                        <i class="fas ${step.icon} text-blue-600 text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between mb-2">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <h4 class="text-xl font-extrabold text-slate-800 group-hover:text-blue-600 transition-colors">${step.title}</h4>
+                                <span class="text-[9px] font-black uppercase tracking-widest px-2 py-1 bg-slate-100 text-slate-500 rounded">${step.diff}</span>
+                                <span class="text-[9px] font-black uppercase tracking-widest px-2 py-1 bg-blue-50 text-blue-600 rounded">${step.time}</span>
+                            </div>
+                            <i class="fas fa-chevron-down text-slate-400 text-lg transition-transform duration-300 group-hover:text-blue-500 chevron-rotate"></i>
+                        </div>
+                        <p class="text-slate-500 font-medium text-sm leading-relaxed mb-4">${step.desc}</p>
+                        <div id="days-detail-${step.id}" class="days-detail overflow-hidden max-h-0 transition-all duration-500 ease-in-out bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-4">
+                            ${step.days ? step.days.map(day => `
+                                <a href="lesson.html?data=${encodeURIComponent(JSON.stringify(day))}" class="day-link flex items-center justify-between p-3 bg-white rounded-xl border-l-4 border-blue-400 mb-2 hover:shadow-md hover:bg-blue-50 transition-all cursor-pointer group">
+                                    <div>
+                                        <div class="font-bold text-sm text-slate-800 group-hover:text-blue-700">${day.day}</div>
+                                        <div class="text-xs text-slate-500 group-hover:text-blue-600">${day.topic}</div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-semibold text-blue-600 text-sm group-hover:text-blue-700">${day.task}</span>
+                                        <i class="fas fa-arrow-right text-xs text-blue-400 group-hover:text-blue-600 transition-all"></i>
+                                    </div>
+                                </a>
+                            `).join('') : '<div class="text-sm text-slate-400 italic">Detailed schedule coming soon...</div>'}
+                        </div>
+                        <div class="flex gap-4">
+                            <button class="text-xs font-bold text-blue-600 hover:underline">Read Notes</button>
+                            <button class="text-xs font-bold text-slate-400 hover:text-slate-600">Video Lessons</button>
+                        </div>
+                    </div>
+                `;
+                stepsContainer.appendChild(stepEl);
+            });
+        }
+
+        function toggleExpand(stepId) {
+            const stepEl = document.getElementById(`step-${stepId}`);
+            const detailEl = document.getElementById(`days-detail-${stepId}`);
+            const chevron = stepEl.querySelector('.chevron-rotate');
+            
+            stepEl.classList.toggle('expanded');
+            
+            if (stepEl.classList.contains('expanded')) {
+                detailEl.style.maxHeight = detailEl.scrollHeight + 'px';
+                chevron.style.transform = 'rotate(180deg)';
+                stepEl.style.background = 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)';
+            } else {
+                detailEl.style.maxHeight = '0px';
+                chevron.style.transform = 'rotate(0deg)';
+                stepEl.style.background = '';
+            }
+        }
+
+        // Initialize with Frontend
+        window.onload = () => switchPath('frontend');
+    </script>
+    <script>
+        const studyData = [
+            { id: 1, title: 'HTML5 & Semantic Web', category: 'Frontend', desc: 'Modern web structure ke liye tags aur SEO basics.', color: 'border-orange-400', icon: 'fa-html5', iconColor: 'text-orange-500' },
+            { id: 2, title: 'React.js State Mastery', category: 'Frontend', desc: 'Hooks, Context API aur State management seekhein.', color: 'border-blue-400', icon: 'fa-react', iconColor: 'text-blue-400' },
+            { id: 3, title: 'Node.js Express Backend', category: 'Backend', desc: 'Scalable APIs aur server-side logic kaise banayein.', color: 'border-green-500', icon: 'fa-node-js', iconColor: 'text-green-600' },
+            { id: 4, title: 'MongoDB & NoSQL Schema', category: 'Database', desc: 'Documents aur Collections ka data structure design.', color: 'border-emerald-500', icon: 'fa-database', iconColor: 'text-emerald-600' },
+            { id: 5, title: 'OS: Process Scheduling', category: 'CS Basics', desc: 'Operating System ke CPU algorithms aur memory management.', color: 'border-purple-500', icon: 'fa-microchip', iconColor: 'text-purple-600' },
+            { id: 6, title: 'DBMS: SQL Joins', category: 'CS Basics', desc: 'Relational database aur complex queries ki short tricks.', color: 'border-indigo-500', icon: 'fa-table', iconColor: 'text-indigo-600' },
+            { id: 7, title: 'PostgreSQL Advanced', category: 'Database', desc: 'ACID properties aur transactions management.', color: 'border-blue-700', icon: 'fa-server', iconColor: 'text-blue-800' },
+            { id: 8, title: 'Python for Backend', category: 'Backend', desc: 'Django aur Flask framework ke basic concept notes.', color: 'border-yellow-500', icon: 'fa-python', iconColor: 'text-yellow-600' }
+        ];
+
+        let activeCategory = 'All';
+
+        function renderDashboard() {
+            const grid = document.getElementById('notesGrid');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = studyData.filter(item => {
+                const matchSearch = item.title.toLowerCase().includes(search);
+                const matchCat = activeCategory === 'All' || item.category === activeCategory;
+                return matchSearch && matchCat;
+            });
+
+            filtered.forEach(item => {
+                grid.innerHTML += `
+                    <div onclick="openDetail(${item.id})" class="card-hover bg-white p-6 rounded-[2rem] border-2 border-slate-100 border-l-8 ${item.color} cursor-pointer transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="p-3 bg-slate-50 rounded-xl">
+                                <i class="fab ${item.icon} ${item.iconColor} text-2xl"></i>
+                            </div>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">${item.category}</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold mb-2">${item.title}</h3>
+                        <p class="text-slate-500 text-sm font-medium line-clamp-2">${item.desc}</p>
+                        <div class="mt-6 flex items-center gap-2 text-blue-600 font-bold text-xs">
+                            View Details <i class="fas fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function setCategory(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+            btn.classList.add('active-tab');
+            renderDashboard();
+        }
+
+        function openDetail(id) {
+            const item = studyData.find(x => x.id === id);
+            document.getElementById('modalTitle').innerText = item.title;
+            document.getElementById('modalTag').innerText = item.category;
+            document.getElementById('modalDesc').innerText = item.desc;
+            
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleLike() {
+            const btn = document.getElementById('likeBtn');
+            btn.classList.toggle('text-red-500');
+            btn.classList.toggle('border-red-100');
+            const icon = btn.querySelector('i');
+            if(icon.classList.contains('far')) {
+                icon.classList.replace('far', 'fas');
+            } else {
+                icon.classList.replace('fas', 'far');
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+
+// Auth toggle (used by Login/Register UI)
+function toggleAuth(isReg) {
+            const authPage = document.getElementById('auth-page');
+            if (authPage) {
+                authPage.classList.remove('hidden');
+                authPage.style.display = 'flex';
+            }
+
+            document.getElementById('auth-title').innerText = isReg ? "Student Register" : "Student Login";
+            document.getElementById('register-form').classList.toggle('hidden', !isReg);
+            document.getElementById('login-form').classList.toggle('hidden', isReg);
+        }
+
+// Alias used by Login button onclick="showInlineAuth(true)"
+function showInlineAuth(isReg) {
+            toggleAuth(!!isReg);
+        }
+
+
+        async function handleRegister() {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-pass').value;
+            if(!name || !email || !phone || !password) return showToast("Sari jaankari bhariye!");
+            if(password.length !== 4) return showToast("Password exactly 4 characters ka hona chahiye!");
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('phone', phone);
+            formData.append('password', password);
+
+            try {
+                const response = await fetch('../backend/register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.text();
+                if(result === 'success'){
+                    showToast("Registration Ho Gaya!");
+                    toggleAuth(false);
+                }else{
+                    showToast("Registration mein error!");
+                }
+            } catch (error) {
+                showToast("Server error!");
+            }
+        }
+
+
+        async function handleLogin() {
+            const val = document.getElementById('login-id').value;
+            const password = document.getElementById('login-pass').value;
+            if(!val || !password) return showToast("Sari jaankari bhariye!");
+            if(password.length !== 4) return showToast("Password exactly 4 characters ka hona chahiye!");
+            if(val === 'admin') {
+                const formData = new FormData();
+                formData.append('password', password);
+                try {
+                const response = await fetch('../backend/admin-login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                    const result = await response.text();
+                    if(result === 'success'){
+                        currentUser = { name: 'Super Admin' };
+                        isAdmin = true;
+                        updateNav();
+                        if(pendingQuiz) {
+                            startQuiz(pendingQuiz.courseId, pendingQuiz.courseName);
+                            pendingQuiz = null;
+                            showPage('quiz');
+                        } else {
+                            showPage('home');
+                        }
+                    }else{
+                        showToast("Galat Password!");
+                    }
+                } catch (error) {
+                    showToast("Server error!");
+                }
+            } else {
+                const formData = new FormData();
+                formData.append('identifier', val);
+                formData.append('password', password);
+                try {
+                const response = await fetch('../backend/login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                    const result = await response.json();
+                    if(result.status === 'success'){
+                        currentUser = result.user;
+                        updateNav();
+                        if(pendingQuiz) {
+                            startQuiz(pendingQuiz.courseId, pendingQuiz.courseName);
+                            pendingQuiz = null;
+                            showPage('quiz');
+                        } else {
+                            showPage('home');
+                        }
+                    }else{
+                        showToast(result.message || "Login failed!");
+                    }
+                } catch (error) {
+                    showToast("Server error!");
+                }
+            }
+        }
+
+        
+        function validatePassword(input) {
+            const value = input.value;
+            const container = input.parentElement;
+            input.classList.remove('input-error', 'input-success');
+            if (value.length === 4) {
+                input.classList.add('input-success');
+            } else if (value.length > 0) {
+                input.classList.add('input-error');
+            }
+        };
+
+            function showPage(id) {
+            ['auth-page', 'home-page', 'about-page', 'resume-page', 'quiz-page', 'admin-page'].forEach(p => {
+                const el = document.getElementById(p);
+                if(el) el.classList.add('hidden');
+            });
+            const targetEl = document.getElementById(id + '-page');
+            if(targetEl) targetEl.classList.remove('hidden');
+            
+
+            // Hide Welcome and Why-Choose sections when auth or quiz page is shown
+            // if(id === 'auth' || id === 'quiz') {
+            //     document.getElementById('Welcome').classList.add('hidden');
+            //     document.getElementById('Why-Choose').classList.add('hidden');
+            // } else {
+            //     document.getElementById('Welcome').classList.remove('hidden');
+            //     document.getElementById('Why-Choose').classList.remove('hidden');
+            // }
+        }
+
+        function updateNav() {
+            const welcomeMsg = document.getElementById('welcome-msg');
+            const logoutBtn = document.getElementById('logout-btn');
+            const loginBtn = document.getElementById('login-btn');
+            const profileBtn = document.getElementById('profile-btn');
+            if (currentUser || isAdmin) {
+                welcomeMsg.innerText = `Hello, ${currentUser ? currentUser.name : 'Admin'}`;
+                welcomeMsg.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                loginBtn.classList.add('hidden');
+                if (profileBtn) profileBtn.classList.remove('hidden');
+            } else {
+                welcomeMsg.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                loginBtn.classList.remove('hidden');
+                if (profileBtn) profileBtn.classList.add('hidden');
+            }
+        }
+
+        function goToProfile() {
+            window.location.href = 'profile-dashboard.html';
+        }
+
+// Handle test_redirect URL param cleanly
+(function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('test_redirect') === 'true') {
+        const courseId = parseInt(urlParams.get('course_id'));
+        const courseName = urlParams.get('course_name');
+        if (courseId && courseName) {
+            pendingQuiz = { courseId, courseName };
+            showPage('auth');
+            return;
+        }
+    }
+    showPage('home');
+})();
+
+// Search functionality
+let searchTimeout;
+
+function performSearch() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const dropdown = document.getElementById('searchResults');
+    const noResults = document.getElementById('noResults');
+    
+    if (!dropdown || !noResults) return;
+    
+    dropdown.innerHTML = '';
+    
+if (query.length === 0) {
+        dropdown.classList.add('hidden');
+        return;
+    }
+    
+    const allCourses = {...coursesGridQuizzes, ...coursesDB};
+    const matches = Object.keys(allCourses)
+        .filter(name => name.toLowerCase().includes(query))
+        .slice(0, 10);
+    
+    if (matches.length === 0) {
+        noResults.classList.remove('hidden');
+    } else {
+        noResults.classList.add('hidden');
+        matches.forEach(name => {
+            const course = allCourses[name];
+            const icon = course.icon || 'fas fa-graduation-cap';
+            const color = course.color || 'gray-500';
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'p-3 hover:bg-indigo-50 cursor-pointer border-b border-gray-100 flex items-center space-x-3 transition-colors last:border-b-0';
+            resultDiv.innerHTML = `
+                <i class="${icon} text-${color} text-lg"></i>
+                <div>
+                    <div class="font-medium text-sm">${name}</div>
+                    <div class="text-xs text-gray-500">${course.questions.length} Questions</div>
+                </div>
+            `;
+            resultDiv.onclick = () => {
+                startQuiz(name);
+                document.getElementById('searchInput').value = '';
+                dropdown.classList.add('hidden');
+            };
+            dropdown.appendChild(resultDiv);
+        });
+    }
+    
+    dropdown.classList.remove('hidden');
+}
+
+document.getElementById('searchInput').addEventListener('input', () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(performSearch, 200);
+});
+
+document.getElementById('searchBtn').addEventListener('click', performSearch);
+
+document.addEventListener('click', (e) => {
+    const searchContainer = document.querySelector('#search-container');
+    const searchResults = document.getElementById('searchResults');
+    if (searchContainer && !searchContainer.contains(e.target) && searchResults) {
+        searchResults.classList.add('hidden');
+    }
+});
+
+// Hide dropdown when clicking outside
+window.onclick = function(event) {
+    const dropdown = document.getElementById('searchResults');
+    if (dropdown) {
+        const searchContainer = event.target.closest('.relative') || event.target.closest('#searchInput') || event.target.closest('#searchBtn');
+        if (!searchContainer) {
+            dropdown.classList.add('hidden');
+        }
+    }
+};
+
+function toggleMobileMenu() {
+  const navbar = document.getElementById('navbar');
+  const menu = document.getElementById('mobile-menu');
+  if (!navbar || !menu) return;
+
+  const isOpen = menu.classList.contains('mobile-menu-open');
+  navbar.classList.toggle('hamburger-open', !isOpen);
+  menu.classList.toggle('mobile-menu-open', !isOpen);
+  document.body.classList.toggle('no-scroll', !isOpen);
+  document.body.classList.toggle('mobile-menu-open', !isOpen);
+}
+
+// Ensure overlay state toggles body class correctly (prevents underlay content showing)
+function toggleMobileMenuState() {
+  const menu = document.getElementById('mobile-menu');
+  if (!menu) return;
+  const isOpen = menu.classList.contains('mobile-menu-open');
+  document.body.classList.toggle('mobile-menu-open', !isOpen);
+}
+
+
+
+// Close mobile menu on outside click
+document.addEventListener('click', (e) => {
+    const hamburger = document.querySelector('.hamburger-btn');
+    const menu = document.getElementById('mobile-menu');
+    const navbar = document.getElementById('navbar');
+    
+    if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+        navbar.classList.remove('hamburger-open');
+        menu.classList.remove('mobile-menu-open');
+        document.body.classList.remove('no-scroll');
+    }
+});
+
+window.onload = () => {
+    renderCourses();
+};
+
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2.2,
+    speed: Math.random() * 0.6,
+    opacity: Math.random()
+  });
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,107,53,${star.opacity})`;
+    ctx.fill();
+
+    /* movement */
+    star.y -= star.speed;
+
+    /* twinkle */
+    star.opacity += (Math.random() - 0.5) * 0.05;
+
+    if (star.opacity < 0.35) star.opacity = 0.35;
+    if (star.opacity > 1) star.opacity = 1;
+
+    /* reset */
+    if (star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+window.onload = () => {
+    // Wait for DOM to be fully ready before rendering
+    if (document.readyState === 'complete') {
+        setTimeout(() => {
+            const grid = document.getElementById('courses-grid');
+            if (grid) renderCourses();
+        }, 100);
+    }
+};
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+        window.onload = renderDashboard;
+    </script>
+
+        <!-- Footer -->
+
+    <!-- Font Awesome CDN -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Footer -->
+
+<footer style="background:linear-gradient(135deg,#0f172a,#1e293b);color:white;margin-top:60px;padding-top:50px;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;max-width:1200px;margin:auto;padding:0 25px;">
+
+    <!-- Logo Section -->
+    <div>
+        <h2 style="
+            font-size:28px;
+            font-weight:800;
+            background:linear-gradient(135deg,#ff6b35,#ff3d3d,#ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:15px;">
+            🚀 CODE-NOTES
+        </h2>
+
+        <p style="color:#cbd5e1;line-height:1.8;">
+            Learn Coding, Practice MCQs, Explore Study Materials,
+            Build Projects and Improve Your Skills Every Day.
+        </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+        <h3 style="margin-bottom:15px;color:#fff;">
+            <i class="fas fa-link"></i> Quick Links
+        </h3>
+
+        <ul style="list-style:none;padding:0;">
+
+            <li style="margin:12px 0;">
+                <a href="#"
+                   onclick="showPage('home')"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="all-bscs-complete.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-book-open"></i> All BSCS Tests
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="about.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-user"></i> About Me
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="sm.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-graduation-cap"></i> Study Material
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="project.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-lightbulb"></i> Project Ideas
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Platform Stats -->
+    <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-chart-line"></i> Platform Stats
+        </h3>
+
+        <p style="color:#cbd5e1;">
+            🔥 50+ Quiz Categories
+        </p>
+
+        <p style="color:#cbd5e1;">
+            📚 5000+ MCQ Questions
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🎯 Daily Coding Practice
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🏆 Skill Development
+        </p>
+    </div>
+
+    <!-- Social Media -->
+<div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-share-alt"></i> Follow Me
+        </h3>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+            <a href="https://www.instagram.com/your_username"
+               target="_blank"
+               title="Instagram"
+               style="
+               width:50px;
+               height:50px;
+               background:#E1306C;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@your_channel"
+               target="_blank"
+               title="YouTube"
+               style="
+               width:50px;
+               height:50px;
+               background:#FF0000;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/your_profile"
+               target="_blank"
+               title="LinkedIn"
+               style="
+               width:50px;
+               height:50px;
+               background:#0077B5;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://github.com/your_username"
+               target="_blank"
+               title="GitHub"
+               style="
+               width:50px;
+               height:50px;
+               background:#24292e;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-github"></i>
+            </a>
+
+        </div>
+
+        <p style="margin-top:15px;color:#cbd5e1;">
+            Connect with me on social platforms 🚀
+        </p>
+    </div>
+
+</div>
+
+<!-- Bottom -->
+<div style="
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#cbd5e1;">
+
+    🚀 Keep Learning • Keep Growing • Keep Coding 💻
+
+    <br><br>
+
+    © 2026 CODE-NOTES | All Rights Reserved ❤️
+</div>
+
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Ideas 💡 | Student Portal</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="mobile-menu.css">
+<link rel="stylesheet" href="perfect-buttons.css">
+<link rel="stylesheet" href="mobile-menu.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+   <style>
+
+/* =========================
+   GLASS CARD
+========================= */
+
+.glass-card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    transition: all .35s ease;
+}
+
+.glass-card:hover{
+    transform: translateY(-8px);
+
+    border-color: rgba(255,79,216,.5);
+
+    box-shadow:
+        0 0 20px rgba(255,106,0,.25),
+        0 0 40px rgba(255,45,85,.25),
+        0 0 60px rgba(122,92,255,.15);
+}
+
+/* =========================
+   GRADIENT TEXT
+========================= */
+
+.gradient-text{
+    background: linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.gradient-btn{
+    background: linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55
+       
+    );
+
+    color:white;
+    border:none;
+    border-radius:14px;
+
+    transition:.3s ease;
+}
+
+.gradient-btn:hover{
+    transform:translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 0 15px rgba(255,106,0,.4),
+        0 0 25px rgba(255,45,85,.4),
+        0 0 40px rgba(122,92,255,.3);
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#12051d;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+
+    border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    opacity:.9;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.animate-fade-in{
+    animation:fadeIn .5s ease forwards;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge-simple{
+    background:rgba(34,197,94,.15);
+    color:#4ade80;
+    border:1px solid rgba(34,197,94,.3);
+}
+
+.badge-medium{
+    background:rgba(255,166,0,.15);
+    color:#fbbf24;
+    border:1px solid rgba(255,166,0,.3);
+}
+
+.badge-advanced{
+    background:rgba(255,45,85,.15);
+    color:#fb7185;
+    border:1px solid rgba(255,45,85,.3);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-backdrop{
+    background:rgba(10,10,20,.75);
+    backdrop-filter:blur(8px);
+}
+
+
+
+</style>
+</head>
+<body class="pb-20">
+<canvas id="stars"></canvas>
+    <!-- Header Section -->
+<header class="container mx-auto px-6 pt-20 pb-14 text-center">
+
+    <!-- Icon -->
+    <div class="inline-flex items-center justify-center mb-8"
+         style="
+         width:90px;
+         height:90px;
+         border-radius:50%;
+         background:rgba(255,255,255,0.08);
+         backdrop-filter:blur(15px);
+         border:1px solid rgba(255,106,0,0.3);
+         box-shadow:0 0 25px rgba(255,69,0,0.25);">
+
+        <i class="fas fa-lightbulb text-4xl"
+           style="
+           background:linear-gradient(90deg,#ff7b00,#ff3c00,#ff1744);
+           -webkit-background-clip:text;
+           color:transparent;">
+        </i>
+
+    </div>
+
+    <!-- Heading -->
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-5 tracking-tight">
+
+        <span style="
+       background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899,
+        #7a5cff,
+        #ff6b35,
+        #ff3d3d,
+        #ec4899,
+        #7a5cff
+        );
+
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        background-clip:text;
+        ">
+            Project Ideas 💡
+        </span>
+
+    </h1>
+
+    <!-- Description -->
+    <p class="text-lg md:text-xl max-w-3xl mx-auto"
+       style="
+       color:#fca5a5;
+       line-height:1.8;">
+
+        Boost your portfolio with our handpicked collection of
+
+        <span style="
+        background:linear-gradient(90deg,#ff7b00,#ff3c00,#ff1744);
+        -webkit-background-clip:text;
+        color:transparent;
+        font-weight:700;">
+            50+ Creative Project Ideas
+        </span>
+
+        From beginner-friendly web applications to advanced AI-powered solutions,
+        discover exciting projects and level up your development journey.
+
+    </p>
+
+</header>
+
+    <!-- Controls Section -->
+<section class="container mx-auto px-6 mb-12">
+
+    <div class="flex flex-col lg:flex-row gap-6 items-center justify-between p-6 rounded-3xl"
+         style="
+         background:rgba(255,255,255,0.06);
+         backdrop-filter:blur(15px);
+         border:1px solid rgba(255,106,0,0.15);
+         box-shadow:0 0 30px rgba(255,60,0,0.08);">
+
+        <!-- Search Bar -->
+        <div class="relative w-full lg:w-96">
+
+            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2"
+               style="color:#ff5a1f;"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search projects by name or tech..."
+                class="w-full rounded-2xl py-3 pl-12 pr-4 transition-all"
+                style="
+                background:rgba(255,255,255,0.08);
+                border:1px solid rgba(255,106,0,0.25);
+                color:black;
+                outline:none;">
+
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-3">
+
+            <button data-filter="All"
+                class="filter-btn active"
+                style="
+                background:linear-gradient(90deg,#ff7b00,#ff3c00,#ff1744);
+                color:white;
+                border:none;
+                padding:10px 22px;
+                border-radius:14px;
+                font-weight:600;
+                box-shadow:0 0 20px rgba(255,60,0,.35);">
+                🚀 All
+            </button>
+
+            <button data-filter="Simple"
+                class="filter-btn"
+                style="
+                background:rgba(255,255,255,0.08);
+                color:#ffb088;
+                border:1px solid rgba(255,106,0,0.2);
+                padding:10px 22px;
+                border-radius:14px;">
+                🌱 Simple
+            </button>
+
+            <button data-filter="Medium"
+                class="filter-btn"
+                style="
+                background:rgba(255,255,255,0.08);
+                color:#ff9c73;
+                border:1px solid rgba(255,80,0,0.2);
+                padding:10px 22px;
+                border-radius:14px;">
+                ⚡ Medium
+            </button>
+
+            <button data-filter="Advanced"
+                class="filter-btn"
+                style="
+                background:rgba(255,255,255,0.08);
+                color:#ff7d7d;
+                border:1px solid rgba(255,23,68,0.2);
+                padding:10px 22px;
+                border-radius:14px;">
+                🔥 Advanced
+            </button>
+
+            <button id="viewFavorites"
+                class="filter-btn"
+                style="
+                background:rgba(255,23,68,0.12);
+                color:#ff6b81;
+                border:1px solid rgba(255,23,68,0.25);
+                padding:10px 22px;
+                border-radius:14px;
+                font-weight:600;">
+
+                ❤️ Favorites
+                (<span id="favCount">0</span>)
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- Projects Grid -->
+    <main class="container mx-auto px-6">
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+            <!-- Cards will be injected here via JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-20">
+            <div class="text-6xl mb-4">🔍</div>
+            <h3 class="text-2xl font-bold text-slate-300">No projects found</h3>
+            <p class="text-slate-500 mt-2">Try adjusting your search or filters.</p>
+        </div>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-8 shadow-2xl relative translate-y-10 transition-transform duration-300" id="modalContent">
+            <button id="closeModal" class="absolute top-6 right-6 text-slate-400 hover:text-white transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <div id="modalBody">
+                <!-- Modal content will be injected here -->
+            </div>
+        </div>
+    </div>
+    <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="coding-bg">
+
+    <i class="fab fa-html5 icon html"></i>
+    <i class="fab fa-css3-alt icon css"></i>
+    <i class="fab fa-js icon js"></i>
+    <i class="fab fa-python icon python"></i>
+
+    <i class="fas fa-database icon db"></i>
+    <i class="fas fa-code icon code"></i>
+    <i class="fas fa-laptop-code icon laptop"></i>
+    <i class="fas fa-terminal icon terminal"></i>
+
+    <i class="fab fa-react icon react"></i>
+    <i class="fab fa-node-js icon node"></i>
+
+</div>
+
+<style>
+
+/* =========================
+   PREMIUM CODING BACKGROUND
+========================= */
+
+.coding-bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* ICON STYLE */
+.icon{
+    position:absolute;
+    font-size:40px;
+
+    background:linear-gradient(
+        135deg,
+        #ff6b35,
+        #ff3d3d,
+        #7c3aed,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    opacity:0.6;
+    filter:blur(0.2px);
+
+    animation:float 14s ease-in-out infinite;
+}
+
+/* POSITIONS (Balanced Layout) */
+
+.html{top:10%;left:8%;}
+.css{top:15%;right:10%;}
+.js{top:55%;left:6%;}
+.python{top:80%;right:10%;}
+.db{top:35%;left:45%;}
+.code{top:12%;left:70%;}
+.laptop{top:70%;left:55%;}
+.terminal{top:45%;right:35%;}
+.react{top:82%;left:25%;}
+.node{top:28%;left:30%;}
+
+/* SMOOTH FLOAT */
+@keyframes float{
+    0%   {transform:translateY(0px) rotate(0deg) scale(1);}
+    50%  {transform:translateY(-25px) rotate(8deg) scale(1.05);}
+    100% {transform:translateY(0px) rotate(0deg) scale(1);}
+}
+
+/* HOVER EFFECT (optional glow feel) */
+.icon:hover{
+    opacity:0.25;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.4));
+}
+
+/* MOBILE OPTIMIZED */
+@media (max-width:768px){
+    .icon{
+        font-size:38px;
+        opacity:0.07;
+    }
+}
+
+</style>
+    <!-- Script Section -->
+    <script>
+        const projects = [
+            // 1-10: SIMPLE
+            { id: 1, title: "Personal Portfolio", desc: "A sleek, responsive portfolio to showcase your work.", level: "Simple", tech: "HTML, CSS, JS", features: ["Dark mode toggle", "Contact form", "Smooth scrolling", "Project gallery"], detail: "Create a standard professional portfolio focusing on mobile responsiveness and clean typography." },
+            { id: 2, title: "Weather Forecast App", desc: "Real-time weather data using a public API.", level: "Simple", tech: "JS, OpenWeather API", features: ["Location detection", "7-day forecast", "Dynamic backgrounds", "Metric toggle"], detail: "A practical app to practice fetching data and handling JSON responses." },
+            { id: 3, title: "Interactive Todo List", desc: "Task manager with categorization and persistence.", level: "Simple", tech: "HTML, Tailwind, JS", features: ["Local Storage", "Drag & Drop", "Category labels", "Statistics dashboard"], detail: "Build a tool that helps users organize daily tasks with data persistence using LocalStorage." },
+            { id: 4, title: "Recipe Finder", desc: "Search for meals based on ingredients you have.", level: "Simple", tech: "JS, Edamam API", features: ["Ingredient search", "Nutritional info", "Save to favorites", "Instruction links"], detail: "Perfect for learning array filtering and searching functionality." },
+            { id: 5, title: "Budget Tracker", desc: "Monitor income and expenses with simple charts.", level: "Simple", tech: "Chart.js, LocalStorage", features: ["Income/Expense log", "Visual charts", "Balance calculation", "PDF Export"], detail: "Focus on data management and visualization using basic charting libraries." },
+            { id: 6, title: "Markdown Previewer", desc: "Live preview of markdown syntax to HTML.", level: "Simple", tech: "React, Marked.js", features: ["Split view", "Syntax highlighting", "Download as MD", "Copy to clipboard"], detail: "Great for understanding text processing and state management." },
+            { id: 7, title: "Unit Converter", desc: "Tool for converting length, weight, and temp.", level: "Simple", tech: "Vanilla JS", features: ["Real-time conversion", "History log", "Responsive UI", "Multiple units"], detail: "Simple logic practice focusing on math calculations and event listeners." },
+            { id: 8, title: "Random Quote Generator", desc: "Shareable inspiring quotes via API.", level: "Simple", tech: "JS, Twitter API", features: ["Tweet button", "Random gradients", "Copy quote", "Category filters"], detail: "A classic beginner project to master DOM manipulation and API calls." },
+            { id: 9, title: "Digital Clock", desc: "Modern clock with alarms and stopwatch.", level: "Simple", tech: "HTML, CSS, JS", features: ["World clock", "Alarm notification", "Lap timer", "Glassmorphic UI"], detail: "Focuses on the JavaScript Date object and timing intervals." },
+            { id: 10, title: "Image Gallery", desc: "Lightweight masonry grid for images.", level: "Simple", tech: "CSS Grid, JS", features: ["Lightbox effect", "Image lazy loading", "Category filters", "Search function"], detail: "Learn advanced CSS layouts and efficient image handling." },
+
+            // 11-20: MEDIUM
+            { id: 11, title: "E-commerce Dashboard", desc: "Admin panel to manage products and sales.", level: "Medium", tech: "React, Firebase", features: ["CRUD operations", "Auth system", "Sales analytics", "Inventory alerts"], detail: "Intermediate project focusing on full-stack basics with serverless backends." },
+            { id: 12, title: "Chat Application", desc: "Real-time messaging platform with rooms.", level: "Medium", tech: "Socket.io, Node.js", features: ["Private rooms", "Emoji support", "Online status", "Message history"], detail: "Deep dive into WebSockets and real-time data flow." },
+            { id: 13, title: "URL Shortener", desc: "Convert long links into short tracking URLs.", level: "Medium", tech: "Node, MongoDB", features: ["Click tracking", "Custom aliases", "QR Code generator", "Expiry dates"], detail: "Learn about database indexing and redirect logic." },
+            { id: 14, title: "Quiz Platform", desc: "Timed quizzes with leaderboard and score tracking.", level: "Medium", tech: "React, Supabase", features: ["Timer functionality", "Score history", "Global ranking", "User profiles"], detail: "Perfect for practicing state management and database relationships." },
+            { id: 15, title: "Recipe Sharing Social", desc: "Community where users post their recipes.", level: "Medium", tech: "Next.js, Tailwind", features: ["Image uploads", "Likes/Comments", "Following users", "Search by diet"], detail: "Focuses on complex UI patterns and file handling." },
+            { id: 16, title: "Expense Sharing App", desc: "Splitting bills among friends (Splitwise clone).", level: "Medium", tech: "React, Context API", features: ["Group management", "Settlement logs", "Currency conversion", "Email invites"], detail: "Complex logic project involving financial balance calculations." },
+            { id: 17, title: "Habit Tracker", desc: "Visualizing progress with streaks and heatmaps.", level: "Medium", tech: "React, Framer Motion", features: ["Github-style heatmap", "Streaks logic", "Daily reminders", "Data backup"], detail: "Focus on UI/UX design and complex data visualization." },
+            { id: 18, title: "Music Player Web", desc: "Browser-based player with playlist support.", level: "Medium", tech: "Web Audio API, JS", features: ["Visualizer", "Shuffle/Repeat", "Playlists", "Lyric sync"], detail: "Explore browser media APIs and custom audio controls." },
+            { id: 19, title: "Job Board", desc: "Platform for employers to post and applicants to apply.", level: "Medium", tech: "PHP, MySQL", features: ["Resume upload", "Filter by salary", "Admin validation", "Application tracking"], detail: "Traditional CRUD application focusing on relational databases." },
+            { id: 20, title: "Notes App (Markdown)", desc: "Productivity app with folder structures.", level: "Medium", tech: "React, Redux", features: ["Autosave", "Folder nesting", "Search by tags", "Rich text editor"], detail: "Learn about hierarchical data structures and state management." },
+
+            // 21-50: ADVANCED / UNIQUE
+            { id: 21, title: "AI Image Generator", desc: "Create art using text prompts via DALL-E.", level: "Advanced", tech: "OpenAI API, Node.js", features: ["Prompt engineering", "Image history", "Variation creator", "Gallery view"], detail: "Integrate state-of-the-art AI into a web interface." },
+            { id: 22, title: "Stock Market Tracker", desc: "Live financial data with predictive analysis.", level: "Advanced", tech: "Python, Flask, API", features: ["Real-time charts", "Watchlist", "Price alerts", "ML predictions"], detail: "Handle high-frequency data and implement basic financial modeling." },
+            { id: 23, title: "Online Code Compiler", desc: "Run code in multiple languages in the browser.", level: "Advanced", tech: "Docker, Node.js", features: ["Syntax highlighting", "Standard input", "Error handling", "File structure"], detail: "Advanced backend challenge focusing on security and sandboxing." },
+            { id: 24, title: "SaaS Subscription Platform", desc: "Complete billing system with Stripe integration.", level: "Advanced", tech: "Stripe, React, Auth0", features: ["Tiered pricing", "Invoicing", "Usage tracking", "Customer portal"], detail: "Master payment gateways and enterprise-level authentication." },
+            { id: 25, title: "Real Estate Marketplace", desc: "Platform with map search and virtual tours.", level: "Advanced", tech: "Mapbox, Next.js", features: ["Map filtering", "Virtual visits", "Agent chat", "Booking system"], detail: "Heavy focus on geographic data and interactive maps." },
+            { id: 26, title: "Fitness Tracking Ecosystem", desc: "Connects with wearable APIs for health data.", level: "Advanced", tech: "OAuth, GraphQL", features: ["Step sync", "Calorie logging", "Personalized plans", "Progress reports"], detail: "Work with 3rd party authentication and large-scale API integration." },
+            { id: 27, title: "Video Streaming Portal", desc: "Host and stream videos with custom player.", level: "Advanced", tech: "AWS S3, HLS.js", features: ["Video transcoding", "Quality selector", "Comments/Likes", "Adaptive bitrate"], detail: "Learn about cloud storage and video streaming protocols." },
+            { id: 28, title: "E-Learning Management", desc: "Course creation platform with student progress.", level: "Advanced", tech: "PostgreSQL, React", features: ["Video courses", "Quiz module", "Certificates", "Instructor panel"], detail: "Comprehensive system involving complex database schemas." },
+            { id: 29, title: "Smart Home Dashboard", desc: "Control simulated IoT devices from a dashboard.", level: "Advanced", tech: "MQTT, React", features: ["Real-time state", "Automation rules", "Usage analytics", "Device pairing"], detail: "Simulate IoT communication and event-driven architectures." },
+            { id: 30, title: "Kanban Board Pro", desc: "Team collaboration tool with drag & drop.", level: "Advanced", tech: "Firebase, React Query", features: ["Real-time updates", "File attachments", "Activity logs", "Team chat"], detail: "Complex UI states and real-time database syncing." },
+            { id: 31, title: "AI Chatbot Assistant", desc: "NLP-powered chatbot with context memory.", level: "Advanced", tech: "OpenAI, Python", features: ["Streaming responses", "Custom personas", "PDF knowledge base", "History"], detail: "Create an assistant that can read user documents and answer queries." },
+            { id: 32, title: "Face Recognition System", desc: "Identify users via webcam for security.", level: "Advanced", tech: "Python, OpenCV", features: ["Liveness detection", "Encrypted data", "Log system", "Admin alerts"], detail: "Computer vision project for biometric authentication." },
+            { id: 33, title: "Multiplayer Card Game", desc: "Real-time Poker or Uno in the browser.", level: "Advanced", tech: "Socket.io, Canvas", features: ["Turn-based logic", "Chat room", "Avatars", "Global stats"], detail: "Heavy real-time state management and synchronization logic." },
+            { id: 34, title: "Peer-to-Peer Video Call", desc: "WebRTC calling app without servers.", level: "Advanced", tech: "WebRTC, Simple-peer", features: ["Screen sharing", "End-to-end encryption", "Recording", "Signal server"], detail: "Deep dive into media streams and signaling protocols." },
+            { id: 35, title: "Blockchain Voting", desc: "Tamper-proof voting system on Ethereum.", level: "Advanced", tech: "Solidity, Ethers.js", features: ["Anonymous voting", "Smart contracts", "Gas optimization", "Result transparency"], detail: "Web3 project focused on security and decentralization." },
+            { id: 36, title: "AR Interior Design", desc: "Place 3D furniture in your room via AR.", level: "Advanced", tech: "Three.js, WebXR", features: ["3D object scaling", "Light detection", "Snapshot saving", "Product links"], detail: "Augmented Reality application for web browsers." },
+            { id: 37, title: "Automatic News Summarizer", desc: "AI tool to summarize global news daily.", level: "Advanced", tech: "NLP, Python, AWS", features: ["RSS scraping", "Text summarization", "Voice narration", "Daily emails"], detail: "Information retrieval and processing at scale." },
+            { id: 38, title: "Traffic Management AI", desc: "Simulation of traffic optimization via ML.", level: "Advanced", tech: "Python, Pygame", features: ["Pathfinding", "Congestion analysis", "Visual simulation", "Wait-time logs"], detail: "Solve complex city planning problems with algorithms." },
+            { id: 39, title: "Micro-SaaS Invoicing", desc: "Full invoicing suite for freelancers.", level: "Advanced", tech: "Prisma, Next.js, Stripe", features: ["PDF Generation", "Recurring bills", "Late payment alerts", "Tax calculation"], detail: "Practical tool for managing business finances." },
+            { id: 40, title: "Collaborative Whiteboard", desc: "Real-time drawing tool for teams.", level: "Advanced", tech: "Canvas API, WebSocket", features: ["Multi-user cursors", "Shape tools", "Export to SVG", "Voice chat"], detail: "Building high-performance interactive interfaces." },
+            { id: 41, title: "Privacy Browser Extension", desc: "Block trackers and manage cookie data.", level: "Medium", tech: "JS, Browser API", features: ["Request blocking", "History cleaner", "Privacy score", "White-listing"], detail: "Learn about browser internals and security." },
+            { id: 42, title: "Inventory Management System", desc: "Warehouse tracking for retail stores.", level: "Medium", tech: "Django, PostgreSQL", features: ["Barcode scanning", "Stock alerts", "Supplier portal", "Sales reports"], detail: "Relational database design and business logic." },
+            { id: 43, title: "Fitness Social Network", desc: "Share workouts and compete with friends.", level: "Medium", tech: "React Native, Expo", features: ["Activity feed", "Workout logs", "Leaderboards", "Push notifications"], detail: "Building cross-platform mobile experiences." },
+            { id: 44, title: "Language Learning App", desc: "Gamified learning like Duolingo.", level: "Medium", tech: "React, Redux", features: ["Daily streaks", "Audio playback", "Matching games", "Level progress"], detail: "Focus on UI/UX and user engagement hooks." },
+            { id: 45, title: "Open Source Bug Tracker", desc: "Management system for software bugs.", level: "Medium", tech: "Node, Vue.js", features: ["Issue assignments", "Labeling system", "Markdown support", "Email alerts"], detail: "Workflow-oriented application for developers." },
+            { id: 46, title: "AI Interviewer", desc: "Practice interviews with AI feedback.", level: "Advanced", tech: "Gemini API, React", features: ["Voice interaction", "Tone analysis", "Model answers", "Progress tracking"], detail: "Modern AI application to help job seekers." },
+            { id: 47, title: "Hotel Booking Engine", desc: "Real-time availability and reservation.", level: "Medium", tech: "MERN Stack", features: ["Room filtering", "Calendar picker", "Secure payments", "Reviews"], detail: "Traditional web app with complex booking logic." },
+            { id: 48, title: "Portfolio for Designers", desc: "Highly visual portfolio with case studies.", level: "Simple", tech: "Next.js, GSAP", features: ["Parallax effects", "High-res images", "Project filtering", "Resume download"], detail: "Focus on animations and visual storytelling." },
+            { id: 49, title: "Restaurant QR Menu", desc: "Contactless digital menu for diners.", level: "Simple", tech: "React, QR Generator", features: ["Order selection", "Instant updates", "Admin dashboard", "Category management"], detail: "Practical solution for the hospitality industry." },
+            { id: 50, title: "Crypto Portfolio Tracker", desc: "Monitor your wallet balances live.", level: "Medium", tech: "CoinGecko API, Chart.js", features: ["Live price feeds", "Profit/Loss calc", "History charts", "Multi-wallet sync"], detail: "Financial dashboard focusing on external data integration." }
+        ];
+
+        let currentFilter = 'All';
+        let searchQuery = '';
+        let favorites = JSON.parse(localStorage.getItem('fav_projects') || '[]');
+
+        const grid = document.getElementById('projectsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('projectModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalBody = document.getElementById('modalBody');
+        const favCountLabel = document.getElementById('favCount');
+
+        function renderProjects() {
+            const filtered = projects.filter(p => {
+                const matchesFilter = currentFilter === 'All' || p.level === currentFilter;
+                const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                     p.tech.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            grid.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                document.getElementById('noResults').classList.remove('hidden');
+            } else {
+                document.getElementById('noResults').classList.add('hidden');
+                filtered.forEach((p, index) => {
+                    const isFav = favorites.includes(p.id);
+                    const card = document.createElement('div');
+                    card.className = 'glass-card rounded-3xl p-6 flex flex-col justify-between animate-fade-in';
+                    card.style.animationDelay = `${index * 0.03}s`;
+                    
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider badge-${p.level.toLowerCase()}">
+                                    ${p.level}
+                                </span>
+                                <button onclick="toggleFavorite(${p.id})" class="text-xl ${isFav ? 'text-pink-500' : 'text-slate-600'} hover:scale-110 transition-transform">
+                                    <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
+                                </button>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 transition-colors">${p.title}</h3>
+                            <p class="text-slate-400 text-sm mb-4 line-clamp-2">${p.desc}</p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${p.tech.split(',').map(t => `<span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded border border-slate-700">${t.trim()}</span>`).join('')}
+                            </div>
+                        </div>
+                        <button onclick="openModal(${p.id})" class="w-full gradient-btn py-3 rounded-xl font-semibold text-sm shadow-lg shadow-blue-500/20">
+                            View Details
+                        </button>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+            updateFavCount();
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('bg-blue-600', 'active'));
+                filterBtns.forEach(b => b.classList.add('bg-slate-800'));
+                btn.classList.remove('bg-slate-800');
+                btn.classList.add('bg-blue-600', 'active');
+                currentFilter = btn.dataset.filter;
+                renderProjects();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProjects();
+        });
+
+        function openModal(id) {
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+
+            modalBody.innerHTML = `
+                <div class="mb-6">
+                    <span class="px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest badge-${p.level.toLowerCase()}">
+                        ${p.level} Difficulty
+                    </span>
+                </div>
+                <h2 class="text-3xl font-bold mb-4">${p.title}</h2>
+                <p class="text-slate-300 mb-8 text-lg leading-relaxed">${p.detail}</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="text-blue-400 font-bold mb-3 uppercase text-xs tracking-widest">Core Features</h4>
+                        <ul class="space-y-2">
+                            ${p.features.map(f => `<li class="flex items-center text-slate-300 text-sm"><i class="fas fa-check-circle text-blue-500 mr-2"></i> ${f}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-blue-400 font-bold mb-3 uppercase text-xs tracking-widest">Recommended Tech</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${p.tech.split(',').map(t => `<span class="bg-blue-500/10 text-blue-300 border border-blue-500/20 px-3 py-1 rounded-lg text-xs font-medium">${t.trim()}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-900/50 rounded-2xl border border-slate-700 flex items-center gap-4">
+                    <div class="p-3 bg-yellow-500/10 rounded-xl">
+                        <i class="fas fa-rocket text-yellow-500"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Pro Tip</p>
+                        <p class="text-sm text-slate-300">Try integrating a cloud database for better scalability!</p>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('translate-y-10');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContent.classList.add('translate-y-10');
+        }
+
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(fid => fid !== id);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('fav_projects', JSON.stringify(favorites));
+            renderProjects();
+        }
+
+        function updateFavCount() {
+            favCountLabel.innerText = favorites.length;
+        }
+
+        document.getElementById('viewFavorites').addEventListener('click', () => {
+            currentFilter = 'All'; // Reset visual filters
+            const favProjects = projects.filter(p => favorites.includes(p.id));
+            grid.innerHTML = '';
+            if (favProjects.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-20 text-slate-500">You haven\'t favorited any projects yet!</div>';
+            } else {
+                favProjects.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card rounded-3xl p-6 animate-fade-in';
+                    card.innerHTML = `
+                         <div class="flex justify-between items-start mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider badge-${p.level.toLowerCase()}">
+                                    ${p.level}
+                                </span>
+                                <button onclick="toggleFavorite(${p.id})" class="text-xl text-pink-500 hover:scale-110 transition-transform">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">${p.title}</h3>
+                            <button onclick="openModal(${p.id})" class="w-full mt-4 border border-slate-700 py-2 rounded-xl text-sm hover:bg-slate-800 transition-all">Details</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        });
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 120; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    radius: Math.random() * 2.2,
+    speed: Math.random() * 0.6,
+    opacity: Math.random()
+  });
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,107,53,${star.opacity})`;
+    ctx.fill();
+
+    /* movement */
+    star.y -= star.speed;
+
+    /* twinkle */
+    star.opacity += (Math.random() - 0.5) * 0.05;
+
+    if (star.opacity < 0.35) star.opacity = 0.35;
+    if (star.opacity > 1) star.opacity = 1;
+
+    /* reset */
+    if (star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+window.onload = () => {
+    // Wait for DOM to be fully ready before rendering
+    if (document.readyState === 'complete') {
+        setTimeout(() => {
+            const grid = document.getElementById('courses-grid');
+            if (grid) renderCourses();
+        }, 100);
+    }
+};
+/* responsive */
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+        window.onload = renderProjects;
+    </script>
+        <!-- Footer -->
+
+    <!-- Font Awesome CDN -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Footer -->
+
+<footer style="background:linear-gradient(135deg,#0f172a,#1e293b);color:white;margin-top:60px;padding-top:50px;">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;max-width:1200px;margin:auto;padding:0 25px;">
+
+    <!-- Logo Section -->
+    <div>
+        <h2 style="
+            font-size:28px;
+            font-weight:800;
+            background:linear-gradient(135deg,#ff6b35,#ff3d3d,#ec4899);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:15px;">
+            🚀 CODE-NOTES
+        </h2>
+
+        <p style="color:#cbd5e1;line-height:1.8;">
+            Learn Coding, Practice MCQs, Explore Study Materials,
+            Build Projects and Improve Your Skills Every Day.
+        </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+        <h3 style="margin-bottom:15px;color:#fff;">
+            <i class="fas fa-link"></i> Quick Links
+        </h3>
+
+        <ul style="list-style:none;padding:0;">
+
+            <li style="margin:12px 0;">
+                <a href="#"
+                   onclick="showPage('home')"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="all-bscs-complete.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-book-open"></i> All BSCS Tests
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="about.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-user"></i> About Me
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="sm.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-graduation-cap"></i> Study Material
+                </a>
+            </li>
+
+            <li style="margin:12px 0;">
+                <a href="project.html"
+                   style="color:#cbd5e1;text-decoration:none;">
+                   <i class="fas fa-lightbulb"></i> Project Ideas
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Platform Stats -->
+    <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-chart-line"></i> Platform Stats
+        </h3>
+
+        <p style="color:#cbd5e1;">
+            🔥 50+ Quiz Categories
+        </p>
+
+        <p style="color:#cbd5e1;">
+            📚 5000+ MCQ Questions
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🎯 Daily Coding Practice
+        </p>
+
+        <p style="color:#cbd5e1;">
+            🏆 Skill Development
+        </p>
+    </div>
+
+    <!-- Social Media -->
+    <div>
+        <h3 style="margin-bottom:15px;">
+            <i class="fas fa-share-alt"></i> Follow Me
+        </h3>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+            <a href="https://www.instagram.com/ghanishtha_sahu02"
+               target="_blank"
+               title="Instagram"
+               style="
+               width:50px;
+               height:50px;
+               background:#E1306C;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@CodeWithKajal02"
+               target="_blank"
+               title="YouTube"
+               style="
+               width:50px;
+               height:50px;
+               background:#FF0000;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/Kajal_Sahu"
+               target="_blank"
+               title="LinkedIn"
+               style="
+               width:50px;
+               height:50px;
+               background:#0077B5;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="https://github.com/kajalsahu21104-a11y"
+               target="_blank"
+               title="GitHub"
+               style="
+               width:50px;
+               height:50px;
+               background:#24292e;
+               border-radius:50%;
+               display:flex;
+               align-items:center;
+               justify-content:center;
+               color:white;
+               font-size:24px;
+               text-decoration:none;">
+                <i class="fab fa-github"></i>
+            </a>
+
+        </div>
+
+        <p style="margin-top:15px;color:#cbd5e1;">
+            Connect with me on social platforms 🚀
+        </p>
+    </div>
+
+</div>
+
+<!-- Bottom -->
+<div style="
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#cbd5e1;">
+
+    🚀 Keep Learning • Keep Growing • Keep Coding 💻
+
+    <br><br>
+
+    © 2026 CODE-NOTES | All Rights Reserved ❤️
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- BACK BUTTON (TOP) -->
+<button class="back-btn" onclick="goHome()">
+    <i class="fas fa-arrow-left"></i> Back
+</button>
+
+<style>
+.back-btn{
+    position:fixed;
+    top:15px;       /* 👈 TOP me aa gaya */
+    left:15px;
+
+    background:linear-gradient(135deg,#ff6b35,#ff3d3d);
+    color:white;
+
+    border:none;
+    padding:10px 16px;
+    border-radius:50px;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    box-shadow:0 6px 18px rgba(255,107,53,0.3);
+
+    transition:0.3s ease;
+    z-index:9999;
+}
+
+.back-btn:hover{
+    transform:translateY(2px);
+    box-shadow:0 10px 22px rgba(255,107,53,0.45);
+}
+
+.back-btn:active{
+    transform:scale(0.95);
+}
+</style>
+
+<script>
+function goHome(){
+    window.location.href = "index.html";
+}
+</script>
+
+</footer>
+
+</body>
+</html>

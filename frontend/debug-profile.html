@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Debug</title>
+</head>
+<body>
+    <h1>API Debug</h1>
+    <button onclick="testAuth()">Test Auth</button>
+    <button onclick="testStats()">Test Stats</button>
+    <pre id="output"></pre>
+
+    <script>
+        async function testAuth() {
+            const res = await fetch('../backend/shared/auth.php');
+            document.getElementById('output').textContent = JSON.stringify(await res.json(), null, 2);
+        }
+
+        async function testStats() {
+            const res = await fetch('../backend/get-user-stats.php');
+            document.getElementById('output').textContent = JSON.stringify(await res.json
+        (), null, 2);}

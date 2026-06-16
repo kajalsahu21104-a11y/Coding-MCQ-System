@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+
+/* =====================================
+   GLASSMORPHISM CARD
+===================================== */
+
+.glass{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    border-radius:24px;
+
+    box-shadow:
+        0 0 15px rgba(255,106,0,.15),
+        0 0 30px rgba(255,45,85,.10);
+
+    transition:all .35s ease;
+}
+
+/* Hover Effect */
+
+.glass:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 0 25px rgba(255,106,0,.35),
+        0 0 50px rgba(255,45,85,.25),
+        0 0 75px rgba(255,79,216,.15),
+        0 0 100px rgba(122,92,255,.10);
+}
+
+/* =====================================
+   MAIN BACKGROUND
+===================================== */
+
+.gradient{
+    min-height:100vh;
+
+    background:
+
+    radial-gradient(
+        circle at top left,
+        rgba(255,106,0,.25),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at top right,
+        rgba(255,45,85,.22),
+        transparent 35%
+    ),
+
+    radial-gradient(
+        circle at center,
+        rgba(255,79,216,.18),
+        transparent 40%
+    ),
+
+    radial-gradient(
+        circle at bottom center,
+        rgba(122,92,255,.22),
+        transparent 40%
+    ),
+
+    linear-gradient(
+        135deg,
+        #0b1020 0%,
+        #111827 35%,
+        #1e1b4b 100%
+    );
+}
+
+/* =====================================
+   GRADIENT TEXT
+===================================== */
+
+.gradient-text{
+    background:linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* =====================================
+   GRADIENT BUTTON
+===================================== */
+
+.gradient-btn{
+    background:linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+
+    color:white;
+    border:none;
+    border-radius:16px;
+
+    transition:.3s ease;
+
+    box-shadow:
+        0 0 15px rgba(255,106,0,.25),
+        0 0 30px rgba(255,45,85,.15);
+}
+
+.gradient-btn:hover{
+    transform:translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 0 20px rgba(255,106,0,.45),
+        0 0 40px rgba(255,45,85,.35),
+        0 0 60px rgba(255,79,216,.25);
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+
+    border-radius:999px;
+}
+
+/* =====================================
+   GLOW BORDER
+===================================== */
+
+.glow-border{
+    position:relative;
+}
+
+.glow-border::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+
+    border-radius:inherit;
+
+    background:linear-gradient(
+        90deg,
+        #ff6a00,
+        #ff2d55,
+        #ff4fd8,
+        #7a5cff
+    );
+
+    z-index:-1;
+    filter:blur(15px);
+    opacity:.7;
+}
+
+</style>
+</head>
+<body class="gradient text-white p-8">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-5xl font-bold text-center mb-12">Profile Dashboard</h1>
+<div class="glass p-8 rounded-3xl mb-8 text-center">
+<div class="w-32 h-32 bg-gradient-to-r from-pink-400 to-blue-400 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl font-bold shadow-2xl">
+<i class="fas fa-user"></i>
+</div>
+<h2 id="name" class="text-4xl font-bold mb-2">Loading...</h2>
+<p id="email" class="text-xl opacity-80 mb-8">loading...</p>
+<div class="grid grid-cols-3 gap-8">
+<div><div id="logins" class="text-4xl font-black text-green-400 mb-1">0</div><p>Logins</p></div>
+<div><div id="tests" class="text-4xl font-black text-blue-400 mb-1">0</div><p>Tests</p></div>
+<div><div id="avg" class="text-4xl font-black text-yellow-400 mb-1">0%</div><p>Avg Score</p></div>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-8 mb-12">
+<div class="glass p-8 rounded-2xl"><h3 class="text-2xl font-bold mb-6">Score Chart</h3><canvas id="chart" height="200"></canvas></div>
+<div class="glass p-8 rounded-2xl"><h3 class="text-2xl font-bold mb-6">Recent Tests</h3><div id="recent" class="space-y-4 max-h-80 overflow-auto">Loading...</div></div>
+</div>
+
+<div class="text-center">
+
+<button onclick="logout()" class="bg-red-500 hover:bg-red-600 px-12 py-4 rounded-3xl font-bold">
+<i class="fas fa-sign-out-alt mr-2"></i>Logout
+</button>
+</div>
+</div>
+
+<script>
+let userData = {};
+
+async function loadProfile() {
+  try {
+    // Load auth info
+    const authRes = await fetch('../backend/shared/auth.php');
+    const authData = await authRes.json();
+    console.log('Auth Data:', authData);
+    
+    document.getElementById('name').textContent = authData.user?.name || 'User';
+    document.getElementById('email').textContent = authData.user?.email || 'Email';
+    
+    // Load stats
+    const statsRes = await fetch('../backend/get-user-stats.php');
+    const statsData = await statsRes.json();
+    console.log('Stats Data:', statsData);
+    
+    // Update UI with REAL API data
+    document.getElementById('logins').textContent = statsData.login_count || 0;
+    document.getElementById('tests').textContent = statsData.total_quizzes || 0;
+    document.getElementById('avg').textContent = statsData.avg_score + '%';
+    
+    // Recent tests
+    const recentDiv = document.getElementById('recent');
+    if (statsData.recent_quizzes && statsData.recent_quizzes.length > 0) {
+      recentDiv.innerHTML = statsData.recent_quizzes.slice(0,5).map(test => {
+        const name = test.course_name || `Test #${test.course_id}`;
+        const percent = Math.round((test.score / test.total_questions) * 100);
+        return `<div class="glass p-4 rounded-xl">
+          <div class="font-bold">${name}</div>
+          <div class="text-2xl text-green-400 font-black">${percent}%</div>
+          <div class="text-sm opacity-70">${test.created_at}</div>
+        </div>`;
+      }).join('');
+    } else {
+      recentDiv.innerHTML = 'No tests yet';
+    }
+    
+    // Chart with real data
+    const chartData = statsData.recent_quizzes ? statsData.recent_quizzes.slice(0,6).map(test => Math.round((test.score / test.total_questions) * 100)) : [];
+    const ctx = document.getElementById('chart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: chartData.map((_, i) => `Test ${i+1}`),
+        datasets: [{
+          data: chartData.length ? chartData : [0],
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16,185,129,0.2)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, max: 100 } }
+      }
+    });
+    
+  } catch (error) {
+    console.error('Load error:', error);
+    document.getElementById('logins').textContent = 'Error';
+  }
+}
+
+function logout() {
+  localStorage.removeItem('mcqUser');
+  window.location.href = 'index.html';
+}
+
+document.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+</body>
+</html>
+

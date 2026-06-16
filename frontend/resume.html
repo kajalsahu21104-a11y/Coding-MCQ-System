@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Notes & MCQ Platform - Expanded</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #4f46e5; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #f1f5f9;
+            color: #0f172a; 
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        .glass-header { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(25px); 
+            border-bottom: 1px solid #e2e8f0; 
+        }
+        
+        #resume-viewport { 
+            transform: scale(0.35); 
+            transform-origin: top center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2);
+        }
+        @media (min-width: 1280px) { #resume-viewport { transform: scale(0.52); } }
+        @media (min-width: 1536px) { #resume-viewport { transform: scale(0.62); } }
+        
+        .resume-page {
+            width: 210mm; height: 297mm; background: white; 
+            position: relative; margin: 0 auto;
+            overflow: hidden; color: #1e293b;
+            box-sizing: border-box;
+        }
+
+        .swatch { 
+            width: 22px; height: 22px; border-radius: 8px; cursor: pointer; 
+            border: 2px solid white; transition: 0.3s; outline: 1px solid #e2e8f0;
+        }
+        .swatch.active { transform: scale(1.3) rotate(15deg); outline: 2px solid var(--accent); }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        .input-group label {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6366f1;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .input-group input, .input-group textarea {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 13px;
+            width: 100%;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: var(--accent) !important;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .tpl-card { border: 2px solid transparent; transition: 0.3s; border-radius: 16px; overflow: hidden; }
+        .tpl-card-active { border-color: var(--accent); background: #f5f3ff; transform: translateY(-4px); }
+        
+        /* Section Divider for Resume */
+        .section-line { height: 2px; width: 40px; background: var(--accent); margin: 8px 0 16px 0; }
+    </style>
+</head>
+<body class="flex flex-col">
+
+<!-- Top Navigation -->
+<header class="h-20 glass-header flex items-center justify-between px-10 z-50">
+    <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl font-black shadow-xl shadow-indigo-200">C</div>
+        <div>
+            <h1 class="font-black text-slate-900 text-xl tracking-tighter leading-none">Coding<span class="text-indigo-600"> Notes </span></h1>
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em]">Professional Resume</p>
+        </div>
+    </div> 
+     <div class="ml-10 flex items-baseline space-x-4">
+                                <a href="index.html" onclick="showPage('index')" class="hover:bg-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                                <a href="resume.html" class="hover:bg-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Resume Maker</a>
+                                <a href="about.html" onclick="showPage('about')" class="hover:bg-indigo-600 px-3 py-2 rounded-md text-sm font-medium">About Me</a>
+                               </div>
+    
+    <div class="flex items-center gap-8">
+        <div class="flex gap-2 p-1.5 bg-slate-100 rounded-xl" id="swatch-container"></div>
+        <button onclick="downloadPDF()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-10 py-3 rounded-2xl text-xs font-black transition-all shadow-xl hover:-translate-y-1 active:scale-95 uppercase tracking-widest">Download PDF</button>
+    </div>
+                        <div class="flex items-center space-x-4">
+                        <span id="welcome-msg" class="text-sm font-medium text-indigo-100"></span>
+                        <button onclick="handleLogout()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm transition duration-300 ml-4">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                        </button>
+                    </div>
+</header>
+
+<div class="flex-1 flex overflow-hidden">
+    <!-- Sidebar Editor -->
+    <aside class="w-[500px] bg-white border-r flex flex-col z-40 shadow-2xl">
+        <div class="flex p-5 gap-3 border-b bg-slate-50/50">
+            <button onclick="setTab(1)" id="t1" class="tab-btn flex-1 py-4 rounded-2xl text-[11px] font-black uppercase bg-slate-900 text-white transition-all shadow-lg">Data Entry</button>
+            <button onclick="setTab(2)" id="t2" class="tab-btn flex-1 py-4 rounded-2xl text-[11px] font-black uppercase text-slate-400 hover:bg-white transition-all">20 Templates</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-10">
+            <!-- Data Panel -->
+            <div id="panel-1" class="tab-panel active space-y-8 pb-20">
+                <div class="input-group">
+                    <label>Profile & Photo</label>
+                    <div class="flex items-center gap-5 p-5 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+                        <div id="photo-preview" onclick="document.getElementById('photo-input').click()" class="w-20 h-20 bg-white rounded-2xl border border-slate-200 overflow-hidden flex items-center justify-center cursor-pointer hover:border-indigo-400 transition-all shadow-sm">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase">Click</span>
+                        </div>
+                        <input type="file" id="photo-input" class="hidden" onchange="processPhoto(event)">
+                        <div class="flex-1 space-y-3">
+                            <input type="text" id="in-name" placeholder="Full Name" oninput="render()" value="Rohan Malhotra">
+                            <input type="text" id="in-role" placeholder="Target Job Title" oninput="render()" value="Full Stack Cloud Architect">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 input-group">
+                    <div><label>Email</label><input type="text" id="in-email" oninput="render()" value="rohan.dev@work.com"></div>
+                    <div><label>Phone</label><input type="text" id="in-phone" oninput="render()" value="+91 90000 12345"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Bio / Summary</label>
+                    <textarea id="in-sum" placeholder="Write a catchy summary..." oninput="render()" class="h-28">Innovator and problem solver with 6+ years of experience in building enterprise-grade applications. Expert in React, Node.js, and Distributed Systems. Passionate about clean code and scalable architecture.</textarea>
+                </div>
+
+                <div class="input-group space-y-4">
+                    <label>Experience (Work History)</label>
+                    <textarea id="in-exp" placeholder="Role at Company (Year) - Description (One per line)" oninput="render()" class="h-32">Senior Developer at Amazon (2021-2024)
+SDE-1 at Flipkart (2019-2021)
+Junior Intern at Tech Mahindra (2018)</textarea>
+                </div>
+
+                <div class="input-group space-y-4">
+                    <label>Key Projects</label>
+                    <textarea id="in-proj" placeholder="Project Title - Short description (One per line)" oninput="render()" class="h-32">CloudGuard - Real-time AWS Security Monitor
+EchoChat - WebRTC based video conferencing
+FinTrack - Personal AI budget assistant</textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 input-group">
+                    <div><label>College/Uni</label><input type="text" id="in-college" oninput="render()" value="IIT Delhi - Computer Science"></div>
+                    <div><label>Location</label><input type="text" id="in-loc" oninput="render()" value="Bangalore, India"></div>
+                </div>
+
+                <div class="input-group">
+                    <label>Skills & Tech Stack</label>
+                    <input type="text" id="in-skills" placeholder="React, Node, Python..." oninput="render()" value="JavaScript, React, Node.js, AWS, Docker, Kubernetes, SQL, UI Design">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 input-group">
+                    <div><label>Languages</label><input type="text" id="in-lang" oninput="render()" value="Hindi, English, German"></div>
+                    <div><label>Achievements</label><input type="text" id="in-achive" oninput="render()" value="Best SDE 2023, Hackathon Winner"></div>
+                </div>
+            </div>
+
+            <!-- Templates Grid -->
+            <div id="panel-2" class="tab-panel">
+                <div class="grid grid-cols-2 gap-5" id="tpl-grid"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Preview Canvas -->
+    <main class="flex-1 overflow-auto p-12 flex justify-center items-start bg-slate-200/50">
+        <div id="resume-viewport">
+            <div id="resume-canvas" class="resume-page">
+                <div id="render-target" class="h-full"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    let photoData = null;
+    let currentTheme = '#eff6ff'; // Default
+    let currentTpl = 1;
+
+    const colors = [
+        '#f8fafc', '#f1f5f9', '#f0fdf4', '#f0fdfa', '#eff6ff', 
+        '#f5f3ff', '#fdf2f8', '#fff1f2', '#fff7ed', '#fefce8',
+        '#ffffff', '#0f172a' // White & Dark
+    ];
+
+    function setTab(n) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`panel-${n}`).classList.add('active');
+        document.querySelectorAll('.tab-btn').forEach((b, i) => {
+            b.classList.toggle('bg-slate-900', i+1 === n);
+            b.classList.toggle('text-white', i+1 === n);
+            b.classList.toggle('text-slate-400', i+1 !== n);
+            b.classList.toggle('shadow-lg', i+1 === n);
+        });
+    }
+
+    function processPhoto(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (f) => {
+                photoData = f.target.result;
+                document.getElementById('photo-preview').innerHTML = `<img src="${photoData}" class="w-full h-full object-cover">`;
+                render();
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function render() {
+        const target = document.getElementById('render-target');
+        const data = {
+            name: document.getElementById('in-name').value || "FULL NAME",
+            role: document.getElementById('in-role').value || "ROLE",
+            email: document.getElementById('in-email').value,
+            phone: document.getElementById('in-phone').value,
+            sum: document.getElementById('in-sum').value,
+            college: document.getElementById('in-college').value,
+            loc: document.getElementById('in-loc').value,
+            exp: document.getElementById('in-exp').value.split('\n').filter(e => e.trim()),
+            proj: document.getElementById('in-proj').value.split('\n').filter(e => e.trim()),
+            skills: document.getElementById('in-skills').value.split(',').map(s => s.trim()).filter(s => s),
+            langs: document.getElementById('in-lang').value.split(',').map(l => l.trim()).filter(l => l),
+            ach: document.getElementById('in-achive').value.split(',').map(a => a.trim()).filter(a => a)
+        };
+
+        const color = currentTheme;
+        const pic = photoData ? `<img src="${photoData}" class="w-full h-full object-cover">` : `<div class="w-full h-full bg-slate-100 flex items-center justify-center text-slate-300 font-black">PIC</div>`;
+
+        let html = '';
+
+        // Template Logic
+        switch(currentTpl) {
+            case 1: // Split Premium
+                html = `<div class="h-full flex">
+                    <div class="w-[35%] h-full p-10 space-y-10" style="background: ${color}">
+                        <div class="w-40 h-40 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white mx-auto">${pic}</div>
+                        <div class="space-y-8">
+                            <section><h5 class="text-[10px] font-black uppercase tracking-widest text-indigo-600 mb-2">Contact</h5><p class="text-[11px] font-bold">${data.email}<br>${data.phone}<br>${data.loc}</p></section>
+                            <section><h5 class="text-[10px] font-black uppercase tracking-widest text-indigo-600 mb-2">Expertise</h5><div class="flex flex-wrap gap-2">${data.skills.map(s => `<span class="bg-white/80 px-2 py-1 rounded text-[9px] font-black shadow-sm">${s}</span>`).join('')}</div></section>
+                            <section><h5 class="text-[10px] font-black uppercase tracking-widest text-indigo-600 mb-2">Languages</h5><p class="text-[11px] font-bold">${data.langs.join(', ')}</p></section>
+                        </div>
+                    </div>
+                    <div class="flex-1 p-16 bg-white flex flex-col">
+                        <h1 class="text-6xl font-black text-slate-900 tracking-tighter">${data.name}</h1>
+                        <p class="text-lg font-bold text-indigo-500 uppercase tracking-widest mt-2">${data.role}</p>
+                        <div class="mt-16 space-y-12 overflow-hidden">
+                            <section><h4 class="text-xs font-black uppercase text-slate-300 border-b-2 pb-2 mb-4">The Summary</h4><p class="text-sm leading-relaxed text-slate-600">${data.sum}</p></section>
+                            <section><h4 class="text-xs font-black uppercase text-slate-300 border-b-2 pb-2 mb-4">Experience</h4><div class="space-y-4">${data.exp.map(e => `<div class="border-l-4 pl-4 border-indigo-100"><p class="font-black text-sm text-slate-800">${e}</p></div>`).join('')}</div></section>
+                            <section><h4 class="text-xs font-black uppercase text-slate-300 border-b-2 pb-2 mb-4">Major Projects</h4><div class="grid grid-cols-2 gap-4">${data.proj.map(p => `<div class="p-4 bg-slate-50 rounded-2xl text-[12px] font-bold">${p}</div>`).join('')}</div></section>
+                        </div>
+                    </div>
+                </div>`;
+                break;
+
+            case 2: // Executive Serif
+                html = `<div class="h-full p-20 bg-white" style="font-family: 'Playfair Display'">
+                    <center class="mb-16">
+                        <h1 class="text-6xl font-black text-slate-900 mb-4">${data.name}</h1>
+                        <div class="flex justify-center gap-4 text-xs font-bold uppercase tracking-[0.4em] text-indigo-600" style="font-family: 'Inter'">
+                            <span>${data.email}</span><span>•</span><span>${data.phone}</span>
+                        </div>
+                    </center>
+                    <div class="grid grid-cols-12 gap-12" style="font-family: 'Inter'">
+                        <div class="col-span-8 space-y-12">
+                            <section><h4 class="text-xs font-black uppercase border-b-4 border-slate-900 pb-2 mb-6">Profile Narrative</h4><p class="text-md leading-relaxed">${data.sum}</p></section>
+                            <section><h4 class="text-xs font-black uppercase border-b-4 border-slate-900 pb-2 mb-6">Career Track</h4><div class="space-y-6">${data.exp.map(e => `<p class="font-bold text-slate-800">${e}</p>`).join('')}</div></section>
+                        </div>
+                        <div class="col-span-4 space-y-10">
+                            <section><h4 class="text-xs font-black uppercase border-b-4 border-slate-900 pb-2 mb-6">Education</h4><p class="font-black text-sm">${data.college}</p></section>
+                            <section><h4 class="text-xs font-black uppercase border-b-4 border-slate-900 pb-2 mb-6">Skill Stack</h4><div class="flex flex-col gap-2">${data.skills.map(s => `<p class="text-xs font-bold border-b pb-1">${s}</p>`).join('')}</div></section>
+                            <section><h4 class="text-xs font-black uppercase border-b-4 border-slate-900 pb-2 mb-6">Achievements</h4><ul class="text-xs space-y-2 list-disc pl-4">${data.ach.map(a => `<li>${a}</li>`).join('')}</ul></section>
+                        </div>
+                    </div>
+                </div>`;
+                break;
+
+            case 5: // Dark Mode Cyber
+                html = `<div class="h-full bg-slate-900 text-white p-16 font-mono" style="font-family: 'JetBrains Mono'">
+                    <div class="flex justify-between items-start border-b-2 border-indigo-500 pb-10 mb-10">
+                        <div><h1 class="text-5xl font-black text-indigo-400"># ${data.name}</h1><p class="text-slate-400 text-sm mt-2">>> ${data.role}</p></div>
+                        <div class="text-right text-xs space-y-1"><p>EMAIL: ${data.email}</p><p>PH: ${data.phone}</p></div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-10">
+                        <div class="col-span-12 p-6 bg-slate-800 rounded-lg border-l-8 border-indigo-500"><h4 class="text-indigo-400 mb-2">// SUMMARY</h4><p class="text-sm opacity-80">${data.sum}</p></div>
+                        <div class="col-span-7 space-y-10">
+                            <section><h4 class="text-indigo-400 mb-4">// EXPERIENCE</h4><div class="space-y-4">${data.exp.map(e => `<p class="text-sm">> ${e}</p>`).join('')}</div></section>
+                        </div>
+                        <div class="col-span-5 space-y-10">
+                            <section><h4 class="text-indigo-400 mb-4">// STACK</h4><div class="flex flex-wrap gap-2">${data.skills.map(s => `<span class="bg-indigo-900/30 border border-indigo-500/50 px-2 py-1 text-[10px]">${s}</span>`).join('')}</div></section>
+                        </div>
+                    </div>
+                </div>`;
+                break;
+
+            default: // Dynamic Multi-Style Engine (Handling 3-20)
+                const isCentered = currentTpl % 2 === 0;
+                const hasSidebar = currentTpl % 3 === 0;
+                html = `<div class="h-full p-16 flex flex-col" style="background: white">
+                    <div class="flex ${isCentered ? 'flex-col items-center text-center' : 'justify-between'} mb-16">
+                        <div class="max-w-2xl">
+                            <h1 class="text-5xl font-black tracking-tighter">${data.name}</h1>
+                            <p class="text-sm font-black text-indigo-500 uppercase tracking-[0.3em] mt-2">${data.role}</p>
+                            <div class="flex ${isCentered ? 'justify-center' : ''} gap-4 mt-6 text-[10px] font-bold text-slate-400 uppercase">
+                                <span>${data.email}</span><span>•</span><span>${data.phone}</span><span>•</span><span>${data.loc}</span>
+                            </div>
+                        </div>
+                        ${!isCentered ? `<div class="w-24 h-24 rounded-2xl overflow-hidden rotate-3 shadow-xl">${pic}</div>` : ''}
+                    </div>
+                    <div class="flex-1 grid grid-cols-12 gap-12">
+                        <div class="col-span-${hasSidebar ? '4' : '12'} space-y-10">
+                            <section><h4 class="text-[10px] font-black uppercase text-slate-300 border-b pb-2 mb-4">The Intro</h4><p class="text-sm leading-relaxed">${data.sum}</p></section>
+                            <section><h4 class="text-[10px] font-black uppercase text-slate-300 border-b pb-2 mb-4">Skills</h4><div class="flex flex-wrap gap-2">${data.skills.map(s => `<span class="bg-slate-50 border px-3 py-1 rounded-full text-[10px] font-bold">${s}</span>`).join('')}</div></section>
+                        </div>
+                        <div class="col-span-${hasSidebar ? '8' : '12'} space-y-10">
+                            <section><h4 class="text-[10px] font-black uppercase text-slate-300 border-b pb-2 mb-4">Experience</h4><div class="space-y-6">${data.exp.map(e => `<div class="font-black text-sm">${e}</div>`).join('')}</div></section>
+                            <section><h4 class="text-[10px] font-black uppercase text-slate-300 border-b pb-2 mb-4">Projects</h4><ul class="list-disc pl-5 space-y-2 text-sm">${data.proj.map(p => `<li>${p}</li>`).join('')}</ul></section>
+                        </div>
+                    </div>
+                    <div class="mt-10 pt-6 border-t flex justify-between items-center text-[9px] font-bold text-slate-300">
+                        <span>SUPREME STUDIO ELITE V5</span>
+                        <div class="flex gap-4"><span>ACHIEVEMENTS: ${data.ach.length}</span><span>LANGS: ${data.langs.length}</span></div>
+                    </div>
+                </div>`;
+        }
+
+        target.innerHTML = html;
+    }
+
+    function init() {
+        // Color swatches
+        const container = document.getElementById('swatch-container');
+        colors.forEach(c => {
+            const s = document.createElement('div');
+            s.className = `swatch ${c === currentTheme ? 'active' : ''}`;
+            s.style.backgroundColor = c;
+            s.onclick = () => {
+                currentTheme = c;
+                document.querySelectorAll('.swatch').forEach(el => el.classList.remove('active'));
+                s.classList.add('active');
+                render();
+            };
+            container.appendChild(s);
+        });
+
+        // Template selector grid (20 unique)
+        const grid = document.getElementById('tpl-grid');
+        for (let i = 1; i <= 20; i++) {
+            const card = document.createElement('div');
+            card.className = `tpl-card p-2 bg-white cursor-pointer ${currentTpl === i ? 'tpl-card-active shadow-xl' : 'shadow-sm'}`;
+            card.onclick = () => {
+                currentTpl = i;
+                document.querySelectorAll('.tpl-card').forEach(d => d.classList.remove('tpl-card-active', 'shadow-xl'));
+                card.classList.add('tpl-card-active', 'shadow-xl');
+                render();
+            };
+            
+            let label = i === 1 ? 'Premium' : i === 2 ? 'Serif' : i === 5 ? 'Dark Cyber' : i % 2 === 0 ? 'Minimal' : 'Modern';
+            card.innerHTML = `
+                <div class="aspect-[3/4] bg-slate-50 rounded-xl p-2 relative flex flex-col overflow-hidden">
+                    <div class="h-1 w-full bg-slate-200 rounded-full mb-2"></div>
+                    <div class="flex gap-1.5 mb-2">
+                        <div class="w-4 h-4 rounded-full bg-slate-200"></div>
+                        <div class="flex-1 space-y-1"><div class="h-1 w-full bg-slate-200"></div><div class="h-1 w-2/3 bg-slate-200"></div></div>
+                    </div>
+                    <div class="mt-auto space-y-1"><div class="h-1 w-full bg-slate-100"></div><div class="h-1 w-full bg-slate-100"></div></div>
+                </div>
+                <p class="text-[9px] font-black text-center mt-2 text-slate-500 uppercase tracking-tighter">${label} #${i}</p>
+            `;
+            grid.appendChild(card);
+        }
+        render();
+    }
+
+    function downloadPDF() {
+        const element = document.getElementById('resume-canvas');
+        const opt = {
+            margin: 0,
+            filename: `Supreme_Elite_v5_${Date.now()}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 3, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+
+    window.onload = init;
+</script>
+</body>
+</html>
